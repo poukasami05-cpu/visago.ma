@@ -11,6 +11,7 @@
 //                 authentifié n'est pas vérifié)
 //   E2E_WAIT_MS   délai max d'attente du rapport IA (défaut 180000)
 import process from 'node:process';
+import { createInterface } from 'node:readline/promises';
 
 const BASE = (process.env.E2E_API_URL ?? '').replace(/\/+$/, '');
 const EMAIL = process.env.E2E_EMAIL ?? '';
@@ -150,16 +151,17 @@ async function main() {
     body: JSON.stringify({ reference: created.reference, email: EMAIL }),
   });
 
-  if (!OTP_CODE) {
-    console.log(
-      'OTP envoyé. Définissez E2E_OTP_CODE (code reçu par e-mail) pour vérifier le suivi et ADVISOR_REVIEW.',
-    );
-    return;
+  let otpCode = OTP_CODE;
+  if (!otpCode) {
+    const terminal = createInterface({ input: process.stdin, output: process.stdout });
+    otpCode = (await terminal.question('Code OTP reçu pour le dossier : ')).trim();
+    terminal.close();
   }
+  if (!otpCode) throw new Error('Un code OTP est requis pour vérifier le suivi.');
 
   const verified = await api('/v1/tracking/verify', {
     method: 'POST',
-    body: JSON.stringify({ reference: created.reference, code: OTP_CODE }),
+    body: JSON.stringify({ reference: created.reference, code: otpCode }),
   });
 
   const deadline = Date.now() + WAIT_MS;
