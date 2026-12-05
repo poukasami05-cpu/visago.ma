@@ -1,0 +1,51 @@
+﻿.pack-summary {
+  position: sticky;
+  top: 103px;
+  padding: 22px;
+}
+
+.pack-summary h2 {
+  margin-bottom: 7px;
+  font-size: 23px;
+}
+
+.pack-summary > p {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.pack-summary-price {
+  margin: 22px 0;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: 36px;
+}
+
+.pack-summary-price small {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 10px;
+}
+
+.pack-summary ul {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pack-summary li {
+  display: flex;
+  gap: 8px;
+  color: #4d5a6b;
+  font-size: 10px;
+}
+
+.pack-summary li span {
+  color: var(--ok);
+}
+
+.pack-summary-mobile {
+  display: none;
+}

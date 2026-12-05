@@ -1,0 +1,133 @@
+.documents-section {
+  background: var(--surface);
+}
+
+.section-heading-center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-heading-center .eyebrow {
+  justify-content: center;
+}
+
+.section-heading-center > p:last-child {
+  margin-inline: auto;
+}
+
+.documents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.document-card {
+  display: grid;
+  min-height: 112px;
+  grid-template-columns: 28px 42px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.document-index {
+  color: #a7a197;
+  font-size: 9px;
+}
+
+.document-symbol {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.document-card h3 {
+  margin: 0 0 4px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.document-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.required-tag,
+.optional-tag {
+  border-radius: 20px;
+  padding: 4px 8px;
+  background: #f7e9e7;
+  color: var(--error);
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.optional-tag {
+  background: #edf0ec;
+  color: #5e7162;
+}
+
+.document-footnote {
+  margin: 19px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+.promise-section {
+  background: var(--gold-soft);
+}
+
+.promise-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.promise-grid h2 {
+  margin-bottom: 16px;
+  font-size: clamp(38px, 4.3vw, 54px);
+}
+
+.promise-grid > p {
+  max-width: 500px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .promise-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .documents-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .document-card {
+    grid-template-columns: 22px 38px 1fr;
+    gap: 10px;
+  }
+
+  .document-card .required-tag,
+  .document-card .optional-tag {
+    grid-column: 3;
+    justify-self: start;
+  }
+}

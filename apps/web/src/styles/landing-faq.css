@@ -1,0 +1,132 @@
+﻿.faq-section {
+  background: var(--surface);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 80px;
+}
+
+.faq-grid .text-link {
+  margin-top: 8px;
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-list details:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.faq-list summary {
+  display: flex;
+  min-height: 65px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary span {
+  color: var(--gold);
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.faq-list details[open] summary span {
+  transform: rotate(45deg);
+}
+
+.faq-list details p {
+  max-width: 550px;
+  padding: 0 30px 20px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cta-section {
+  padding: 68px 0;
+  background: #f1eee7;
+}
+
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.cta-inner .eyebrow {
+  margin-bottom: 12px;
+}
+
+.cta-inner h2 {
+  margin: 0;
+  font-size: clamp(35px, 4vw, 49px);
+}
+
+@media (max-width: 800px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .packs-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .pack-card ul {
+    min-height: 0;
+  }
+
+  .gold-section {
+    padding: 8px 0 65px;
+  }
+
+  .gold-card {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    padding: 34px 25px 90px;
+  }
+
+  .gold-seal {
+    position: absolute;
+    right: 19px;
+    bottom: 30px;
+    width: 88px;
+    height: 88px;
+    opacity: 0.55;
+  }
+
+  .gold-seal span {
+    font-size: 30px;
+  }
+
+  .gold-price {
+    right: auto;
+    bottom: 28px;
+    left: 25px;
+    margin: 0;
+  }
+
+  .gold-price small {
+    text-align: left;
+  }
+
+  .cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

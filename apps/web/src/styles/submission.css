@@ -1,0 +1,169 @@
+﻿.form-alert {
+  margin: 0;
+  border-radius: 6px;
+  padding: 12px;
+  background: #fff4f2;
+  color: var(--error);
+  font-size: 11px;
+}
+
+.form-progress {
+  margin: 12px 0;
+  color: var(--navy);
+  font-size: 11px;
+}
+
+.form-submit {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.form-submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.confirmation-card {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px;
+  text-align: center;
+}
+
+.confirmation-mark {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf4ee;
+  color: var(--ok);
+  font-size: 24px;
+}
+
+.confirmation-card h2 {
+  font-size: 32px;
+}
+
+.reference-box {
+  margin: 22px 0;
+  border: 1px dashed var(--gold);
+  border-radius: 7px;
+  padding: 16px;
+  background: #fcf8ef;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: 26px;
+  letter-spacing: 0.08em;
+}
+
+.consent-dialog {
+  width: min(590px, calc(100% - 28px));
+  max-height: min(88vh, 760px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 30px;
+  background: var(--surface);
+  box-shadow: 0 24px 90px rgb(14 27 44 / 24%);
+}
+
+.consent-dialog::backdrop {
+  background: rgb(14 27 44 / 55%);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-kicker {
+  margin-bottom: 8px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.consent-dialog h2 {
+  margin-bottom: 18px;
+  font-size: 31px;
+}
+
+.consent-copy p {
+  color: #536173;
+  font-size: 12px;
+}
+
+.consent-copy .consent-note {
+  border-left: 2px solid var(--gold-light);
+  padding-left: 12px;
+  color: var(--navy);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+@media (max-width: 800px) {
+  .request-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pack-summary-desktop {
+    display: none;
+  }
+
+  .pack-summary-mobile {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .pack-summary-mobile summary {
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pack-summary-mobile .pack-summary {
+    position: static;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .flow-page {
+    padding-top: 38px;
+  }
+
+  .form-card {
+    padding: 19px;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .consent-dialog {
+    padding: 22px 18px;
+  }
+
+  .dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-actions .button {
+    width: 100%;
+  }
+
+  .confirmation-card {
+    padding: 28px 19px;
+  }
+}
