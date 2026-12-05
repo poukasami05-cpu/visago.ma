@@ -1,16 +1,61 @@
-name: CD — API + AI Agent
+name: CD — API + AI Agent (Render / Railway)
 
-# Déploiement automatique implémenté en Phase 6.
-# Ce workflow est volontairement inactif et ne consomme aucun secret tant que
-# l'hébergeur / le VPS ne sont pas confirmés.
+# Déploiement via Deploy Hooks Render ou Railway. Chaque étape est ignorée tant
+# que le secret correspondant n'est pas fourni.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - 'apps/ai-agent/**'
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/cd-backend-ai.yml'
   workflow_dispatch:
 
+concurrency:
+  group: cd-backend-ai-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  placeholder:
-    name: Placeholder (Phase 6)
+  deploy:
+    name: Déploiement API + AI
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Rien à faire
-        run: echo "Déploiement API/AI non configuré — à implémenter en Phase 6."
+      - name: Vérifier le hook API
+        id: api
+        env:
+          HOOK_URL: ${{ secrets.RENDER_API_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "${HOOK_URL}" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::RENDER_API_DEPLOY_HOOK_URL absent — déploiement API ignoré."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Déclencher le déploiement API
+        if: steps.api.outputs.ready == 'true'
+        env:
+          HOOK_URL: ${{ secrets.RENDER_API_DEPLOY_HOOK_URL }}
+        run: curl -fsS -X POST "${HOOK_URL}"
+
+      - name: Vérifier le hook AI
+        id: ai
+        env:
+          HOOK_URL: ${{ secrets.RENDER_AI_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "${HOOK_URL}" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::RENDER_AI_DEPLOY_HOOK_URL absent — déploiement AI ignoré."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Déclencher le déploiement AI
+        if: steps.ai.outputs.ready == 'true'
+        env:
+          HOOK_URL: ${{ secrets.RENDER_AI_DEPLOY_HOOK_URL }}
+        run: curl -fsS -X POST "${HOOK_URL}"

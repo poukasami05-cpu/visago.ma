@@ -15,13 +15,16 @@
   "scripts": {
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "env:check": "node ../../infra/scripts/run-with-env.mjs tsx src/env-check.ts"
   },
   "dependencies": {
     "@visago/shared-types": "workspace:*",
     "zod": "^4.0.0"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
     "typescript": "^5.9.0",
     "vitest": "^3.0.0"
   }

@@ -1,16 +1,42 @@
 name: CD — Web (Vercel)
 
-# Déploiement automatique implémenté en Phase 6.
-# Ce workflow est volontairement inactif et ne consomme aucun secret tant que
-# les comptes Vercel ne sont pas fournis.
+# Déploiement via Deploy Hook Vercel. Ignoré tant que VERCEL_DEPLOY_HOOK_URL
+# n'est pas fourni dans les secrets du dépôt.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web/**'
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/cd-web-vercel.yml'
   workflow_dispatch:
 
+concurrency:
+  group: cd-web-vercel-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  placeholder:
-    name: Placeholder (Phase 6)
+  deploy:
+    name: Déploiement Vercel
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Rien à faire
-        run: echo "Déploiement Vercel non configuré — à implémenter en Phase 6."
+      - name: Vérifier le secret de déploiement
+        id: check
+        env:
+          HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "${HOOK_URL}" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::VERCEL_DEPLOY_HOOK_URL absent — déploiement ignoré."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Déclencher le déploiement
+        if: steps.check.outputs.ready == 'true'
+        env:
+          HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: curl -fsS -X POST "${HOOK_URL}"

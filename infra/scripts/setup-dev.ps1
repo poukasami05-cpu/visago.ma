@@ -1,11 +1,14 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
-  Initialise l'environnement de développement Visago sur Windows (PowerShell 5.1+).
+  Initialise l'environnement de développement Visago sur Windows (services hébergés).
 
 .DESCRIPTION
-  Vérifie les outils, copie .env.example vers .env, installe les dépendances,
-  démarre PostgreSQL/MongoDB/Redis, applique les migrations Prisma et charge le seed.
+  1. Vérifie Node.js, pnpm, git, Python 3.12 et uv.
+  2. Copie .env.example vers .env s'il n'existe pas.
+  3. Installe les dépendances (pnpm install).
+  4. Valide les variables avec `pnpm env:check`.
+  5. Si .env est complet, applique les migrations Prisma et charge le seed.
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\infra\scripts\setup-dev.ps1
@@ -22,28 +25,60 @@ function Write-Step([string]$Message) {
   Write-Host "`n==> $Message" -ForegroundColor Cyan
 }
 
+function Write-Ok([string]$Message) {
+  Write-Host "  [ok] $Message" -ForegroundColor Green
+}
+
+function Write-Warn([string]$Message) {
+  Write-Host "  [info] $Message" -ForegroundColor Yellow
+}
+
 function Assert-Command([string]$Name, [string]$Hint) {
-  $command = Get-Command $Name -ErrorAction SilentlyContinue
-  if (-not $command) {
+  if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) {
     throw "Outil manquant : '$Name'. $Hint"
   }
-  Write-Host "  [ok] $Name" -ForegroundColor Green
+  Write-Ok $Name
 }
 
 Write-Step 'Vérification des outils'
 Assert-Command 'node' 'Installez Node.js LTS : https://nodejs.org/'
-Assert-Command 'git' 'Installez Git : https://git-scm.com/'
-Assert-Command 'docker' 'Installez Docker Desktop et démarrez-le.'
 Assert-Command 'pnpm' "Activez pnpm via 'corepack enable' ou 'npm install -g pnpm'."
+Assert-Command 'git' 'Installez Git : https://git-scm.com/'
 
 $nodeVersion = (node --version).TrimStart('v')
 Write-Host "  Node.js $nodeVersion" -ForegroundColor DarkGray
 
-$python = Get-Command 'python' -ErrorAction SilentlyContinue
-if (-not $python) {
-  Write-Host '  [info] Python introuvable — requis à partir de la Phase 2 (agent IA, uv).' -ForegroundColor Yellow
+$pythonVersion = $null
+foreach ($candidate in @('python', 'python3', 'py')) {
+  if (-not (Get-Command $candidate -ErrorAction SilentlyContinue)) { continue }
+  $output = (cmd /c "$candidate --version 2>&1" | Out-String).Trim()
+  if ($LASTEXITCODE -eq 0 -and $output -match 'Python\s+\d+\.\d+') {
+    $pythonVersion = $output
+    break
+  }
+}
+
+if (-not $pythonVersion) {
+  Write-Warn 'Python introuvable — requis à partir de la Phase 2 (agent IA). Installez Python 3.12.'
+} elseif ($pythonVersion -match 'Python\s+(\d+)\.(\d+)') {
+  $major = [int]$Matches[1]
+  $minor = [int]$Matches[2]
+  if ($major -gt 3 -or ($major -eq 3 -and $minor -ge 12)) {
+    Write-Ok $pythonVersion
+  } else {
+    Write-Warn "$pythonVersion détecté — Python 3.12+ requis pour l'agent IA."
+  }
+}
+
+if (Get-Command 'uv' -ErrorAction SilentlyContinue) {
+  $uvVersion = (cmd /c 'uv --version 2>&1' | Out-String).Trim()
+  if ($LASTEXITCODE -eq 0) {
+    Write-Ok $uvVersion
+  } else {
+    Write-Warn 'uv présent mais non fonctionnel — réinstallez : pip install uv'
+  }
 } else {
-  Write-Host "  [ok] python" -ForegroundColor Green
+  Write-Warn "uv introuvable — requis pour l'agent IA (Phase 2). Installez : pip install uv"
 }
 
 Write-Step 'Préparation du fichier .env'
@@ -51,42 +86,36 @@ $envPath = Join-Path $repoRoot '.env'
 $examplePath = Join-Path $repoRoot '.env.example'
 if (-not (Test-Path -LiteralPath $envPath)) {
   Copy-Item -LiteralPath $examplePath -Destination $envPath
-  Write-Host '  .env créé depuis .env.example — complétez les valeurs [À COMPLÉTER].' -ForegroundColor Yellow
+  Write-Warn '.env créé depuis .env.example — renseignez Supabase, Upstash et MongoDB Atlas.'
 } else {
-  Write-Host '  .env déjà présent (non modifié).' -ForegroundColor DarkGray
+  Write-Warn '.env déjà présent (non modifié).'
 }
 
 Write-Step 'Installation des dépendances (pnpm install)'
 pnpm install
 if ($LASTEXITCODE -ne 0) { throw 'pnpm install a échoué.' }
 
-Write-Step 'Démarrage de l’infrastructure Docker'
-docker compose -f infra/docker/docker-compose.yml up -d
-if ($LASTEXITCODE -ne 0) { throw 'docker compose up a échoué. Docker Desktop est-il démarré ?' }
+Write-Step "Vérification des variables d'environnement (pnpm env:check)"
+pnpm env:check
+$environmentReady = ($LASTEXITCODE -eq 0)
 
-Write-Step 'Attente de PostgreSQL'
-$ready = $false
-for ($attempt = 1; $attempt -le 30; $attempt++) {
-  $status = docker inspect --format '{{.State.Health.Status}}' visago-postgres 2>$null
-  if ($status -eq 'healthy') { $ready = $true; break }
-  Start-Sleep -Seconds 2
+if ($environmentReady) {
+  Write-Step 'Application des migrations Prisma'
+  pnpm db:migrate
+  if ($LASTEXITCODE -ne 0) { throw 'Les migrations Prisma ont échoué. Vérifiez DATABASE_URL / DIRECT_DATABASE_URL.' }
+
+  Write-Step 'Chargement des données de démonstration'
+  pnpm db:seed
+  if ($LASTEXITCODE -ne 0) { throw 'Le seed a échoué.' }
+
+  Write-Host "`nEnvironnement prêt. Lancez 'pnpm dev'." -ForegroundColor Green
+} else {
+  Write-Host "`nVariables d'environnement incomplètes — voir la liste ci-dessus." -ForegroundColor Yellow
+  Write-Host 'Renseignez .env (Supabase → Database/API, Upstash → Redis, Atlas → Mongo), puis :' -ForegroundColor DarkGray
+  Write-Host '  pnpm env:check' -ForegroundColor DarkGray
+  Write-Host '  pnpm db:migrate' -ForegroundColor DarkGray
+  Write-Host '  pnpm db:seed' -ForegroundColor DarkGray
+  Write-Host '  pnpm dev' -ForegroundColor DarkGray
 }
-if (-not $ready) {
-  throw 'PostgreSQL n’est pas devenu healthy. Consultez : pnpm infra:logs'
-}
-Write-Host '  PostgreSQL healthy.' -ForegroundColor Green
 
-Write-Step 'Génération du client Prisma'
-pnpm db:generate
-if ($LASTEXITCODE -ne 0) { throw 'La génération Prisma a échoué.' }
-
-Write-Step 'Application des migrations'
-pnpm db:migrate
-if ($LASTEXITCODE -ne 0) { throw 'Les migrations Prisma ont échoué.' }
-
-Write-Step 'Chargement des données de démonstration'
-pnpm db:seed
-if ($LASTEXITCODE -ne 0) { throw 'Le seed a échoué.' }
-
-Write-Host "`nEnvironnement prêt. Lancez 'pnpm dev' pour démarrer les applications." -ForegroundColor Green
-Write-Host 'Comptes démo : admin.demo@visago.test, advisor1.demo@visago.test, advisor2.demo@visago.test' -ForegroundColor DarkGray
+Write-Host 'Comptes démo (après seed) : admin.demo@visago.test, advisor1.demo@visago.test, advisor2.demo@visago.test' -ForegroundColor DarkGray

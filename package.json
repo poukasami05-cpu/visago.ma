@@ -13,16 +13,15 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
+    "test:integration": "node infra/scripts/run-integration.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "env:check": "pnpm --filter @visago/validation env:check",
     "db:generate": "pnpm --filter @visago/database db:generate",
     "db:migrate": "pnpm --filter @visago/database db:migrate",
     "db:deploy": "pnpm --filter @visago/database db:deploy",
     "db:seed": "pnpm --filter @visago/database db:seed",
-    "db:studio": "pnpm --filter @visago/database db:studio",
-    "infra:up": "docker compose -f infra/docker/docker-compose.yml up -d",
-    "infra:down": "docker compose -f infra/docker/docker-compose.yml down",
-    "infra:logs": "docker compose -f infra/docker/docker-compose.yml logs -f"
+    "db:studio": "pnpm --filter @visago/database db:studio"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
