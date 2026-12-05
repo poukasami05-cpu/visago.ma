@@ -1,0 +1,12 @@
+# Normalise les fins de ligne : LF dans le dépôt et dans le working tree.
+# Indispensable pour que les scripts infra/*.sh restent exécutables sous WSL/Linux.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary

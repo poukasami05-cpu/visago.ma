@@ -1,0 +1,36 @@
+{
+  "name": "visago-platform",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Visago.ma — plateforme de préparation de dossiers de visa (monorepo)",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @visago/database db:generate",
+    "db:migrate": "pnpm --filter @visago/database db:migrate",
+    "db:deploy": "pnpm --filter @visago/database db:deploy",
+    "db:seed": "pnpm --filter @visago/database db:seed",
+    "db:studio": "pnpm --filter @visago/database db:studio",
+    "infra:up": "docker compose -f infra/docker/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker/docker-compose.yml down",
+    "infra:logs": "docker compose -f infra/docker/docker-compose.yml logs -f"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "prettier": "^3.0.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}

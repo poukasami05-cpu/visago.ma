@@ -1,0 +1,15 @@
+name: Mobile — EAS Build
+
+# Build EAS implémenté en Phase 5.
+# Inactif tant que le compte Expo / les identifiants EAS ne sont pas fournis.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    name: Placeholder (Phase 5)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rien à faire
+        run: echo "Build EAS non configuré — à implémenter en Phase 5."

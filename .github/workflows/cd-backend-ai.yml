@@ -1,0 +1,16 @@
+name: CD — API + AI Agent
+
+# Déploiement automatique implémenté en Phase 6.
+# Ce workflow est volontairement inactif et ne consomme aucun secret tant que
+# l'hébergeur / le VPS ne sont pas confirmés.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    name: Placeholder (Phase 6)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rien à faire
+        run: echo "Déploiement API/AI non configuré — à implémenter en Phase 6."

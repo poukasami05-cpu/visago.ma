@@ -1,0 +1,268 @@
+// VISAGO — schéma PostgreSQL (source de vérité)
+// Les énums TypeScript de référence vivent dans @visago/shared-types.
+// Prisma ne peut pas importer de constantes TS : les valeurs sont donc dupliquées ici
+// volontairement et doivent rester synchronisées.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_DATABASE_URL")
+}
+
+enum UserRole {
+  CLIENT
+  ADVISOR
+  ADMIN
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  AI_REVIEWING
+  ADVISOR_REVIEW
+  ACTION_REQUIRED
+  READY_FOR_DEPOSIT
+  COMPLETED
+  CLOSED
+}
+
+enum DocumentSlot {
+  PHOTO
+  PASSPORT
+  CIN_RECTO
+  CIN_VERSO
+  EXTRAS
+}
+
+enum DocumentStatus {
+  PENDING_UPLOAD
+  UPLOADED
+  AI_CHECKED
+  ACCEPTED
+  REJECTED
+  PURGED
+}
+
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+  CMI
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  REFUNDED
+}
+
+enum ConsentType {
+  LAW_09_08
+}
+
+enum NoteVisibility {
+  INTERNAL
+  CLIENT
+}
+
+enum DeletionRequestStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  REJECTED
+}
+
+enum OtpChannel {
+  EMAIL
+  SMS
+}
+
+model User {
+  id        String   @id @default(uuid()) @db.Uuid
+  authId    String?  @unique @map("auth_id")
+  email     String   @unique
+  phone     String?
+  fullName  String   @map("full_name")
+  role      UserRole @default(CLIENT)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  advisedApplications      Application[]     @relation("AdvisorApplications")
+  clientApplications       Application[]     @relation("ClientApplications")
+  statusEvents             StatusEvent[]     @relation("StatusEventActor")
+  notes                    AdvisorNote[]     @relation("NoteAuthor")
+  payments                 Payment[]         @relation("PaymentRecorder")
+  handledDeletionRequests  DeletionRequest[] @relation("DeletionHandler")
+
+  @@index([role])
+  @@map("users")
+}
+
+model Application {
+  id                String            @id @default(uuid()) @db.Uuid
+  reference         String            @unique
+  packId            String            @map("pack_id")
+  status            ApplicationStatus @default(SUBMITTED)
+  locale            String            @default("fr")
+  firstName         String            @map("first_name")
+  lastName          String            @map("last_name")
+  email             String
+  phone             String
+  birthDate         DateTime?         @map("birth_date") @db.Date
+  nationality       String?
+  city              String?
+  address           String?
+  plannedReturnDate DateTime?         @map("planned_return_date") @db.Date
+  advisorId         String?           @map("advisor_id") @db.Uuid
+  clientId          String?           @map("client_id") @db.Uuid
+  completedAt       DateTime?         @map("completed_at")
+  closedAt          DateTime?         @map("closed_at")
+  createdAt         DateTime          @default(now()) @map("created_at")
+  updatedAt         DateTime          @updatedAt @map("updated_at")
+
+  advisor          User?             @relation("AdvisorApplications", fields: [advisorId], references: [id], onDelete: SetNull)
+  client           User?             @relation("ClientApplications", fields: [clientId], references: [id], onDelete: SetNull)
+  documents        Document[]
+  consents         ConsentLog[]
+  payments         Payment[]
+  statusEvents     StatusEvent[]
+  notes            AdvisorNote[]
+  deletionRequests DeletionRequest[]
+
+  @@index([status])
+  @@index([packId])
+  @@index([createdAt])
+  @@index([advisorId])
+  @@map("applications")
+}
+
+model Document {
+  id            String         @id @default(uuid()) @db.Uuid
+  applicationId String         @map("application_id") @db.Uuid
+  slot          DocumentSlot
+  status        DocumentStatus @default(PENDING_UPLOAD)
+  storagePath   String         @map("storage_path")
+  fileName      String         @map("file_name")
+  mimeType      String         @map("mime_type")
+  sizeBytes     Int            @map("size_bytes")
+  checksum      String?
+  aiVerdict     String?        @map("ai_verdict")
+  uploadedAt    DateTime?      @map("uploaded_at")
+  purgedAt      DateTime?      @map("purged_at")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+  @@index([slot])
+  @@index([status])
+  @@map("documents")
+}
+
+model ConsentLog {
+  id            String      @id @default(uuid()) @db.Uuid
+  applicationId String      @map("application_id") @db.Uuid
+  type          ConsentType @default(LAW_09_08)
+  textVersion   String      @map("text_version")
+  textHash      String      @map("text_hash")
+  accepted      Boolean     @default(true)
+  ipHash        String      @map("ip_hash")
+  userAgent     String?     @map("user_agent")
+  acceptedAt    DateTime    @default(now()) @map("accepted_at")
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+  @@map("consent_logs")
+}
+
+model Payment {
+  id           String        @id @default(uuid()) @db.Uuid
+  applicationId String       @map("application_id") @db.Uuid
+  method       PaymentMethod
+  amountMad    Int           @map("amount_mad")
+  status       PaymentStatus @default(PENDING)
+  reference    String?
+  note         String?
+  recordedById String        @map("recorded_by_id") @db.Uuid
+  recordedAt   DateTime      @default(now()) @map("recorded_at")
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  recordedBy  User        @relation("PaymentRecorder", fields: [recordedById], references: [id])
+
+  @@index([applicationId])
+  @@index([recordedAt])
+  @@map("payments")
+}
+
+model StatusEvent {
+  id            String             @id @default(uuid()) @db.Uuid
+  applicationId String             @map("application_id") @db.Uuid
+  fromStatus    ApplicationStatus? @map("from_status")
+  toStatus      ApplicationStatus  @map("to_status")
+  reason        String?
+  automatic     Boolean            @default(false)
+  actorId       String?            @map("actor_id") @db.Uuid
+  actorRole     UserRole?          @map("actor_role")
+  createdAt     DateTime           @default(now()) @map("created_at")
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  actor       User?       @relation("StatusEventActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([applicationId, createdAt])
+  @@index([toStatus])
+  @@map("status_events")
+}
+
+model AdvisorNote {
+  id            String         @id @default(uuid()) @db.Uuid
+  applicationId String         @map("application_id") @db.Uuid
+  authorId      String         @map("author_id") @db.Uuid
+  body          String         @db.Text
+  visibility    NoteVisibility @default(INTERNAL)
+  createdAt     DateTime       @default(now()) @map("created_at")
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  author      User        @relation("NoteAuthor", fields: [authorId], references: [id])
+
+  @@index([applicationId])
+  @@map("advisor_notes")
+}
+
+model DeletionRequest {
+  id             String                @id @default(uuid()) @db.Uuid
+  applicationId  String?               @map("application_id") @db.Uuid
+  requesterEmail String                @map("requester_email")
+  reason         String?
+  status         DeletionRequestStatus @default(PENDING)
+  requestedAt    DateTime              @default(now()) @map("requested_at")
+  handledAt      DateTime?             @map("handled_at")
+  handledById    String?               @map("handled_by_id") @db.Uuid
+
+  application Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  handledBy   User?        @relation("DeletionHandler", fields: [handledById], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([requestedAt])
+  @@map("deletion_requests")
+}
+
+model OtpChallenge {
+  id            String     @id @default(uuid()) @db.Uuid
+  reference     String
+  applicationId String?    @map("application_id") @db.Uuid
+  contactHash   String     @map("contact_hash")
+  codeHash      String     @map("code_hash")
+  channel       OtpChannel
+  attempts      Int        @default(0)
+  expiresAt     DateTime   @map("expires_at")
+  consumedAt    DateTime?  @map("consumed_at")
+  createdAt     DateTime   @default(now()) @map("created_at")
+
+  @@index([reference])
+  @@index([expiresAt])
+  @@map("otp_challenges")
+}

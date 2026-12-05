@@ -1,0 +1,9 @@
+# CODEOWNERS — [À COMPLÉTER]
+# Remplacer les propriétaires par les équipes GitHub réelles.
+# Exemple :
+# *                       @visago/platform-team
+# /apps/web/              @visago/frontend-team
+# /apps/api/              @visago/backend-team
+# /apps/ai-agent/         @visago/ai-team
+# /packages/database/     @visago/data-team
+# /infra/                 @visago/ops-team
