@@ -71,9 +71,7 @@ export class DocumentService {
 
     const uploads: SignedUploadTarget[] = [];
     for (const file of input.files) {
-      uploads.push(
-        await createUploadTarget(this.deps, applicationId, input.slot, file, context),
-      );
+      uploads.push(await createUploadTarget(this.deps, applicationId, input.slot, file, context));
     }
     return { uploads };
   }

@@ -75,10 +75,7 @@ export async function createUploadTarget(
     mimeType: mime,
     sizeBytes: file.sizeBytes,
   });
-  const signed = await deps.storage.createSignedUploadUrl(
-    storagePath,
-    deps.uploadUrlTtlSeconds,
-  );
+  const signed = await deps.storage.createSignedUploadUrl(storagePath, deps.uploadUrlTtlSeconds);
   await deps.audit.record({
     action: 'DOCUMENT_UPLOAD_URL_ISSUED',
     entityType: 'Application',

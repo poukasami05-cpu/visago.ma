@@ -3,6 +3,8 @@ dist
 .next
 .turbo
 coverage
+.pytest_cache
+**/.pytest_cache/**
 pnpm-lock.yaml
 apps/mobile/ios
 apps/mobile/android

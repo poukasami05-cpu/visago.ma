@@ -9,8 +9,7 @@ import { referenceParamsSchema } from '../schemas/params';
 import { buildServiceContext, extractBearerToken, headerValue } from './request-context';
 
 function trackingToken(request: FastifyRequest): string {
-  const token =
-    headerValue(request, 'x-tracking-token') ?? extractBearerToken(request);
+  const token = headerValue(request, 'x-tracking-token') ?? extractBearerToken(request);
   if (!token) throw unauthorized('Jeton de suivi requis.');
   return token;
 }

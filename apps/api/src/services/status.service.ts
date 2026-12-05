@@ -1,8 +1,4 @@
-import {
-  canTransition,
-  type ApplicationStatus,
-  type UserRole,
-} from '@visago/shared-types';
+import { canTransition, type ApplicationStatus, type UserRole } from '@visago/shared-types';
 import { AppError, badRequest, forbidden, notFound } from '../errors/app-error';
 import type { ApplicationRepository, StatusEventRepository } from '../repositories/ports';
 import type { ApplicationRecord } from '../repositories/types';
@@ -79,7 +75,10 @@ export class StatusService {
         throw forbidden('Seul un administrateur peut clôturer un dossier.');
       }
       if (!options.reason) {
-        throw badRequest('CLOSE_REASON_REQUIRED', 'Un motif est obligatoire pour clôturer un dossier.');
+        throw badRequest(
+          'CLOSE_REASON_REQUIRED',
+          'Un motif est obligatoire pour clôturer un dossier.',
+        );
       }
     }
     if (application.status !== to && !canTransition(application.status, to)) {

@@ -9,7 +9,11 @@ import type {
   DocumentRepository,
 } from '../repositories/ports';
 import type { AiDocumentFindingRecord, AiReportRecord } from '../repositories/types';
-import { aiResultSchema, type AiFindingInput, type AiResultInput } from '../schemas/ai-result.schema';
+import {
+  aiResultSchema,
+  type AiFindingInput,
+  type AiResultInput,
+} from '../schemas/ai-result.schema';
 import type { ServiceContext } from '../types/context';
 import type { AuditService } from './audit.service';
 import type { StatusService } from './status.service';

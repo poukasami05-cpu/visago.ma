@@ -87,7 +87,8 @@ export class OtpService {
 
   private contactMatches(application: ApplicationRecord, input: OtpRequestInput): boolean {
     if (input.email && input.email.toLowerCase() === application.email.toLowerCase()) return true;
-    if (input.phone && normalizePhone(input.phone) === normalizePhone(application.phone)) return true;
+    if (input.phone && normalizePhone(input.phone) === normalizePhone(application.phone))
+      return true;
     return false;
   }
 

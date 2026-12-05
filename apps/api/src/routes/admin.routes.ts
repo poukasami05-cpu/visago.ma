@@ -3,21 +3,13 @@ import { statusUpdateSchema } from '@visago/validation';
 import { parseWith } from '../errors/validation';
 import type { Services } from '../services';
 import type { AppDeps } from '../types/deps';
-import {
-  adminListQuerySchema,
-  noteInputSchema,
-  paymentInputSchema,
-} from '../schemas/admin.schema';
+import { adminListQuerySchema, noteInputSchema, paymentInputSchema } from '../schemas/admin.schema';
 import { idParamsSchema } from '../schemas/params';
 import type { UserRecord } from '../repositories/types';
 import { buildServiceContext, extractBearerToken } from './request-context';
 
 /** Back-office : toutes les routes exigent un JWT Supabase rôle ADVISOR/ADMIN. */
-export function registerAdminRoutes(
-  app: FastifyInstance,
-  deps: AppDeps,
-  services: Services,
-): void {
+export function registerAdminRoutes(app: FastifyInstance, deps: AppDeps, services: Services): void {
   const authenticate = (request: FastifyRequest): Promise<UserRecord> =>
     services.admin.authenticate(extractBearerToken(request));
   const contextFor = (request: FastifyRequest) =>
@@ -85,7 +77,12 @@ export function registerAdminRoutes(
       const user = await authenticate(request);
       const { id } = parseWith(idParamsSchema, request.params);
       const input = parseWith(paymentInputSchema, request.body);
-      const result = await services.adminActions.recordPayment(user, id, input, contextFor(request));
+      const result = await services.adminActions.recordPayment(
+        user,
+        id,
+        input,
+        contextFor(request),
+      );
       return reply.status(201).send(result);
     },
   );

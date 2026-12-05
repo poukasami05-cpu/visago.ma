@@ -1,9 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import {
-  AI_ANALYSIS_COLLECTION,
-  AUDIT_LOG_COLLECTION,
-  PrismaClient,
-} from '@visago/database';
+import { AI_ANALYSIS_COLLECTION, AUDIT_LOG_COLLECTION, PrismaClient } from '@visago/database';
 import { assertEnv } from '@visago/validation';
 import { MongoClient } from 'mongodb';
 import Redis from 'ioredis';
@@ -21,7 +17,10 @@ import { PrismaOtpRepository } from './repositories/prisma/otp.repository';
 import { PrismaPaymentRepository } from './repositories/prisma/payment.repository';
 import { PrismaStatusEventRepository } from './repositories/prisma/status-event.repository';
 import { PrismaUserRepository } from './repositories/prisma/user.repository';
-import { MongoAiReportRepository, MongoAuditLogRepository } from './repositories/mongo/mongo.repositories';
+import {
+  MongoAiReportRepository,
+  MongoAuditLogRepository,
+} from './repositories/mongo/mongo.repositories';
 import { ensureMongoIndexes } from './repositories/mongo/indexes';
 import { SupabaseStorageRepository } from './repositories/supabase/supabase-storage.repository';
 import type { AiReportRecord, AuditRecord } from './repositories/types';
@@ -107,7 +106,7 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  const message = error instanceof Error ? error.stack ?? error.message : String(error);
+  const message = error instanceof Error ? (error.stack ?? error.message) : String(error);
   process.stderr.write(`Démarrage de l'API impossible : ${message}\n`);
   process.exit(1);
 });

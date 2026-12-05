@@ -6,8 +6,8 @@
   "description": "API Visago -- Fastify + Prisma + BullMQ + Supabase Storage + MongoDB",
   "scripts": {
     "dev": "node ../../infra/scripts/run-with-env.mjs tsx watch src/server.ts",
-    "start": "node ../../infra/scripts/run-with-env.mjs tsx src/server.ts",
-    "build": "tsc --noEmit",
+    "start": "node ../../infra/scripts/run-with-env.mjs node dist/server.js",
+    "build": "tsc -p tsconfig.build.json",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

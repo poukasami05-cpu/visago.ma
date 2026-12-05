@@ -7,13 +7,13 @@ services:
     runtime: node
     plan: starter
     region: frankfurt
-    buildCommand: corepack enable && pnpm install --frozen-lockfile
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm exec turbo run build --filter=@visago/api
     startCommand: pnpm --filter @visago/api start
     healthCheckPath: /health
     autoDeploy: false
     envVars:
       - key: NODE_VERSION
-        value: '22'
+        value: '24'
       - key: NODE_ENV
         value: production
       - key: API_PORT
@@ -91,8 +91,8 @@ services:
     plan: starter
     region: frankfurt
     rootDir: apps/ai-agent
-    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     autoDeploy: false
     envVars:

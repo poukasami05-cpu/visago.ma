@@ -193,4 +193,3 @@ export class InMemoryStatusEventRepository implements StatusEventRepository {
     return this.items.filter((item) => item.applicationId === applicationId);
   }
 }
-

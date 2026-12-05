@@ -28,10 +28,6 @@ export class MongoAuditLogRepository implements AuditLogRepository {
   }
 
   async listByApplication(applicationId: string, limit: number): Promise<readonly AuditRecord[]> {
-    return this.collection
-      .find({ applicationId })
-      .sort({ createdAt: -1 })
-      .limit(limit)
-      .toArray();
+    return this.collection.find({ applicationId }).sort({ createdAt: -1 }).limit(limit).toArray();
   }
 }

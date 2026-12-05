@@ -1,10 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { BASE_APPLICANT, createHarness, type TestHarness } from './support/harness';
-import {
-  consentViaApi,
-  createApplicationViaApi,
-  type CreatedApplication,
-} from './support/api';
+import { consentViaApi, createApplicationViaApi, type CreatedApplication } from './support/api';
 
 let harness: TestHarness;
 

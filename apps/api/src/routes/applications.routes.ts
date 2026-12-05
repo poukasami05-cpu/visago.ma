@@ -1,9 +1,5 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
-import {
-  consentSchema,
-  createApplicationSchema,
-  uploadRequestSchema,
-} from '@visago/validation';
+import { consentSchema, createApplicationSchema, uploadRequestSchema } from '@visago/validation';
 import { parseWith } from '../errors/validation';
 import type { Services } from '../services';
 import type { AppDeps } from '../types/deps';
@@ -59,11 +55,7 @@ export function registerApplicationRoutes(
     async (request, reply) => {
       const { id } = parseWith(idParamsSchema, request.params);
       const input = parseWith(uploadRequestSchema, request.body);
-      const result = await services.documents.requestUploadUrls(
-        id,
-        input,
-        contextFor(request),
-      );
+      const result = await services.documents.requestUploadUrls(id, input, contextFor(request));
       return reply.status(201).send(result);
     },
   );

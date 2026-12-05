@@ -1,7 +1,4 @@
-import {
-  normalizeReference,
-  type TrackingSummary,
-} from '@visago/shared-types';
+import { normalizeReference, type TrackingSummary } from '@visago/shared-types';
 import { forbidden, notFound } from '../errors/app-error';
 import type {
   AiReportRepository,

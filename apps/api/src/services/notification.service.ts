@@ -19,11 +19,7 @@ export class NotificationService {
   }
 
   async clientMessage(application: ApplicationRecord, body: string): Promise<void> {
-    await this.sendAll(
-      `Message de votre conseiller – ${application.reference}`,
-      body,
-      application,
-    );
+    await this.sendAll(`Message de votre conseiller – ${application.reference}`, body, application);
   }
 
   private async sendAll(
@@ -31,9 +27,7 @@ export class NotificationService {
     body: string,
     application: ApplicationRecord,
   ): Promise<void> {
-    const jobs: NotificationJob[] = [
-      { channel: 'EMAIL', to: application.email, subject, body },
-    ];
+    const jobs: NotificationJob[] = [{ channel: 'EMAIL', to: application.email, subject, body }];
     if (application.phone) {
       jobs.push({ channel: 'WHATSAPP', to: application.phone, subject, body });
     }

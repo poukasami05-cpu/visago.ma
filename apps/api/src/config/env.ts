@@ -106,7 +106,7 @@ export function loadConfig(env: Env = process.env): AppConfig {
     nodeEnv,
     isTest: nodeEnv === 'test',
     isProduction,
-    port: integer(env, 'API_PORT', 4000),
+    port: integer(env, 'PORT', integer(env, 'API_PORT', 4000)),
     host: text(env, 'API_HOST', '0.0.0.0'),
     webOrigin: text(env, 'WEB_ORIGIN', 'http://localhost:3000'),
     apiBaseUrl: text(env, 'API_BASE_URL', 'http://localhost:4000'),

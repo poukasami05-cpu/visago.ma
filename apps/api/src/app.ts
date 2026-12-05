@@ -47,9 +47,7 @@ function installRawBodyParser(app: FastifyInstance): void {
 /** Assemble l'application Fastify avec les dépendances injectées (réelles ou fakes). */
 export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   const app = Fastify({
-    logger: deps.config.isTest
-      ? false
-      : { level: deps.config.logLevel, redact: REDACT_PATHS },
+    logger: deps.config.isTest ? false : { level: deps.config.logLevel, redact: REDACT_PATHS },
     bodyLimit: deps.config.bodyLimitBytes,
     genReqId: () => randomUUID(),
     trustProxy: true,

@@ -7,10 +7,7 @@ function isoDate(value: Date | null): string | null {
 }
 
 /** Construit et signe (HMAC) l'appel à l'agent IA avec des URLs signées TTL 300 s. */
-export async function processAiAnalysisJob(
-  deps: AppDeps,
-  job: AiAnalysisJob,
-): Promise<void> {
+export async function processAiAnalysisJob(deps: AppDeps, job: AiAnalysisJob): Promise<void> {
   const application = await deps.repositories.applications.findById(job.applicationId);
   if (!application) throw new Error(`Dossier introuvable : ${job.applicationId}`);
 

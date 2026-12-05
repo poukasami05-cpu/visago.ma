@@ -73,7 +73,12 @@ export class AdminActionsService {
     });
   }
 
-  async addNote(user: UserRecord, applicationId: string, input: NoteInput, context: ServiceContext) {
+  async addNote(
+    user: UserRecord,
+    applicationId: string,
+    input: NoteInput,
+    context: ServiceContext,
+  ) {
     const application = await loadScopedApplication(this.deps.applications, user, applicationId);
     const note = await this.deps.notes.create({
       applicationId,

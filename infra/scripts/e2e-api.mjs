@@ -19,6 +19,9 @@ const OTP_CODE = process.env.E2E_OTP_CODE ?? '';
 const WAIT_MS = Number.parseInt(process.env.E2E_WAIT_MS ?? '180000', 10);
 const PACK_ID = process.env.E2E_PACK_ID ?? 'premium';
 const CONSENT_VERSION = process.env.CONSENT_TEXT_VERSION ?? 'law-09-08-v1';
+const PLANNED_RETURN_DATE = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+  .toISOString()
+  .slice(0, 10);
 
 const PNG_1X1 = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
@@ -93,7 +96,7 @@ async function main() {
         phone: PHONE,
         birthDate: '1990-01-01',
         nationality: 'MA',
-        plannedReturnDate: '2026-12-01',
+        plannedReturnDate: PLANNED_RETURN_DATE,
       },
     }),
   });

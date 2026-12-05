@@ -1,7 +1,4 @@
-import {
-  generateReference,
-  type ApplicationCreatedResponse,
-} from '@visago/shared-types';
+import { generateReference, type ApplicationCreatedResponse } from '@visago/shared-types';
 import type { CreateApplicationInput } from '@visago/validation';
 import { AppError, notFound } from '../errors/app-error';
 import { parseOptionalDate } from '../lib/dates';

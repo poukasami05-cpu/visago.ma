@@ -79,9 +79,7 @@ describe('webhook IA', () => {
     const report = harness.fakes.aiReports.items[0];
     expect(report?.documents[0]?.extracted.documentNumberMasked).toBe('*****4567');
     expect(report?.documents[0]?.extracted.fullNameMasked).toBe('A. A.');
-    expect(harness.fakes.auditLogs.items.some((e) => e.action === 'AI_REPORT_RECEIVED')).toBe(
-      true,
-    );
+    expect(harness.fakes.auditLogs.items.some((e) => e.action === 'AI_REPORT_RECEIVED')).toBe(true);
   });
 
   it('refuse une signature invalide et un rejeu hors fenêtre', async () => {
