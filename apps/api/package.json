@@ -3,5 +3,37 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Placeholder — implémenté en Phase 2 (Fastify + Prisma + BullMQ)."
+  "description": "API Visago -- Fastify + Prisma + BullMQ + Supabase Storage + MongoDB",
+  "scripts": {
+    "dev": "node ../../infra/scripts/run-with-env.mjs tsx watch src/server.ts",
+    "start": "node ../../infra/scripts/run-with-env.mjs tsx src/server.ts",
+    "build": "tsc --noEmit",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/swagger": "^9.9.5",
+    "@fastify/swagger-ui": "^6.1.5",
+    "@supabase/supabase-js": "^2.120.0",
+    "@visago/database": "workspace:*",
+    "@visago/shared-types": "workspace:*",
+    "@visago/validation": "workspace:*",
+    "bullmq": "^6.7.12",
+    "fastify": "^5.12.8",
+    "ioredis": "^6.1.1",
+    "mongodb": "^6.22.0",
+    "nodemailer": "^10.6.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/nodemailer": "^8.0.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
 }

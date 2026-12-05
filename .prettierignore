@@ -12,3 +12,5 @@ apps/api/tsconfig.json
 apps/web/tsconfig.json
 apps/mobile/app.json
 apps/mobile/eas.json
+# Spécification de référence, conservée telle quelle
+docs/MASTER_PROMPT.md
