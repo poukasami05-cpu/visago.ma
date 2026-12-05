@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkEnv, formatEnvCheck, isPlaceholderValue } from '../env';
+import { checkEnv, formatEnvCheck, isPlaceholderValue, resolveEnvScopes } from '../env';
 
 const webEnv = {
   APP_BASE_URL: 'https://visago.ma',
@@ -74,6 +74,48 @@ describe('checkEnv', () => {
   it('ignore les variables optionnelles vides', () => {
     const result = checkEnv(webEnv, ['web']);
     expect(result.issues.some((issue) => issue.key === 'SENTRY_DSN')).toBe(false);
+  });
+});
+
+describe('resolveEnvScopes', () => {
+  it('vérifie core par défaut', () => {
+    expect(resolveEnvScopes()).toEqual(['core']);
+    expect(resolveEnvScopes('core')).toEqual(['core']);
+  });
+
+  it('ajoute core à une application', () => {
+    expect(resolveEnvScopes('api')).toEqual(['core', 'api']);
+    expect(resolveEnvScopes('ai-agent')).toEqual(['core', 'ai-agent']);
+    expect(resolveEnvScopes('ai')).toEqual(['core', 'ai-agent']);
+    expect(resolveEnvScopes('web')).toEqual(['core', 'web']);
+    expect(resolveEnvScopes('mobile')).toEqual(['core', 'mobile']);
+    expect(resolveEnvScopes('deploy')).toEqual(['core', 'deploy']);
+  });
+
+  it('rejette une application inconnue', () => {
+    expect(() => resolveEnvScopes('inconnue')).toThrow(/inconnue/);
+  });
+});
+
+describe('checkEnv (core)', () => {
+  const coreEnv = {
+    APP_BASE_URL: 'https://visago.ma',
+    DATABASE_URL: 'postgresql://postgres:pass@db.supabase.co:6543/postgres',
+    DIRECT_DATABASE_URL: 'postgresql://postgres:pass@db.supabase.co:5432/postgres',
+  };
+
+  it('ne vérifie que core par défaut', () => {
+    const result = checkEnv(coreEnv);
+    expect(result.scopes).toEqual(['core']);
+    expect(result.ok).toBe(true);
+  });
+
+  it('signale les variables Postgres manquantes en core', () => {
+    const result = checkEnv({ APP_BASE_URL: 'https://visago.ma' });
+    expect(result.issues.map((issue) => issue.key).sort()).toEqual([
+      'DATABASE_URL',
+      'DIRECT_DATABASE_URL',
+    ]);
   });
 });
 

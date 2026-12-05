@@ -1,4 +1,4 @@
-import { ENV_VARIABLES, type EnvScope, type EnvVariableGroup } from './env.variables';
+import { ENV_APPS, ENV_VARIABLES, type EnvScope, type EnvVariableGroup } from './env.variables';
 
 export interface EnvIssue {
   readonly key: string;
@@ -34,18 +34,32 @@ function currentEnv(): Record<string, string | undefined> {
 }
 
 /**
- * Valide les variables d'environnement. Sans `scopes`, vérifie toute la plateforme.
+ * Résout les scopes à vérifier pour une application.
+ * `core` est toujours inclus ; `core` seul est valide.
+ */
+export function resolveEnvScopes(app?: string): readonly EnvScope[] {
+  if (!app || app === 'core') return ['core'];
+  const normalized = app === 'ai' ? 'ai-agent' : app;
+  if ((ENV_APPS as readonly string[]).includes(normalized)) {
+    return ['core', normalized as EnvScope];
+  }
+  throw new Error(
+    `Application inconnue : "${app}". Valeurs acceptées : core, api, ai-agent, web, mobile, deploy.`,
+  );
+}
+
+/**
+ * Valide les variables d'environnement d'un ensemble de scopes (défaut : `core`).
  * Les variables optionnelles vides sont ignorées ; les requises vides sont signalées.
  */
 export function checkEnv(
   env: Record<string, string | undefined> = currentEnv(),
-  scopes?: readonly EnvScope[],
+  scopes: readonly EnvScope[] = ['core'],
 ): EnvCheckResult {
-  const activeScopes = scopes ?? [];
-  const specs =
-    activeScopes.length === 0
-      ? ENV_VARIABLES
-      : ENV_VARIABLES.filter((spec) => spec.scopes.some((scope) => activeScopes.includes(scope)));
+  const activeScopes: readonly EnvScope[] = scopes.length > 0 ? scopes : ['core'];
+  const specs = ENV_VARIABLES.filter((spec) =>
+    spec.scopes.some((scope) => activeScopes.includes(scope)),
+  );
 
   const issues: EnvIssue[] = [];
   let checked = 0;
@@ -98,12 +112,15 @@ export function formatEnvCheck(result: EnvCheckResult): string {
   return lines.join('\n');
 }
 
-/** Lève une erreur explicite si l'environnement requis par une application est incomplet. */
+/**
+ * Lève une erreur explicite si l'environnement requis par une application est incomplet.
+ * Les variables `core` sont toujours requises en plus du scope donné.
+ */
 export function assertEnv(
   scope: EnvScope,
   env: Record<string, string | undefined> = currentEnv(),
 ): void {
-  const result = checkEnv(env, [scope]);
+  const result = checkEnv(env, resolveEnvScopes(scope));
   if (!result.ok) {
     throw new Error(formatEnvCheck(result));
   }
