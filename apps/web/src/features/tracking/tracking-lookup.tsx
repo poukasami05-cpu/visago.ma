@@ -1,10 +1,12 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { normalizeReference } from '@visago/shared-types';
 import { otpRequestSchema, otpSchema } from '@visago/validation';
 import { apiClient } from '@/lib/api-client';
+import { useMessages } from '@/lib/use-messages';
+import { translateValidationMessage } from '@/lib/i18n';
 
 interface TrackingLookupProps {
   readonly initialReference: string;
@@ -12,7 +14,8 @@ interface TrackingLookupProps {
 
 export function TrackingLookup({ initialReference }: TrackingLookupProps) {
   const router = useRouter();
-  const locale = usePathname().split('/')[1] || 'fr';
+  const { locale, messages } = useMessages();
+  const copy = messages.tracking;
   const [reference, setReference] = useState(initialReference);
   const [channel, setChannel] = useState<'email' | 'phone'>('email');
   const [identity, setIdentity] = useState('');
@@ -33,7 +36,7 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
       [channel]: identity,
     });
     if (!input.success) {
-      setError(input.error.issues[0]?.message ?? 'Vérifiez les informations.');
+      setError(translateValidationMessage(input.error.issues[0]?.message ?? '', locale));
       return;
     }
     setBusy(true);
@@ -41,9 +44,9 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
       const result = await apiClient.requestTrackingOtp(input.data);
       setOtpSent(true);
       setDevCode(process.env.NODE_ENV === 'development' && result.devCode ? result.devCode : '');
-      setMessage('Si un dossier correspond à ces informations, un code vient d’être envoyé.');
+      setMessage(copy.sent);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Envoi du code impossible.');
+      setError(cause instanceof Error ? translateValidationMessage(cause.message, locale) : copy.sendFailed);
     } finally {
       setBusy(false);
     }
@@ -57,7 +60,7 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
       code,
     });
     if (!input.success) {
-      setError(input.error.issues[0]?.message ?? 'Code invalide.');
+      setError(translateValidationMessage(input.error.issues[0]?.message ?? '', locale));
       return;
     }
     setBusy(true);
@@ -66,7 +69,7 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
       sessionStorage.setItem(`visago-tracking:${session.reference}`, session.token);
       router.push(`/${locale}/suivi/${encodeURIComponent(session.reference)}`);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Vérification du code impossible.');
+      setError(cause instanceof Error ? translateValidationMessage(cause.message, locale) : copy.verifyFailed);
     } finally {
       setBusy(false);
     }
@@ -75,57 +78,56 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
   return (
     <div className="tracking-shell">
       <section className="tracking-card">
-        <p className="eyebrow">Suivi sécurisé</p>
-        <h2>{otpSent ? 'Vérifiez votre code.' : 'Retrouvez votre dossier.'}</h2>
-        <p>
-          Votre référence seule ne donne pas accès au dossier. Nous vérifions aussi votre e-mail ou
-          téléphone.
-        </p>
+        <p className="eyebrow">{copy.eyebrow}</p>
+        <h2>{otpSent ? copy.verifyTitle : copy.lookupTitle}</h2>
+        <p>{copy.accessHint}</p>
         {!otpSent ? (
           <form className="otp-form" onSubmit={requestCode}>
             <div className="form-field">
-              <label htmlFor="tracking-reference">Référence du dossier</label>
+              <label htmlFor="tracking-reference">{copy.reference}</label>
               <input
                 autoComplete="off"
                 id="tracking-reference"
+                dir="ltr"
                 onChange={(event) => setReference(event.currentTarget.value)}
                 placeholder="VSG-26-ABCD"
                 required
                 value={reference}
               />
             </div>
-            <div aria-label="Choisir le moyen de réception" className="channel-switch" role="group">
+            <div aria-label={copy.receiveChannel} className="channel-switch" role="group">
               <button
                 aria-pressed={channel === 'email'}
                 onClick={() => setChannel('email')}
                 type="button"
               >
-                E-mail
+                {copy.email}
               </button>
               <button
                 aria-pressed={channel === 'phone'}
                 onClick={() => setChannel('phone')}
                 type="button"
               >
-                Téléphone
+                {copy.phone}
               </button>
             </div>
             <div className="form-field">
               <label htmlFor="tracking-identity">
-                {channel === 'email' ? 'Adresse e-mail' : 'Téléphone'}
+                {channel === 'email' ? copy.email : copy.phone}
               </label>
               <input
                 autoComplete={channel === 'email' ? 'email' : 'tel'}
                 id="tracking-identity"
+                dir="ltr"
                 onChange={(event) => setIdentity(event.currentTarget.value)}
-                placeholder={channel === 'email' ? 'vous@exemple.ma' : '06 12 34 56 78'}
+                placeholder={channel === 'email' ? copy.emailExample : copy.phoneExample}
                 required
                 type={channel === 'email' ? 'email' : 'tel'}
                 value={identity}
               />
             </div>
             <button className="button button-primary" disabled={busy} type="submit">
-              {busy ? 'Envoi…' : 'Recevoir un code'} <span aria-hidden="true">→</span>
+              {busy ? copy.sending : copy.sendCode} <span aria-hidden="true">→</span>
             </button>
           </form>
         ) : (
@@ -135,11 +137,11 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
             </p>
             {devCode && (
               <p className="preview-otp" role="status">
-                Aperçu développeur · code de démonstration <strong>{devCode}</strong>
+                {copy.developerCode} <strong dir="ltr">{devCode}</strong>
               </p>
             )}
             <div className="form-field">
-              <label htmlFor="tracking-code">Code à 6 chiffres</label>
+              <label htmlFor="tracking-code">{copy.code}</label>
               <input
                 autoComplete="one-time-code"
                 id="tracking-code"
@@ -153,10 +155,10 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
               />
             </div>
             <button className="button button-primary" disabled={busy} type="submit">
-              {busy ? 'Vérification…' : 'Accéder au suivi'} <span aria-hidden="true">→</span>
+              {busy ? copy.verifying : copy.verify} <span aria-hidden="true">→</span>
             </button>
             <button className="text-link" onClick={() => setOtpSent(false)} type="button">
-              Modifier ma référence ou mes coordonnées
+              {copy.editIdentity}
             </button>
           </form>
         )}

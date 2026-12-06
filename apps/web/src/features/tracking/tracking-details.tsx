@@ -2,21 +2,19 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { usePathname, useRouter } from 'next/navigation';
-import { STATUS_LABELS_FR, getPack, type ApplicationStatus } from '@visago/shared-types';
+import { useRouter } from 'next/navigation';
+import { getPack, type ApplicationStatus } from '@visago/shared-types';
 import { apiClient } from '@/lib/api-client';
 import type { TrackingRecord } from '@/lib/api-types';
+import { useMessages } from '@/lib/use-messages';
+import { translateValidationMessage } from '@/lib/i18n';
 
-const timeline: readonly { status: ApplicationStatus; label: string }[] = [
-  { status: 'SUBMITTED', label: 'Dossier soumis' },
-  { status: 'AI_REVIEWING', label: 'Pré-contrôle des documents' },
-  { status: 'ADVISOR_REVIEW', label: 'Vérification par un conseiller' },
-  { status: 'READY_FOR_DEPOSIT', label: 'Prêt pour le dépôt' },
-  { status: 'COMPLETED', label: 'Dossier terminé' },
+const timeline: readonly ApplicationStatus[] = [
+  'SUBMITTED', 'AI_REVIEWING', 'ADVISOR_REVIEW', 'READY_FOR_DEPOSIT', 'COMPLETED',
 ];
 
 function getTimelineIndex(status: ApplicationStatus): number {
-  const index = timeline.findIndex((step) => step.status === status);
+  const index = timeline.findIndex((step) => step === status);
   if (status === 'ACTION_REQUIRED') return 2;
   if (status === 'CLOSED') return timeline.length - 1;
   return Math.max(index, 0);
@@ -25,7 +23,8 @@ function getTimelineIndex(status: ApplicationStatus): number {
 export function TrackingDetails({ reference }: { readonly reference: string }) {
   const reduceMotion = useReducedMotion();
   const router = useRouter();
-  const locale = usePathname().split('/')[1] || 'fr';
+  const { locale, messages } = useMessages();
+  const copy = messages.tracking;
   const [record, setRecord] = useState<TrackingRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -40,7 +39,7 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
     try {
       setRecord(await apiClient.getTracking(reference, token));
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Le suivi est indisponible.');
+      setError(cause instanceof Error ? translateValidationMessage(cause.message, locale) : messages.errors.generic);
     } finally {
       setLoading(false);
     }
@@ -55,11 +54,11 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
   if (loading) {
     return (
       <div
-        aria-label="Chargement du dossier"
+        aria-label={copy.loadingLabel}
         className="tracking-card tracking-loading"
         role="status"
       >
-        Chargement du suivi sécurisé…
+        {copy.loading}
       </div>
     );
   }
@@ -68,10 +67,10 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
     return (
       <div className="tracking-card">
         <p className="tracking-error" role="alert">
-          {error || 'Aucun dossier à afficher.'}
+          {error || copy.none}
         </p>
         <button className="button button-primary" onClick={() => void loadTracking()} type="button">
-          Réessayer
+          {copy.retry}
         </button>
       </div>
     );
@@ -79,7 +78,8 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
 
   const currentIndex = getTimelineIndex(record.status);
   const pack = getPack(record.packId);
-  const date = new Intl.DateTimeFormat('fr-MA', { dateStyle: 'long' }).format(
+  const dateLocale = locale === 'fr' ? 'fr-MA' : locale === 'ar' ? 'ar-MA' : 'en-GB';
+  const date = new Intl.DateTimeFormat(dateLocale, { dateStyle: 'long' }).format(
     new Date(record.createdAt),
   );
 
@@ -88,59 +88,58 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
       <section className="tracking-card">
         <div className="tracking-header">
           <div>
-            <p className="eyebrow">Dossier créé le {date}</p>
-            <h2>Votre demande</h2>
-            <span className="tracking-reference">{record.reference}</span>
+            <p className="eyebrow">{copy.created.replace('{date}', date)}</p>
+            <h2>{copy.application}</h2>
+            <span className="tracking-reference" dir="ltr">{record.reference}</span>
           </div>
           <span
             className={`status-pill${record.status === 'COMPLETED' ? ' status-done' : ''}${record.status === 'ACTION_REQUIRED' || record.status === 'CLOSED' ? ' status-action' : ''}`}
           >
-            {STATUS_LABELS_FR[record.status]}
+            {copy.statusLabels[record.status]}
           </span>
         </div>
         <p className="field-hint">
-          {pack.name} · {pack.priceMad.toLocaleString('fr-MA')} DH
+          {messages.landing.packName[pack.id]} · <span dir="ltr">{pack.priceMad.toLocaleString('en-MA')} {messages.landing.currencyLabel}</span>
         </p>
-        <ol aria-label="Étapes du dossier" className="tracking-timeline">
-          {timeline.map((step, index) => (
+        <ol aria-label={copy.timeline} className="tracking-timeline">
+          {timeline.map((status, index) => (
             <motion.li
               animate={{ opacity: index <= currentIndex ? 1 : 0.55 }}
               className={`timeline-step${index < currentIndex ? ' is-complete' : ''}${index === currentIndex ? ' is-current' : ''}`}
-              key={step.status}
+              key={status}
               transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
             >
               <span aria-hidden="true" className="timeline-marker">
                 ✓
               </span>
               <span>
-                <strong>{step.label}</strong>
-                {index === currentIndex && <small>Étape actuelle</small>}
+                <strong>{copy.statuses[index]}</strong>
+                {index === currentIndex && <small>{copy.current}</small>}
               </span>
             </motion.li>
           ))}
         </ol>
         {record.status === 'ACTION_REQUIRED' && (
           <p className="tracking-error" role="status">
-            Une action est nécessaire. Contactez votre conseiller pour connaître les pièces à
-            compléter.
+            {copy.actionRequired}
           </p>
         )}
         {record.status === 'CLOSED' && (
           <p className="tracking-error" role="status">
-            Ce dossier est clôturé. Contactez Visago.ma si vous avez une question.
+            {copy.closed}
           </p>
         )}
-        <h3>Documents</h3>
+        <h3>{copy.documents}</h3>
         <div className="tracking-documents">
           {record.documents.map((document) => (
             <div className="tracking-document" key={document.slot}>
-              <span>{document.label}</span>
+              <span>{messages.landing.slots[document.slot].label}</span>
               <small>
                 {document.status === 'RECEIVED'
-                  ? 'Reçu'
+                  ? copy.received
                   : document.status === 'ACTION_REQUIRED'
-                    ? 'À compléter'
-                    : 'En attente'}
+                    ? copy.toComplete
+                    : copy.waiting}
               </small>
             </div>
           ))}
@@ -148,7 +147,7 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
         {record.aiSummary && <p className="tracking-summary">{record.aiSummary}</p>}
         {record.advisorMessages.length > 0 && (
           <section className="advisor-messages">
-            <h3>Messages de votre conseiller</h3>
+            <h3>{copy.advisorMessages}</h3>
             {record.advisorMessages.map((message) => (
               <p key={`${message.sentAt}-${message.message}`}>{message.message}</p>
             ))}
@@ -159,7 +158,7 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
           onClick={() => void loadTracking()}
           type="button"
         >
-          Actualiser le suivi <span aria-hidden="true">↻</span>
+          {copy.refresh} <span aria-hidden="true">↻</span>
         </button>
       </section>
     </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import type { PackId } from '@visago/shared-types';
+import { useMessages } from '@/lib/use-messages';
 
 export interface ApplicantFormState {
   firstName: string;
@@ -26,37 +27,17 @@ export const EMPTY_APPLICANT: ApplicantFormState = {
 
 const fields: {
   readonly key: keyof ApplicantFormState;
-  readonly label: string;
-  readonly placeholder: string;
   readonly type: string;
   readonly required: boolean;
 }[] = [
-  { key: 'firstName', label: 'Prénom', placeholder: 'Ex. Salma', type: 'text', required: true },
-  { key: 'lastName', label: 'Nom', placeholder: 'Ex. El Amrani', type: 'text', required: true },
-  {
-    key: 'email',
-    label: 'Adresse e-mail',
-    placeholder: 'vous@exemple.ma',
-    type: 'email',
-    required: true,
-  },
-  { key: 'phone', label: 'Téléphone', placeholder: '06 12 34 56 78', type: 'tel', required: true },
-  { key: 'birthDate', label: 'Date de naissance', placeholder: '', type: 'date', required: false },
-  {
-    key: 'nationality',
-    label: 'Nationalité (code pays)',
-    placeholder: 'MA',
-    type: 'text',
-    required: false,
-  },
-  { key: 'city', label: 'Ville', placeholder: 'Ex. Rabat', type: 'text', required: false },
-  {
-    key: 'plannedReturnDate',
-    label: 'Date de retour prévue',
-    placeholder: '',
-    type: 'date',
-    required: false,
-  },
+  { key: 'firstName', type: 'text', required: true },
+  { key: 'lastName', type: 'text', required: true },
+  { key: 'email', type: 'email', required: true },
+  { key: 'phone', type: 'tel', required: true },
+  { key: 'birthDate', type: 'date', required: false },
+  { key: 'nationality', type: 'text', required: false },
+  { key: 'city', type: 'text', required: false },
+  { key: 'plannedReturnDate', type: 'date', required: false },
 ];
 
 interface ApplicantFieldsProps {
@@ -76,13 +57,15 @@ export function ApplicantFields({
   onBlur,
   onPackChange,
 }: ApplicantFieldsProps) {
+  const { messages } = useMessages();
+  const copy = messages.form;
   return (
     <section className="form-card">
       <div className="form-card-heading">
         <span className="form-step">01</span>
         <div>
-          <h2>Vos informations</h2>
-          <p>Ces informations servent à préparer votre dossier.</p>
+          <h2>{copy.applicantTitle}</h2>
+          <p>{copy.applicantHint}</p>
         </div>
       </div>
       <div className="field-grid">
@@ -91,7 +74,7 @@ export function ApplicantFields({
           return (
             <div className="form-field" key={field.key}>
               <label htmlFor={field.key}>
-                {field.label}
+                {copy.field[field.key].label}
                 {field.required ? ' *' : ''}
               </label>
               <input
@@ -112,7 +95,8 @@ export function ApplicantFields({
                 name={field.key}
                 onBlur={() => onBlur(field.key)}
                 onChange={(event) => onChange(field.key, event.currentTarget.value)}
-                placeholder={field.placeholder}
+                dir={field.key === 'email' || field.key === 'phone' ? 'ltr' : undefined}
+                placeholder={copy.field[field.key].placeholder}
                 required={field.required}
                 type={field.type}
                 value={value[field.key]}
@@ -127,7 +111,7 @@ export function ApplicantFields({
         })}
       </div>
       <div className="form-field pack-select-label">
-        <label htmlFor="pack-select">Votre formule</label>
+        <label htmlFor="pack-select">{copy.pack}</label>
         <select
           id="pack-select"
           onChange={(event) => {
@@ -138,9 +122,9 @@ export function ApplicantFields({
           }}
           value={packId}
         >
-          <option value="standard">Pack Standard</option>
-          <option value="premium">Pack Premium</option>
-          <option value="gold">Pack Gold</option>
+          <option value="standard">{messages.landing.packName.standard}</option>
+          <option value="premium">{messages.landing.packName.premium}</option>
+          <option value="gold">{messages.landing.packName.gold}</option>
         </select>
       </div>
     </section>

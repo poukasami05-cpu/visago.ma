@@ -1,26 +1,17 @@
 "use client";
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { motion, useReducedMotion } from 'framer-motion';
 import { LandingOffers } from '@/components/sections/landing-offers';
-
-const steps = [
-  ['01', 'Choisissez votre pack', 'Un accompagnement adapté à votre projet et à vos besoins.'],
-  ['02', 'Transmettez vos documents', 'Déposez vos pièces dans un espace privé et sécurisé.'],
-  [
-    '03',
-    'Préparez votre dépôt',
-    'Un conseiller vérifie votre dossier et vous guide pour la suite.',
-  ],
-];
+import { useMessages } from '@/lib/use-messages';
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
 }
 
 export function LandingPage() {
-  const locale = usePathname().split('/')[1] || 'fr';
+  const { locale, messages } = useMessages();
+  const copy = messages.landing;
   const reduceMotion = useReducedMotion();
   const revealDuration = reduceMotion ? 0 : 0.24;
 
@@ -30,23 +21,22 @@ export function LandingPage() {
         <div className="page-wrap hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">
-              <span className="eyebrow-dot" /> Votre projet mérite un dossier bien préparé
+              <span className="eyebrow-dot" /> {copy.heroEyebrow}
             </p>
             <h1>
-              Le bon départ
+              {copy.heroTitleA}
               <br />
-              pour <em>votre visa.</em>
+              <em>{copy.heroTitleB}</em>
             </h1>
             <p className="hero-intro">
-              Des démarches plus claires, des documents bien préparés et un conseiller à vos côtés à
-              chaque étape.
+              {copy.heroIntro}
             </p>
             <div className="hero-actions">
               <Link className="button button-primary" href={`/${locale}/demande?pack=premium`}>
-                Préparer mon dossier <Arrow />
+                {copy.heroPrimary} <Arrow />
               </Link>
               <Link className="button button-quiet" href={`/${locale}#accompagnement`}>
-                Découvrir comment ça marche
+                {copy.heroSecondary}
               </Link>
             </div>
             <div className="hero-note">
@@ -55,13 +45,13 @@ export function LandingPage() {
                 <i>+</i>
               </span>
               <span>
-                <strong>Un accompagnement humain</strong>
-                <small>Clair, attentif et adapté à votre projet.</small>
+                <strong>{copy.humanTitle}</strong>
+                <small>{copy.humanCopy}</small>
               </span>
             </div>
           </div>
           <div
-            aria-label="Illustration d’un dossier de voyage en préparation"
+            aria-label={copy.heroAlt}
             className="hero-art"
             role="img"
           >
@@ -102,58 +92,43 @@ export function LandingPage() {
           </div>
         </div>
         <div className="hero-bottom page-wrap">
-          <span>Votre projet de voyage, notre savoir-faire</span>
+              <span>{copy.heroBottomA}</span>
           <span className="hero-bottom-line" />
-          <span>Visago.ma · Maroc</span>
+              <span>Visago.ma · {copy.heroBottomB}</span>
         </div>
       </section>
 
-      <section aria-label="Nos engagements" className="trust-strip">
+      <section aria-label={copy.trustLabel} className="trust-strip">
         <div className="page-wrap trust-grid">
-          <div>
-            <span className="trust-icon">✳</span>
-            <span>
-              <strong>Un regard humain</strong>
-              <small>Un conseiller suit votre dossier.</small>
-            </span>
-          </div>
-          <div>
-            <span className="trust-icon">⌑</span>
-            <span>
-              <strong>Documents protégés</strong>
-              <small>Un espace privé pour vos pièces.</small>
-            </span>
-          </div>
-          <div>
-            <span className="trust-icon">↗</span>
-            <span>
-              <strong>Suivi transparent</strong>
-              <small>Consultez les étapes à tout moment.</small>
-            </span>
-          </div>
+          {copy.trust.map((item, index) => (
+            <div key={item.title}>
+              <span aria-hidden="true" className="trust-icon">{['✳', '⌑', '↗'][index]}</span>
+              <span><strong>{item.title}</strong><small>{item.copy}</small></span>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="section section-process" id="accompagnement">
         <div className="page-wrap">
           <div className="section-heading">
-            <p className="eyebrow">Simplement, étape par étape</p>
+            <p className="eyebrow">{copy.stepsEyebrow}</p>
             <h2>
-              Vous avancez.
+              {copy.stepsTitleA}
               <br />
-              <em>On vous accompagne.</em>
+              <em>{copy.stepsTitleB}</em>
             </h2>
-            <p>Un parcours pensé pour vous aider à préparer un dossier complet et cohérent.</p>
+            <p>{copy.stepsIntro}</p>
           </div>
           <motion.div className="steps-grid" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{ visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.07 } } }}>
-            {steps.map(([number, title, copy]) => (
-              <motion.article className="step-card" key={number} variants={{ hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 12 }, visible: { opacity: 1, y: 0, transition: { duration: revealDuration, ease: 'easeOut' } } }}>
-                <span className="step-number">{number}</span>
+            {copy.steps.map((step, index) => (
+              <motion.article className="step-card" key={step.title} variants={{ hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 12 }, visible: { opacity: 1, y: 0, transition: { duration: revealDuration, ease: 'easeOut' } } }}>
+                <span className="step-number">0{index + 1}</span>
                 <div aria-hidden="true" className="step-icon">
-                  {number === '01' ? '◇' : number === '02' ? '▤' : '↗'}
+                  {index === 0 ? '◇' : index === 1 ? '▤' : '↗'}
                 </div>
-                <h3>{title}</h3>
-                <p>{copy}</p>
+                <h3>{step.title}</h3>
+                <p>{step.copy}</p>
               </motion.article>
             ))}
           </motion.div>
@@ -178,29 +153,20 @@ export function LandingPage() {
             <span className="why-orbit orbit-two" />
           </div>
           <div className="why-copy">
-            <p className="eyebrow">Pourquoi Visago.ma</p>
+            <p className="eyebrow">{copy.whyEyebrow}</p>
             <h2>
-              Un dossier solide,
+              {copy.whyTitleA}
               <br />
-              <em>l’esprit plus léger.</em>
+              <em>{copy.whyTitleB}</em>
             </h2>
             <p>
-              Chaque situation est différente. Nous vous aidons à rassembler et vérifier les pièces,
-              avec un suivi lisible et des explications simples.
+              {copy.whyCopy}
             </p>
             <ul className="check-list">
-              <li>
-                <span>✓</span> Des étapes expliquées clairement
-              </li>
-              <li>
-                <span>✓</span> Un conseiller, pas une réponse automatique
-              </li>
-              <li>
-                <span>✓</span> Vos documents accessibles aux seules personnes habilitées
-              </li>
+              {copy.whyChecks.map((check) => <li key={check}><span>✓</span> {check}</li>)}
             </ul>
             <Link className="text-link" href={`/${locale}/demande`}>
-              Commencer ma demande <Arrow />
+              {copy.whyAction} <Arrow />
             </Link>
           </div>
         </div>

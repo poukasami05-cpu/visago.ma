@@ -11,7 +11,7 @@ export function LocaleSwitcher({ locale }: { readonly locale: Locale }) {
   const pathWithoutLocale = pathname.replace(/^\/(fr|ar|en)(?=\/|$)/, '');
 
   return (
-    <nav aria-label={UI_COPY[locale].locale} className="locale-switcher">
+    <nav aria-label={UI_COPY[locale].shell.locale} className="locale-switcher">
       {(['fr', 'ar', 'en'] as const).map((nextLocale) => (
         <Link
           aria-current={locale === nextLocale ? 'page' : undefined}

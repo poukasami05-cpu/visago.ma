@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LegalLanguageNotice } from '@/components/ui/legal-language-notice';
 
 export const metadata: Metadata = {
   title: 'Mentions légales',
@@ -20,6 +21,7 @@ export default function LegalNoticePage() {
   return (
     <section className="flow-page">
       <article className="page-wrap legal-shell legal-card">
+        <LegalLanguageNotice />
         <p className="eyebrow">Informations de l’éditeur</p>
         <h1>Mentions légales</h1>
         <p>

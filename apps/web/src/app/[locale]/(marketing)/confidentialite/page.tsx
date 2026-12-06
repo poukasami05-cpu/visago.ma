@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LegalLanguageNotice } from '@/components/ui/legal-language-notice';
 
 export const metadata: Metadata = {
   title: 'Politique de confidentialité',
@@ -10,6 +11,7 @@ export default function PrivacyPage() {
   return (
     <section className="flow-page">
       <article className="page-wrap legal-shell legal-card">
+        <LegalLanguageNotice />
         <p className="eyebrow">Vos données, vos droits</p>
         <h1>Politique de confidentialité</h1>
         <p>Dernière mise à jour : [À COMPLÉTER]</p>

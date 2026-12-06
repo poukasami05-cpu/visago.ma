@@ -2,11 +2,13 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { type Locale, UI_COPY } from '@/lib/i18n';
+import { type Locale } from '@/lib/i18n';
+import { useMessages } from '@/lib/use-messages';
 
 export function SiteHeader({ locale }: { readonly locale: Locale }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const copy = UI_COPY[locale];
+  const { messages } = useMessages();
+  const copy = messages.shell;
 
   return (
     <header className="site-header">
@@ -21,7 +23,7 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
         </Link>
         <button
           aria-expanded={menuOpen}
-          aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-label={menuOpen ? copy.closeMenu : copy.openMenu}
           className="menu-toggle"
           onClick={() => setMenuOpen((open) => !open)}
           type="button"

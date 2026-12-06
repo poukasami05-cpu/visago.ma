@@ -5,12 +5,15 @@ import { DOCUMENT_SLOT_LIST, type DocumentSlot } from '@visago/shared-types';
 import type { CreateApplicationInput } from '@visago/validation';
 import { apiClient } from './api-client';
 import type { CreatedApplication } from './api-types';
+import { useMessages } from './use-messages';
+import { translateValidationMessage } from './i18n';
 
 const CONSENT_VERSION = 'law-09-08-v1';
 
 type FilesBySlot = Readonly<Record<DocumentSlot, readonly File[]>>;
 
 export function useApplicationSubmission() {
+  const { locale, messages } = useMessages();
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState('');
   const [error, setError] = useState('');
@@ -29,7 +32,7 @@ export function useApplicationSubmission() {
         setDraft(currentDraft);
       }
       if (!consentRecorded) {
-        setProgress('Enregistrement de votre accord…');
+        setProgress(messages.form.consentProgress);
         await apiClient.recordConsent(currentDraft.id, {
           accepted: true,
           consentVersion: CONSENT_VERSION,
@@ -40,14 +43,14 @@ export function useApplicationSubmission() {
         for (const file of files[definition.slot]) {
           const key = `${definition.slot}:${file.name}:${file.lastModified}:${file.size}`;
           if (uploadedFiles.has(key)) continue;
-          setProgress(`Dépôt : ${definition.label}…`);
+          setProgress(messages.form.uploadProgress.replace('{slot}', messages.landing.slots[definition.slot].label));
           await apiClient.uploadDocument(currentDraft.id, definition.slot, file);
           setUploadedFiles((current) => new Set(current).add(key));
         }
       }
       setCompleted(currentDraft);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Envoi impossible. Réessayez.');
+      setError(cause instanceof Error ? translateValidationMessage(cause.message, locale) : messages.errors.generic);
     } finally {
       setProgress('');
       setBusy(false);

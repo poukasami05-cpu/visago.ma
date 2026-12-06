@@ -9,6 +9,8 @@ import {
   type DocumentSlotDefinition,
 } from '@visago/shared-types';
 import { uploadRequestSchema } from '@visago/validation';
+import { useMessages } from '@/lib/use-messages';
+import { translateValidationMessage } from '@/lib/i18n';
 
 export type DocumentFiles = Record<DocumentSlot, File[]>;
 
@@ -25,6 +27,7 @@ function acceptFiles(
   incoming: File[],
   onChange: DocumentUploadProps['onChange'],
   onError: DocumentUploadProps['onError'],
+  locale: ReturnType<typeof useMessages>['locale'],
 ): void {
   if (incoming.length === 0) return;
   const nextFiles = definition.multiple ? [...selected, ...incoming] : incoming.slice(0, 1);
@@ -37,7 +40,7 @@ function acceptFiles(
     })),
   });
   if (!result.success) {
-    onError(definition.slot, result.error.issues[0]?.message ?? 'Fichier invalide.');
+    onError(definition.slot, translateValidationMessage(result.error.issues[0]?.message ?? '', locale));
     return;
   }
   onError(definition.slot, '');
@@ -45,6 +48,7 @@ function acceptFiles(
 }
 
 function FilePreview({ file, onRemove }: { file: File; onRemove: () => void }) {
+  const { messages } = useMessages();
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -64,16 +68,16 @@ function FilePreview({ file, onRemove }: { file: File; onRemove: () => void }) {
         </span>
       )}
       <span className="file-name">
-        <strong>{file.name}</strong>
-        <small>{(file.size / 1024 / 1024).toFixed(2)} Mo</small>
+        <strong dir="auto">{file.name}</strong>
+        <small dir="ltr" style={{ unicodeBidi: 'isolate' }}>{(file.size / 1024 / 1024).toFixed(2)} {messages.form.fileSizeUnit}</small>
       </span>
       <button
-        aria-label={`Retirer ${file.name}`}
+        aria-label={messages.form.removeFile.replace('{name}', file.name)}
         className="file-remove"
         onClick={onRemove}
         type="button"
       >
-        Retirer
+        {messages.form.removeFile.replace('{name}', '') .trim()}
       </button>
     </li>
   );
@@ -82,6 +86,7 @@ function FilePreview({ file, onRemove }: { file: File; onRemove: () => void }) {
 export function DocumentUpload({ files, errors, onChange, onError }: DocumentUploadProps) {
   const [dragSlot, setDragSlot] = useState<DocumentSlot | null>(null);
   const reduceMotion = useReducedMotion();
+  const { locale, messages } = useMessages();
 
   return (
     <div className="upload-list">
@@ -93,11 +98,11 @@ export function DocumentUpload({ files, errors, onChange, onError }: DocumentUpl
           <section className="upload-card" key={definition.slot}>
             <div className="upload-heading">
               <div>
-                <label htmlFor={inputId}>{definition.label}</label>
-                <p>{definition.description}</p>
+                <label htmlFor={inputId}>{messages.landing.slots[definition.slot].label}</label>
+                <p>{messages.landing.slots[definition.slot].description}</p>
               </div>
               <span className={definition.required ? 'required-tag' : 'optional-tag'}>
-                {definition.required ? 'Requis' : 'Optionnel'}
+                {definition.required ? messages.landing.required : messages.landing.optional}
               </span>
             </div>
             <motion.label
@@ -119,6 +124,7 @@ export function DocumentUpload({ files, errors, onChange, onError }: DocumentUpl
                   Array.from(event.dataTransfer.files),
                   onChange,
                   onError,
+                  locale,
                 );
               }}
               transition={{ duration: reduceMotion ? 0 : 0.18, ease: 'easeOut' }}
@@ -127,10 +133,10 @@ export function DocumentUpload({ files, errors, onChange, onError }: DocumentUpl
                 ↑
               </span>
               <span>
-                <strong>Choisir un fichier</strong> ou glisser-déposer
+                <strong>{messages.form.uploadChoose}</strong> {messages.form.uploadDrop}
               </span>
               <small>
-                PDF, JPG ou PNG · 5 Mo max · {selected.length}/{definition.maxFiles}
+                {messages.form.acceptedFormats} · {messages.form.uploadMax} · {selected.length}/{definition.maxFiles}
               </small>
               <input
                 accept={ACCEPTED_EXTENSIONS.join(',')}
@@ -139,7 +145,7 @@ export function DocumentUpload({ files, errors, onChange, onError }: DocumentUpl
                 onChange={(event) => {
                   const incoming = Array.from(event.currentTarget.files ?? []);
                   event.currentTarget.value = '';
-                  acceptFiles(definition, selected, incoming, onChange, onError);
+                  acceptFiles(definition, selected, incoming, onChange, onError, locale);
                 }}
                 type="file"
               />

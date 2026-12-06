@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { type Locale, UI_COPY } from '@/lib/i18n';
+import { type Locale } from '@/lib/i18n';
 import { LocaleSwitcher } from '@/components/ui/locale-switcher';
+import { UI_COPY } from '@/lib/i18n';
 
 export function SiteFooter({ locale }: { readonly locale: Locale }) {
-  const copy = UI_COPY[locale];
+  const copy = UI_COPY[locale].shell;
   return (
     <footer className="site-footer">
       <div className="page-wrap footer-main">
@@ -15,17 +16,16 @@ export function SiteFooter({ locale }: { readonly locale: Locale }) {
             visago<span>.ma</span>
           </span>
         </Link>
-        <p>{copy.footerDescription}</p>
+        <p>{copy.footer}</p>
         <nav aria-label={copy.legalInfo} className="footer-links">
           <Link href={`/${locale}/confidentialite`}>{copy.privacy}</Link>
-          <Link href={`/${locale}/mentions-legales`}>{locale === 'fr' ? 'Mentions légales' : copy.legalInfo}</Link>
+          <Link href={`/${locale}/mentions-legales`}>{copy.legal}</Link>
           <Link href={`/${locale}/suivi`}>{copy.tracking}</Link>
         </nav>
       </div>
       <div className="footer-bottom">
-        <div className="page-wrap">© {new Date().getFullYear()} Visago.ma · Maroc</div>
+        <div className="page-wrap">© {new Date().getFullYear()} Visago.ma · {copy.copyright}</div>
         <LocaleSwitcher locale={locale} />
-        {locale !== 'fr' && <p className="legal-locale-notice">{copy.legalNotice}</p>}
       </div>
     </footer>
   );

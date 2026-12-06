@@ -14,6 +14,8 @@ import { ApplicationConfirmation } from '@/features/application/application-conf
 import { ConsentDialog } from '@/features/application/consent-dialog';
 import { DocumentUpload, type DocumentFiles } from '@/features/application/document-upload';
 import { PackSummary } from '@/features/application/pack-summary';
+import { useMessages } from '@/lib/use-messages';
+import { translateValidationMessage } from '@/lib/i18n';
 
 const emptyFiles: DocumentFiles = {
   photo: [],
@@ -37,6 +39,8 @@ function toApplicant(state: ApplicantFormState): ApplicantInput {
 }
 
 export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
+  const { locale, messages } = useMessages();
+  const copy = messages.form;
   const [packId, setPackId] = useState<PackId>(isPackId(initialPackId) ? initialPackId : 'premium');
   const [applicant, setApplicant] = useState<ApplicantFormState>(EMPTY_APPLICANT);
   const [files, setFiles] = useState<DocumentFiles>(emptyFiles);
@@ -56,7 +60,9 @@ export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
     const result = applicantSchema.shape[key].safeParse(value);
     setFieldErrors((current) => ({
       ...current,
-      [key]: result.success ? undefined : result.error.issues[0]?.message,
+      [key]: result.success
+        ? undefined
+        : translateValidationMessage(result.error.issues[0]?.message ?? '', locale),
     }));
   }
 
@@ -65,7 +71,7 @@ export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
     setError('');
     const parsed = createApplicationSchema.safeParse({
       packId,
-      locale: 'fr',
+      locale,
       applicant: toApplicant(applicant),
     });
     const nextErrors: Partial<Record<keyof ApplicantFormState, string>> = {};
@@ -73,13 +79,13 @@ export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
       for (const issue of parsed.error.issues) {
         const key = issue.path[issue.path.length - 1];
         if (typeof key === 'string' && key in applicant) {
-          nextErrors[key as keyof ApplicantFormState] ??= issue.message;
+          nextErrors[key as keyof ApplicantFormState] ??= translateValidationMessage(issue.message, locale);
         }
       }
     }
     const missingFiles: Partial<Record<DocumentSlot, string>> = {};
     for (const slot of REQUIRED_DOCUMENT_SLOTS) {
-      if (files[slot].length === 0) missingFiles[slot] = 'Ajoutez ce document pour continuer.';
+      if (files[slot].length === 0) missingFiles[slot] = copy.requiredFile;
     }
     setFieldErrors(nextErrors);
     setFileErrors((current) => ({ ...current, ...missingFiles }));
@@ -104,11 +110,11 @@ export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
     setConsentOpen(false);
     const input = createApplicationSchema.safeParse({
       packId,
-      locale: 'fr',
+      locale,
       applicant: toApplicant(applicant),
     });
     if (!input.success) {
-      setError('Vérifiez les informations du formulaire et réessayez.');
+      setError(copy.formInvalid);
       return;
     }
     void submit(input.data, files);
@@ -129,11 +135,11 @@ export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
     <section className="flow-page">
       <div className="page-wrap">
         <div className="flow-heading">
-          <p className="eyebrow">Demande de visa · étape 1 sur 3</p>
+          <p className="eyebrow">{copy.flowEyebrow}</p>
           <h1>
-            Commençons par <em>vous.</em>
+            {copy.flowTitleA} <em>{copy.flowTitleB}</em>
           </h1>
-          <p>Renseignez vos coordonnées et préparez les documents utiles à votre dossier.</p>
+          <p>{copy.flowIntro}</p>
         </div>
         <div className="request-layout">
           <form className="request-main" noValidate onSubmit={validateForm}>
@@ -149,8 +155,8 @@ export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
               <div className="form-card-heading">
                 <span className="form-step">02</span>
                 <div>
-                  <h2>Vos documents</h2>
-                  <p>PDF, JPG ou PNG · 5 Mo maximum par fichier.</p>
+                  <h2>{copy.documentsTitle}</h2>
+                  <p>{copy.documentsHint}</p>
                 </div>
               </div>
               <DocumentUpload
@@ -173,11 +179,11 @@ export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
               </p>
             )}
             <button className="button button-primary form-submit" disabled={busy} type="submit">
-              {busy ? 'Envoi en cours…' : 'Continuer vers le consentement'}{' '}
+                {busy ? copy.submitting : copy.submit}{' '}
               <span aria-hidden="true">→</span>
             </button>
             <p className="field-hint">
-              Vous pourrez corriger vos informations avant la validation.
+              {copy.hint}
             </p>
           </form>
           <PackSummary packId={packId} />
@@ -187,9 +193,7 @@ export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
         onAccept={acceptConsent}
         onReject={() => {
           setConsentOpen(false);
-          setError(
-            'Aucune information n’a été envoyée. Vous pouvez accepter le consentement pour continuer.',
-          );
+          setError(copy.consentRejected);
         }}
         open={consentOpen}
       />

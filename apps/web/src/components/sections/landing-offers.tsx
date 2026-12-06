@@ -3,22 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, useReducedMotion } from 'framer-motion';
-import { DOCUMENT_SLOT_LIST, PACKS } from '@visago/shared-types';
-
-const questions = [
-  [
-    'Visago.ma délivre-t-il des visas ?',
-    'Non. Visago.ma prépare les dossiers et accompagne les demandeurs. La décision appartient uniquement aux autorités consulaires.',
-  ],
-  [
-    'Mes documents sont-ils protégés ?',
-    'Vos documents sont transmis dans un espace privé. Seules les personnes autorisées à préparer votre dossier y accèdent.',
-  ],
-  [
-    'Puis-je suivre mon dossier ?',
-    'Utilisez votre référence et un code à usage unique pour accéder aux étapes de votre dossier.',
-  ],
-];
+import { DOCUMENT_SLOT_LIST, PACKS, getPack } from '@visago/shared-types';
+import { useMessages } from '@/lib/use-messages';
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
@@ -26,19 +12,22 @@ function Arrow() {
 
 export function LandingOffers() {
   const locale = usePathname().split('/')[1] || 'fr';
+  const { messages } = useMessages();
+  const copy = messages.landing;
+  const goldPrice = getPack('gold').priceMad;
   const reduceMotion = useReducedMotion();
   return (
     <>
       <section className="section documents-section">
         <div className="page-wrap">
           <div className="section-heading section-heading-center">
-            <p className="eyebrow">Les pièces à préparer</p>
+            <p className="eyebrow">{copy.documentsEyebrow}</p>
             <h2>
-              Tout ce qu’il faut,
+              {copy.documentsTitleA}
               <br />
-              <em>au même endroit.</em>
+              <em>{copy.documentsTitleB}</em>
             </h2>
-            <p>Vous pourrez ajouter vos documents depuis votre espace de demande.</p>
+            <p>{copy.documentsIntro}</p>
           </div>
           <div className="documents-grid">
             {DOCUMENT_SLOT_LIST.map((document, index) => (
@@ -48,29 +37,29 @@ export function LandingOffers() {
                   {['◉', '▣', '▤', '▤', '＋'][index]}
                 </span>
                 <div>
-                  <h3>{document.label}</h3>
-                  <p>{document.description}</p>
+                  <h3>{copy.slots[document.slot].label}</h3>
+                  <p>{copy.slots[document.slot].description}</p>
                 </div>
                 <span className={document.required ? 'required-tag' : 'optional-tag'}>
-                  {document.required ? 'Requis' : 'Optionnel'}
+                  {document.required ? copy.required : copy.optional}
                 </span>
               </article>
             ))}
           </div>
-          <p className="document-footnote">PDF, JPG ou PNG · 5 Mo maximum par fichier</p>
+          <p className="document-footnote">{copy.documentFootnote}</p>
         </div>
       </section>
 
       <section className="section packs-section" id="packs">
         <div className="page-wrap">
           <div className="section-heading section-heading-center">
-            <p className="eyebrow">Nos formules</p>
+            <p className="eyebrow">{copy.packsEyebrow}</p>
             <h2>
-              Le bon accompagnement
+              {copy.packsTitleA}
               <br />
-              <em>pour votre projet.</em>
+              <em>{copy.packsTitleB}</em>
             </h2>
-            <p>Choisissez le niveau d’accompagnement qui vous correspond.</p>
+            <p>{copy.packsIntro}</p>
           </div>
           <div className="packs-grid">
             {PACKS.filter((pack) => !pack.vip).map((pack) => (
@@ -80,15 +69,15 @@ export function LandingOffers() {
                 whileHover={reduceMotion ? undefined : { y: -4, scale: 1.015 }}
                 transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
               >
-                {pack.recommended && <span className="pack-ribbon">LE PLUS CHOISI</span>}
-                <p className="pack-name">{pack.name}</p>
-                <p className="pack-tagline">{pack.tagline}</p>
+                {pack.recommended && <span className="pack-ribbon">{copy.recommended}</span>}
+                <p className="pack-name">{copy.packName[pack.id]}</p>
+                <p className="pack-tagline">{copy.packTagline[pack.id]}</p>
                 <p className="pack-price">
-                  {pack.priceMad.toLocaleString('fr-MA')} <span>DH</span>
+                  <b dir="ltr" style={{ fontWeight: 500, unicodeBidi: 'isolate' }}>{pack.priceMad.toLocaleString('en-MA')} <span>{copy.currencyLabel}</span></b>
                 </p>
-                <span className="pack-price-note">tarif par dossier</span>
+                <span className="pack-price-note">{copy.packPriceNote}</span>
                 <ul>
-                  {pack.includes.map((item) => (
+                  {copy.packIncludes[pack.id].map((item) => (
                     <li key={item}>
                       <span>✓</span>
                       {item}
@@ -103,7 +92,7 @@ export function LandingOffers() {
                   }
                   href={`/${locale}/demande?pack=${pack.id}`}
                 >
-                  Choisir ce pack <Arrow />
+                  {copy.choosePack} <Arrow />
                 </Link>
               </motion.article>
             ))}
@@ -114,19 +103,19 @@ export function LandingOffers() {
       <section className="gold-section">
         <div className="page-wrap gold-card">
           <div className="gold-copy">
-            <span className="gold-label">VISAGO · SERVICE VIP</span>
+            <span className="gold-label">{copy.goldLabel}</span>
             <h2>
-              Le service VIP :
+              {copy.goldTitleA}
               <br />
-              <em>Déléguez-nous 100 %</em>
+              <em>{copy.goldTitleB}</em>
               <br />
-              de votre demande.
+              {copy.goldTitleC}
             </h2>
             <p>
-              Un accompagnement prioritaire, du premier échange jusqu’à la préparation du dépôt.
+              {copy.goldCopy}
             </p>
             <Link className="button button-gold" href={`/${locale}/demande?pack=gold`}>
-              Découvrir le Pack Gold <Arrow />
+              {copy.goldAction} <Arrow />
             </Link>
           </div>
           <div aria-hidden="true" className="gold-seal">
@@ -138,8 +127,8 @@ export function LandingOffers() {
             </i>
           </div>
           <p className="gold-price">
-            3 000 <span>DH</span>
-            <small>Pack Gold</small>
+            <b dir="ltr" style={{ fontWeight: 500, unicodeBidi: 'isolate' }}>{goldPrice.toLocaleString('en-MA')} <span>{copy.currencyLabel}</span></b>
+            <small>{copy.goldPack}</small>
           </p>
         </div>
       </section>
@@ -147,16 +136,15 @@ export function LandingOffers() {
       <section className="section promise-section">
         <div className="page-wrap promise-grid">
           <div>
-            <p className="eyebrow">Notre engagement</p>
+            <p className="eyebrow">{copy.promiseEyebrow}</p>
             <h2>
-              Du sérieux,
+              {copy.promiseTitleA}
               <br />
-              <em>sans promesse impossible.</em>
+              <em>{copy.promiseTitleB}</em>
             </h2>
           </div>
           <p>
-            Nous préparons votre dossier et vous accompagnons. Nous ne délivrons pas de visa et ne
-            pouvons garantir une décision favorable : seule l’autorité consulaire décide.
+            {copy.promiseCopy}
           </p>
         </div>
       </section>
@@ -164,19 +152,19 @@ export function LandingOffers() {
       <section className="section faq-section">
         <div className="page-wrap faq-grid">
           <div>
-            <p className="eyebrow">Besoin de savoir</p>
+            <p className="eyebrow">{copy.faqEyebrow}</p>
             <h2>
-              Vos questions,
+              {copy.faqTitleA}
               <br />
-              <em>nos réponses.</em>
+              <em>{copy.faqTitleB}</em>
             </h2>
-            <p>Vous avez une question particulière ? Notre équipe est là pour vous orienter.</p>
+            <p>{copy.faqIntro}</p>
             <Link className="text-link" href={`/${locale}/demande`}>
-              Parler à un conseiller <Arrow />
+              {copy.faqAction} <Arrow />
             </Link>
           </div>
           <div className="faq-list">
-            {questions.map(([question, answer]) => (
+            {copy.faq.map(({ question, answer }) => (
               <details key={question}>
                 <summary>
                   {question}
@@ -192,15 +180,15 @@ export function LandingOffers() {
       <section className="cta-section">
         <div className="page-wrap cta-inner">
           <div>
-            <p className="eyebrow">Votre prochain voyage commence ici</p>
+            <p className="eyebrow">{copy.ctaEyebrow}</p>
             <h2>
-              Prêt à préparer
+              {copy.ctaTitleA}
               <br />
-              <em>votre dossier ?</em>
+              <em>{copy.ctaTitleB}</em>
             </h2>
           </div>
           <Link className="button button-primary" href={`/${locale}/demande?pack=premium`}>
-            Créer mon dossier <Arrow />
+            {copy.ctaAction} <Arrow />
           </Link>
         </div>
       </section>
