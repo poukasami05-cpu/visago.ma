@@ -109,6 +109,16 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
               key={status}
               transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
             >
+              {index === 0 && (
+                <motion.span
+                  animate={{ scaleY: currentIndex / (timeline.length - 1) }}
+                  aria-hidden="true"
+                  className="timeline-progress-fill"
+                  initial={{ scaleY: reduceMotion ? currentIndex / (timeline.length - 1) : 0 }}
+                  style={{ height: `${(timeline.length - 1) * 66}px`, transformOrigin: 'top' }}
+                  transition={{ duration: reduceMotion ? 0 : 0.24, ease: 'easeOut' }}
+                />
+              )}
               <span aria-hidden="true" className="timeline-marker">
                 ✓
               </span>

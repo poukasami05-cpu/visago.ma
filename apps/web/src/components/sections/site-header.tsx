@@ -2,13 +2,34 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { type Locale } from '@/lib/i18n';
 import { useMessages } from '@/lib/use-messages';
 
 export function SiteHeader({ locale }: { readonly locale: Locale }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
   const { messages } = useMessages();
   const copy = messages.shell;
+  const links = [
+    { href: `/${locale}#accompagnement`, label: copy.accompaniment },
+    { href: `/${locale}#packs`, label: copy.packs },
+    { href: `/${locale}/confidentialite`, label: copy.privacy },
+    { href: `/${locale}/suivi`, label: copy.tracking, tracking: true },
+  ];
+
+  function renderLinks() {
+    return links.map((link) => (
+      <Link
+        className={link.tracking ? 'nav-tracking' : undefined}
+        href={link.href}
+        key={link.href}
+        onClick={() => setMenuOpen(false)}
+      >
+        {link.label}{link.tracking && <span aria-hidden="true">↗</span>}
+      </Link>
+    ));
+  }
 
   return (
     <header className="site-header">
@@ -31,23 +52,22 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
           <span />
           <span />
         </button>
-        <nav
-          aria-label={copy.navigation}
-          className={menuOpen ? 'main-nav is-open' : 'main-nav'}
-        >
-          <Link href={`/${locale}#accompagnement`} onClick={() => setMenuOpen(false)}>
-            {copy.accompaniment}
-          </Link>
-          <Link href={`/${locale}#packs`} onClick={() => setMenuOpen(false)}>
-            {copy.packs}
-          </Link>
-          <Link href={`/${locale}/confidentialite`} onClick={() => setMenuOpen(false)}>
-            {copy.privacy}
-          </Link>
-          <Link className="nav-tracking" href={`/${locale}/suivi`} onClick={() => setMenuOpen(false)}>
-            {copy.tracking} <span aria-hidden="true">↗</span>
-          </Link>
-        </nav>
+        <nav aria-label={copy.navigation} className="main-nav desktop-nav">{renderLinks()}</nav>
+        <AnimatePresence initial={false}>
+          {menuOpen && (
+            <motion.nav
+              animate={{ opacity: 1, x: 0, y: 0 }}
+              aria-label={copy.navigation}
+              className="main-nav mobile-drawer"
+              exit={{ opacity: reduceMotion ? 1 : 0, x: reduceMotion ? 0 : locale === 'ar' ? -18 : 18, y: 0 }}
+              initial={{ opacity: reduceMotion ? 1 : 0, x: reduceMotion ? 0 : locale === 'ar' ? -18 : 18, y: reduceMotion ? 0 : -4 }}
+              key="mobile-navigation"
+              transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
+            >
+              {renderLinks()}
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </div>
     </header>
   );

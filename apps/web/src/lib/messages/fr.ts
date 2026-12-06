@@ -66,7 +66,7 @@ export const fr = {
       birthDate: { label: 'Date de naissance', placeholder: '' }, nationality: { label: 'Nationalité (code pays)', placeholder: 'MA' },
       city: { label: 'Ville', placeholder: 'Ex. Rabat' }, plannedReturnDate: { label: 'Date de retour prévue', placeholder: '' },
     },
-    pack: 'Votre formule', summary: 'Résumé du pack sélectionné', summaryMobile: 'Votre pack : {pack}',
+    pack: 'Votre formule', selected: 'Sélectionné', summary: 'Résumé du pack sélectionné', summaryMobile: 'Votre pack : {pack}',
     requiredFile: 'Ajoutez ce document pour continuer.', formInvalid: 'Vérifiez les informations du formulaire et réessayez.',
     consentProgress: 'Enregistrement de votre accord…', uploadProgress: 'Dépôt : {slot}…',
     validate: 'Vérifiez les informations.', submit: 'Continuer vers le consentement', submitting: 'Envoi en cours…',

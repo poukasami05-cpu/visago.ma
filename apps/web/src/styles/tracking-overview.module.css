@@ -84,11 +84,22 @@
 }
 
 :global(.tracking-timeline) {
+  position: relative;
   display: grid;
   gap: 0;
   margin: 28px 0;
   padding: 0;
   list-style: none;
+}
+
+:global(.timeline-progress-fill) {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 9px;
+  inset-inline-start: 8px;
+  inline-size: 2px;
+  background: var(--gold);
+  pointer-events: none;
 }
 
 :global(.timeline-step) {

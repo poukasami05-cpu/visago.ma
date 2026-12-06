@@ -49,3 +49,14 @@
 .pack-summary-mobile {
   display: none;
 }
+
+.pack-selected-badge {
+  display: inline-flex;
+  margin-bottom: 12px;
+  border-radius: 20px;
+  padding: 4px 9px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+}

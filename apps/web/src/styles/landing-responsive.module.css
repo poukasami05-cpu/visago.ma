@@ -26,12 +26,15 @@
     display: flex;
   }
 
-  :global(.main-nav) {
+  :global(.desktop-nav) {
+    display: none;
+  }
+
+  :global(.mobile-drawer) {
     position: absolute;
     top: 69px;
-    right: 0;
-    left: 0;
-    display: none;
+    inset-inline: 0;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -40,11 +43,7 @@
     background: var(--paper);
   }
 
-  :global(.main-nav).is-open {
-    display: flex;
-  }
-
-  :global(.main-nav) a {
+  :global(.mobile-drawer) a {
     min-height: 48px;
     align-content: center;
     padding: 10px 4px;

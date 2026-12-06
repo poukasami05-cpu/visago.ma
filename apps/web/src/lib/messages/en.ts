@@ -63,7 +63,7 @@ export const en: Messages = {
       birthDate: { label: 'Date of birth', placeholder: '' }, nationality: { label: 'Nationality (country code)', placeholder: 'MA' },
       city: { label: 'City', placeholder: 'e.g. Rabat' }, plannedReturnDate: { label: 'Planned return date', placeholder: '' },
     },
-    pack: 'Your plan', summary: 'Selected plan summary', summaryMobile: 'Your plan: {pack}', requiredFile: 'Add this document to continue.', formInvalid: 'Check the form details and try again.',
+    pack: 'Your plan', selected: 'Selected', summary: 'Selected plan summary', summaryMobile: 'Your plan: {pack}', requiredFile: 'Add this document to continue.', formInvalid: 'Check the form details and try again.',
     consentProgress: 'Recording your consent…', uploadProgress: 'Uploading: {slot}…',
     validate: 'Check the information.', submit: 'Continue to consent', submitting: 'Sending…', hint: 'You can correct your information before submitting.',
     consentRejected: 'Nothing was sent. Accept the consent notice to continue.', uploadChoose: 'Choose a file', uploadDrop: 'or drag and drop', uploadMax: 'MB max', fileSizeUnit: 'MB', acceptedFormats: 'PDF, JPG, or PNG', removeFile: 'Remove {name}',

@@ -55,7 +55,7 @@ export const ar: Messages = {
       phone: { label: 'رقم الهاتف', placeholder: '06 12 34 56 78' }, birthDate: { label: 'تاريخ الميلاد', placeholder: '' }, nationality: { label: 'الجنسية (رمز البلد)', placeholder: 'MA' },
       city: { label: 'المدينة', placeholder: 'مثال: الرباط' }, plannedReturnDate: { label: 'تاريخ العودة المتوقع', placeholder: '' },
     },
-    pack: 'باقتك', summary: 'ملخص الباقة المختارة', summaryMobile: 'باقتك: {pack}', requiredFile: 'أضف هذه الوثيقة للمتابعة.', formInvalid: 'راجع المعلومات المدخلة ثم أعد المحاولة.',
+    pack: 'باقتك', selected: 'الباقة المختارة', summary: 'ملخص الباقة المختارة', summaryMobile: 'باقتك: {pack}', requiredFile: 'أضف هذه الوثيقة للمتابعة.', formInvalid: 'راجع المعلومات المدخلة ثم أعد المحاولة.',
     consentProgress: 'جارٍ تسجيل موافقتك…', uploadProgress: 'جارٍ رفع: {slot}…',
     validate: 'يرجى التحقق من المعلومات.', submit: 'تابع إلى الموافقة', submitting: 'جارٍ الإرسال…', hint: 'يمكنك تصحيح معلوماتك قبل تأكيد الطلب.',
     consentRejected: 'لم تُرسل أي معلومات. يمكنك الموافقة على إشعار الخصوصية للمتابعة.', uploadChoose: 'اختر ملفاً', uploadDrop: 'أو اسحبه وأفلته هنا', uploadMax: 'ميغابايت كحد أقصى', fileSizeUnit: 'ميغابايت', acceptedFormats: 'PDF أو JPG أو PNG', removeFile: 'إزالة {name}',
