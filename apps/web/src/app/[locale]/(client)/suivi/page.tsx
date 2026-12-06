@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { TrackingLookup } from '@/components/tracking-lookup';
+import { TrackingLookup } from '@/features/tracking/tracking-lookup';
 
 export const metadata: Metadata = {
   title: 'Suivre mon dossier',

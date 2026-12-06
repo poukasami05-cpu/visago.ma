@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { SiteFooter } from '@/components/site-footer';
-import { SiteHeader } from '@/components/site-header';
+import { SiteFooter } from '@/components/sections/site-footer';
+import { SiteHeader } from '@/components/sections/site-header';
 
 export function generateStaticParams() {
   return [{ locale: 'fr' }];

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { LandingOffers } from './landing-offers';
+import { LandingOffers } from '@/components/sections/landing-offers';
 
 const steps = [
   ['01', 'Choisissez votre pack', 'Un accompagnement adapté à votre projet et à vos besoins.'],

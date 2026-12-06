@@ -10,10 +10,10 @@ import {
 import { applicantSchema, createApplicationSchema, type ApplicantInput } from '@visago/validation';
 import { useApplicationSubmission } from '@/lib/use-application-submission';
 import { ApplicantFields, EMPTY_APPLICANT, type ApplicantFormState } from './applicant-fields';
-import { ApplicationConfirmation } from './application-confirmation';
-import { ConsentDialog } from './consent-dialog';
-import { DocumentUpload, type DocumentFiles } from './document-upload';
-import { PackSummary } from './pack-summary';
+import { ApplicationConfirmation } from '@/features/application/application-confirmation';
+import { ConsentDialog } from '@/features/application/consent-dialog';
+import { DocumentUpload, type DocumentFiles } from '@/features/application/document-upload';
+import { PackSummary } from '@/features/application/pack-summary';
 
 const emptyFiles: DocumentFiles = {
   photo: [],

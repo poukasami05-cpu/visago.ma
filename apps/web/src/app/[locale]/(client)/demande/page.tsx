@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ApplicationForm } from '@/components/application-form';
+import { ApplicationForm } from '@/components/forms/application-form';
 
 export const metadata: Metadata = {
   title: 'Créer votre dossier',
