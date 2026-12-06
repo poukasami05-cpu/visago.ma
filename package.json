@@ -16,6 +16,7 @@
     "test": "turbo run test",
     "test:integration": "node infra/scripts/run-integration.mjs",
     "e2e:api": "node infra/scripts/run-with-env.mjs node infra/scripts/e2e-api.mjs",
+    "e2e:web": "pnpm --filter @visago/web exec playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "env:check": "pnpm --filter @visago/validation env:check",
