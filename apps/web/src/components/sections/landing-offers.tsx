@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
 import { DOCUMENT_SLOT_LIST, PACKS } from '@visago/shared-types';
 
 const questions = [
@@ -21,6 +22,7 @@ function Arrow() {
 }
 
 export function LandingOffers() {
+  const reduceMotion = useReducedMotion();
   return (
     <>
       <section className="section documents-section">
@@ -68,9 +70,11 @@ export function LandingOffers() {
           </div>
           <div className="packs-grid">
             {PACKS.filter((pack) => !pack.vip).map((pack) => (
-              <article
+              <motion.article
                 className={pack.recommended ? 'pack-card pack-recommended' : 'pack-card'}
                 key={pack.id}
+                whileHover={reduceMotion ? undefined : { y: -4, scale: 1.015 }}
+                transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
               >
                 {pack.recommended && <span className="pack-ribbon">LE PLUS CHOISI</span>}
                 <p className="pack-name">{pack.name}</p>
@@ -97,7 +101,7 @@ export function LandingOffers() {
                 >
                   Choisir ce pack <Arrow />
                 </Link>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>

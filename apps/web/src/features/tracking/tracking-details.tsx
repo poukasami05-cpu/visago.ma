@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { STATUS_LABELS_FR, getPack, type ApplicationStatus } from '@visago/shared-types';
 import { apiClient } from '@/lib/api-client';
@@ -22,6 +23,7 @@ function getTimelineIndex(status: ApplicationStatus): number {
 }
 
 export function TrackingDetails({ reference }: { readonly reference: string }) {
+  const reduceMotion = useReducedMotion();
   const router = useRouter();
   const [record, setRecord] = useState<TrackingRecord | null>(null);
   const [loading, setLoading] = useState(true);
@@ -100,9 +102,11 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
         </p>
         <ol aria-label="Étapes du dossier" className="tracking-timeline">
           {timeline.map((step, index) => (
-            <li
+            <motion.li
+              animate={{ opacity: index <= currentIndex ? 1 : 0.55 }}
               className={`timeline-step${index < currentIndex ? ' is-complete' : ''}${index === currentIndex ? ' is-current' : ''}`}
               key={step.status}
+              transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
             >
               <span aria-hidden="true" className="timeline-marker">
                 ✓
@@ -111,7 +115,7 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
                 <strong>{step.label}</strong>
                 {index === currentIndex && <small>Étape actuelle</small>}
               </span>
-            </li>
+            </motion.li>
           ))}
         </ol>
         {record.status === 'ACTION_REQUIRED' && (

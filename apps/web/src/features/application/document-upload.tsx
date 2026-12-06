@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ACCEPTED_EXTENSIONS,
   DOCUMENT_SLOT_LIST,
@@ -80,6 +81,7 @@ function FilePreview({ file, onRemove }: { file: File; onRemove: () => void }) {
 
 export function DocumentUpload({ files, errors, onChange, onError }: DocumentUploadProps) {
   const [dragSlot, setDragSlot] = useState<DocumentSlot | null>(null);
+  const reduceMotion = useReducedMotion();
 
   return (
     <div className="upload-list">
@@ -98,7 +100,8 @@ export function DocumentUpload({ files, errors, onChange, onError }: DocumentUpl
                 {definition.required ? 'Requis' : 'Optionnel'}
               </span>
             </div>
-            <label
+            <motion.label
+              animate={dragSlot === definition.slot ? { backgroundColor: 'rgba(245, 237, 223, 1)', scale: reduceMotion ? 1 : 1.01 } : { backgroundColor: 'rgba(250, 248, 244, 1)', scale: 1 }}
               className={dragSlot === definition.slot ? 'dropzone is-dragging' : 'dropzone'}
               htmlFor={inputId}
               onDragEnter={(event) => {
@@ -118,6 +121,7 @@ export function DocumentUpload({ files, errors, onChange, onError }: DocumentUpl
                   onError,
                 );
               }}
+              transition={{ duration: reduceMotion ? 0 : 0.18, ease: 'easeOut' }}
             >
               <span aria-hidden="true" className="dropzone-icon">
                 ↑
@@ -139,7 +143,7 @@ export function DocumentUpload({ files, errors, onChange, onError }: DocumentUpl
                 }}
                 type="file"
               />
-            </label>
+            </motion.label>
             {errors[definition.slot] && (
               <p className="field-error" role="alert">
                 {errors[definition.slot]}

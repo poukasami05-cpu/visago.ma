@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface ConsentDialogProps {
   readonly open: boolean;
@@ -10,6 +11,7 @@ interface ConsentDialogProps {
 
 export function ConsentDialog({ open, onAccept, onReject }: ConsentDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -28,6 +30,7 @@ export function ConsentDialog({ open, onAccept, onReject }: ConsentDialogProps) 
       }}
       ref={dialogRef}
     >
+      <motion.div initial={{ opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}>
       <div className="dialog-kicker">Protection de vos données</div>
       <h2 id="consent-title">Votre accord avant de continuer</h2>
       <div className="consent-copy">
@@ -58,6 +61,7 @@ export function ConsentDialog({ open, onAccept, onReject }: ConsentDialogProps) 
           J’accepte et je continue
         </button>
       </div>
+      </motion.div>
     </dialog>
   );
 }

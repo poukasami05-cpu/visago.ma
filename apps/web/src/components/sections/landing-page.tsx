@@ -1,4 +1,7 @@
+"use client";
+
 import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
 import { LandingOffers } from '@/components/sections/landing-offers';
 
 const steps = [
@@ -16,6 +19,9 @@ function Arrow() {
 }
 
 export function LandingPage() {
+  const reduceMotion = useReducedMotion();
+  const revealDuration = reduceMotion ? 0 : 0.24;
+
   return (
     <>
       <section className="hero">
@@ -137,18 +143,18 @@ export function LandingPage() {
             </h2>
             <p>Un parcours pensé pour vous aider à préparer un dossier complet et cohérent.</p>
           </div>
-          <div className="steps-grid">
+          <motion.div className="steps-grid" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{ visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.07 } } }}>
             {steps.map(([number, title, copy]) => (
-              <article className="step-card" key={number}>
+              <motion.article className="step-card" key={number} variants={{ hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 12 }, visible: { opacity: 1, y: 0, transition: { duration: revealDuration, ease: 'easeOut' } } }}>
                 <span className="step-number">{number}</span>
                 <div aria-hidden="true" className="step-icon">
                   {number === '01' ? '◇' : number === '02' ? '▤' : '↗'}
                 </div>
                 <h3>{title}</h3>
                 <p>{copy}</p>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
