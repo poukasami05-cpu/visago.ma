@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import '@/styles/tokens.css';
-import '@/styles/landing.css';
+import '@/styles/landing.module.css';
 import '@/styles/landing-sections.css';
 import '@/styles/landing-documents.css';
 import '@/styles/landing-cards.css';
@@ -9,7 +9,7 @@ import '@/styles/uploads.css';
 import '@/styles/pack-summary.css';
 import '@/styles/submission.css';
 import '@/styles/landing-faq.css';
-import '@/styles/tracking.css';
+import '@/styles/tracking.module.css';
 import '@/styles/legal.css';
 
 export const metadata: Metadata = {
