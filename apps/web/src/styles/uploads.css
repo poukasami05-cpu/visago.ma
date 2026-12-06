@@ -128,7 +128,7 @@
   white-space: nowrap;
 }
 
-.file-name small {
+.file-name bdi {
   color: var(--muted);
   font-size: 9px;
 }

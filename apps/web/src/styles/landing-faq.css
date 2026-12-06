@@ -1,4 +1,4 @@
-﻿.faq-section {
+.faq-section {
   background: var(--surface);
 }
 
@@ -48,7 +48,8 @@
 
 .faq-list details p {
   max-width: 550px;
-  padding: 0 30px 20px 0;
+  padding-block: 0 20px;
+  padding-inline: 0 30px;
   color: var(--muted);
   font-size: 12px;
 }
@@ -103,7 +104,7 @@
 
   .gold-seal {
     position: absolute;
-    right: 19px;
+    inset-inline-end: 19px;
     bottom: 30px;
     width: 88px;
     height: 88px;
@@ -115,14 +116,14 @@
   }
 
   .gold-price {
-    right: auto;
+    inset-inline-end: auto;
     bottom: 28px;
-    left: 25px;
+    inset-inline-start: 25px;
     margin: 0;
   }
 
   .gold-price small {
-    text-align: left;
+    text-align: start;
   }
 
   .cta-inner {

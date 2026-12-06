@@ -10,6 +10,7 @@ export const ar: Messages = {
     heroEyebrow: 'مشروع سفرك يستحق ملفاً مُعَدّاً بعناية', heroTitleA: 'بداية موفقة', heroTitleB: 'لطلب التأشيرة.',
     heroIntro: 'خطوات أوضح، ووثائق مرتبة، ومستشار يرافقك في كل مرحلة.', heroPrimary: 'ابدأ إعداد ملفي', heroSecondary: 'اكتشف طريقة العمل', heroAlt: 'رسم توضيحي لملف سفر قيد الإعداد',
     humanTitle: 'مواكبة إنسانية', humanCopy: 'إرشاد واضح واهتمام يناسب مشروع سفرك.', heroBottomA: 'مشروع سفرك وخبرتنا', heroBottomB: 'المغرب',
+    heroPassportKicker: 'وثيقة سفر', heroPassportTitle: 'فصل جديد من رحلتك يبدأ هنا.', heroPassportMeta: 'المغرب · VISAGO.MA', heroStamp: 'الملف', heroStampStatus: 'قيد الإعداد', heroCaption: 'كل مرحلة واضحة أمامك',
     trustLabel: 'التزاماتنا', trust: [
       { title: 'اهتمام شخصي', copy: 'يتابع مستشار ملفك.' }, { title: 'وثائق محمية', copy: 'مساحة خاصة لوثائقك.' }, { title: 'تتبع واضح', copy: 'اطلع على المراحل متى شئت.' },
     ],
@@ -76,7 +77,7 @@ export const ar: Messages = {
     reference: 'مرجع الملف', receiveChannel: 'اختر طريقة استلام الرمز', email: 'البريد الإلكتروني', phone: 'رقم الهاتف', emailExample: 'you@example.com', phoneExample: '06 12 34 56 78',
     sendCode: 'أرسل الرمز', sending: 'جارٍ الإرسال…', sent: 'إذا طابقت المعلومات ملفاً، فسيصلك رمز التحقق.', developerCode: 'معاينة المطور · رمز تجريبي', code: 'رمز من 6 أرقام', verify: 'عرض ملفي', verifying: 'جارٍ التحقق…',
     editIdentity: 'غيّر المرجع أو بيانات التواصل', validate: 'يرجى التحقق من المعلومات.', invalidCode: 'الرمز غير صحيح.', sendFailed: 'تعذر إرسال الرمز.', verifyFailed: 'تعذر التحقق من الرمز.',
-    loadingLabel: 'جارٍ تحميل الملف', loading: 'جارٍ تحميل التتبع الآمن…', none: 'لا يوجد ملف لعرضه.', retry: 'أعد المحاولة', created: 'أُنشئ الملف في {date}', application: 'طلبك', timeline: 'مراحل الملف', current: 'المرحلة الحالية',
+    loadingLabel: 'جارٍ تحميل الملف', loading: 'جارٍ تحميل التتبع الآمن…', none: 'لا يوجد ملف لعرضه.', retry: 'أعد المحاولة', createdLabel: 'أُنشئ الملف في', application: 'طلبك', timeline: 'مراحل الملف', current: 'المرحلة الحالية',
     statuses: ['تم إرسال الملف', 'فحص أولي للوثائق', 'مراجعة المستشار', 'جاهز للإيداع', 'اكتمل الملف'], statusLabels: { SUBMITTED: 'تم الإرسال', AI_REVIEWING: 'فحص أولي', ADVISOR_REVIEW: 'قيد المراجعة', ACTION_REQUIRED: 'إجراء مطلوب', READY_FOR_DEPOSIT: 'جاهز للإيداع', COMPLETED: 'مكتمل', CLOSED: 'مغلق' }, actionRequired: 'هناك إجراء مطلوب. تواصل مع مستشارك لمعرفة الوثائق التي ينبغي استكمالها.', closed: 'أُغلق هذا الملف. تواصل مع Visago.ma إذا كان لديك سؤال.',
     documents: 'الوثائق', received: 'تم الاستلام', toComplete: 'يجب الاستكمال', waiting: 'في الانتظار', advisorMessages: 'رسائل مستشارك', refresh: 'تحديث التتبع',
   },

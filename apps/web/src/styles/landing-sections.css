@@ -38,7 +38,7 @@
 .step-number {
   position: absolute;
   top: 25px;
-  right: 26px;
+  inset-inline-end: 26px;
   color: #b1a99c;
   font-size: 10px;
   letter-spacing: 0.12em;
@@ -83,6 +83,7 @@
   position: relative;
   display: grid;
   min-height: 370px;
+  overflow: clip;
   place-items: center;
 }
 

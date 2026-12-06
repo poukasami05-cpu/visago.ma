@@ -68,8 +68,8 @@ function FilePreview({ file, onRemove }: { file: File; onRemove: () => void }) {
         </span>
       )}
       <span className="file-name">
-        <strong dir="auto">{file.name}</strong>
-        <small dir="ltr" style={{ unicodeBidi: 'isolate' }}>{(file.size / 1024 / 1024).toFixed(2)} {messages.form.fileSizeUnit}</small>
+        <strong className="ltr-isolate" dir="ltr">{file.name}</strong>
+        <bdi className="ltr-isolate" dir="ltr">{(file.size / 1024 / 1024).toFixed(2)} {messages.form.fileSizeUnit}</bdi>
       </span>
       <button
         aria-label={messages.form.removeFile.replace('{name}', file.name)}

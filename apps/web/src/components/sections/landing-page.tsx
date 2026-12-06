@@ -6,7 +6,7 @@ import { LandingOffers } from '@/components/sections/landing-offers';
 import { useMessages } from '@/lib/use-messages';
 
 function Arrow() {
-  return <span aria-hidden="true">↗</span>;
+  return <span aria-hidden="true" className="directional-icon">↗</span>;
 }
 
 export function LandingPage() {
@@ -67,27 +67,23 @@ export function LandingPage() {
             </div>
             <div className="passport-card">
               <div className="passport-emblem">✦</div>
-              <span className="passport-kicker">DOCUMENT DE VOYAGE</span>
-              <strong>
-                Votre prochain
-                <br />
-                chapitre commence ici.
-              </strong>
+              <span className="passport-kicker">{copy.heroPassportKicker}</span>
+              <strong>{copy.heroPassportTitle}</strong>
               <div className="passport-lines">
                 <i />
                 <i />
                 <i />
               </div>
-              <small>MAROC · VISAGO.MA</small>
+              <small>{copy.heroPassportMeta}</small>
             </div>
             <div className="art-stamp">
-              DOSSIER
+              {copy.heroStamp}
               <br />
-              <b>EN PRÉPARATION</b>
+              <b>{copy.heroStampStatus}</b>
               <span>✳</span>
             </div>
             <div className="art-caption">
-              <span className="caption-dot" /> Chaque étape, en toute clarté
+              <span className="caption-dot" /> {copy.heroCaption}
             </div>
           </div>
         </div>
@@ -140,14 +136,10 @@ export function LandingPage() {
           <div className="why-visual">
             <div className="why-card">
               <span className="why-card-mark">v.</span>
-              <small>VOTRE DOSSIER</small>
-              <strong>
-                Préparé avec
-                <br />
-                attention.
-              </strong>
+              <small>{copy.whyCardTitle}</small>
+              <strong>{copy.whyCardCopy}</strong>
               <span className="why-card-line" />
-              <span className="why-card-meta">MAROC · DEPUIS CHEZ VOUS</span>
+              <span className="why-card-meta">{copy.whyCardMeta}</span>
             </div>
             <span className="why-orbit orbit-one" />
             <span className="why-orbit orbit-two" />

@@ -78,7 +78,7 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
 
   const currentIndex = getTimelineIndex(record.status);
   const pack = getPack(record.packId);
-  const dateLocale = locale === 'fr' ? 'fr-MA' : locale === 'ar' ? 'ar-MA' : 'en-GB';
+  const dateLocale = locale === 'en' ? 'en-GB' : 'fr-MA';
   const date = new Intl.DateTimeFormat(dateLocale, { dateStyle: 'long' }).format(
     new Date(record.createdAt),
   );
@@ -88,9 +88,9 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
       <section className="tracking-card">
         <div className="tracking-header">
           <div>
-            <p className="eyebrow">{copy.created.replace('{date}', date)}</p>
+            <p className="eyebrow">{copy.createdLabel} <bdi className="ltr-isolate" dir="ltr">{date}</bdi></p>
             <h2>{copy.application}</h2>
-            <span className="tracking-reference" dir="ltr">{record.reference}</span>
+            <span className="tracking-reference ltr-isolate" dir="ltr">{record.reference}</span>
           </div>
           <span
             className={`status-pill${record.status === 'COMPLETED' ? ' status-done' : ''}${record.status === 'ACTION_REQUIRED' || record.status === 'CLOSED' ? ' status-action' : ''}`}
@@ -99,7 +99,7 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
           </span>
         </div>
         <p className="field-hint">
-          {messages.landing.packName[pack.id]} · <span dir="ltr">{pack.priceMad.toLocaleString('en-MA')} {messages.landing.currencyLabel}</span>
+          {messages.landing.packName[pack.id]} · <bdi className="ltr-isolate" dir="ltr">{pack.priceMad.toLocaleString('en-MA')} {messages.landing.currencyLabel}</bdi>
         </p>
         <ol aria-label={copy.timeline} className="tracking-timeline">
           {timeline.map((status, index) => (

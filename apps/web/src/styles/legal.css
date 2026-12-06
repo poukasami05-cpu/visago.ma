@@ -26,11 +26,11 @@
 .legal-card ul {
   display: grid;
   gap: 8px;
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 
 .legal-placeholder {
-  border-left: 2px solid var(--gold-light);
+  border-inline-start: 2px solid var(--gold-light);
   padding: 10px 14px;
   background: #fcf8ef;
   color: #725522 !important;

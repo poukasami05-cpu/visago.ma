@@ -15,7 +15,8 @@
 }
 
 :global(.hero-copy) {
-  padding: 0 0 45px 8px;
+  padding-block: 0 45px;
+  padding-inline: 8px 0;
 }
 
 :global(.hero) h1 {
@@ -79,7 +80,7 @@
 }
 
 :global(.avatar-stack) i + i {
-  margin-left: -9px;
+  margin-inline-start: -9px;
   background: var(--navy);
   color: var(--gold-light);
 }

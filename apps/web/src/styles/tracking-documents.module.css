@@ -23,7 +23,7 @@
 
 :global(.tracking-summary) {
   margin: 20px 0 0;
-  border-left: 2px solid var(--gold-light);
+  border-inline-start: 2px solid var(--gold-light);
   padding: 12px 14px;
   background: #fcfaf6;
   color: #526073;

@@ -87,8 +87,9 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
               <label htmlFor="tracking-reference">{copy.reference}</label>
               <input
                 autoComplete="off"
-                id="tracking-reference"
+                className="ltr-isolate"
                 dir="ltr"
+                id="tracking-reference"
                 onChange={(event) => setReference(event.currentTarget.value)}
                 placeholder="VSG-26-ABCD"
                 required
@@ -119,6 +120,7 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
                 autoComplete={channel === 'email' ? 'email' : 'tel'}
                 id="tracking-identity"
                 dir="ltr"
+                className="ltr-isolate"
                 onChange={(event) => setIdentity(event.currentTarget.value)}
                 placeholder={channel === 'email' ? copy.emailExample : copy.phoneExample}
                 required
@@ -127,7 +129,7 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
               />
             </div>
             <button className="button button-primary" disabled={busy} type="submit">
-              {busy ? copy.sending : copy.sendCode} <span aria-hidden="true">→</span>
+              {busy ? copy.sending : copy.sendCode} <span aria-hidden="true" className="directional-icon">→</span>
             </button>
           </form>
         ) : (
@@ -137,7 +139,7 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
             </p>
             {devCode && (
               <p className="preview-otp" role="status">
-                {copy.developerCode} <strong dir="ltr">{devCode}</strong>
+                {copy.developerCode} <strong className="ltr-isolate" dir="ltr">{devCode}</strong>
               </p>
             )}
             <div className="form-field">
@@ -145,6 +147,8 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
               <input
                 autoComplete="one-time-code"
                 id="tracking-code"
+                className="ltr-isolate"
+                dir="ltr"
                 inputMode="numeric"
                 maxLength={6}
                 onChange={(event) => setCode(event.currentTarget.value)}
@@ -155,7 +159,7 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
               />
             </div>
             <button className="button button-primary" disabled={busy} type="submit">
-              {busy ? copy.verifying : copy.verify} <span aria-hidden="true">→</span>
+              {busy ? copy.verifying : copy.verify} <span aria-hidden="true" className="directional-icon">→</span>
             </button>
             <button className="text-link" onClick={() => setOtpSent(false)} type="button">
               {copy.editIdentity}

@@ -1,4 +1,4 @@
-﻿.form-alert {
+.form-alert {
   margin: 0;
   border-radius: 6px;
   padding: 12px;
@@ -94,8 +94,8 @@
 }
 
 .consent-copy .consent-note {
-  border-left: 2px solid var(--gold-light);
-  padding-left: 12px;
+  border-inline-start: 2px solid var(--gold-light);
+  padding-inline-start: 12px;
   color: var(--navy);
 }
 

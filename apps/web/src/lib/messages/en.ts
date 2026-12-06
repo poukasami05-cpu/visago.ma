@@ -10,6 +10,7 @@ export const en: Messages = {
     heroEyebrow: 'Your plans deserve a well-prepared application', heroTitleA: 'A clear start', heroTitleB: 'for your visa.',
     heroIntro: 'Clearer steps, well-prepared documents, and an advisor by your side throughout.', heroPrimary: 'Prepare my application', heroSecondary: 'See how it works', heroAlt: 'Illustration of a travel application being prepared',
     humanTitle: 'Personal support', humanCopy: 'Clear, attentive guidance tailored to your plans.', heroBottomA: 'Your travel plans, our expertise', heroBottomB: 'Morocco',
+    heroPassportKicker: 'TRAVEL DOCUMENT', heroPassportTitle: 'Your next chapter starts here.', heroPassportMeta: 'MOROCCO · VISAGO.MA', heroStamp: 'APPLICATION', heroStampStatus: 'IN PREPARATION', heroCaption: 'Every step, clearly explained',
     trustLabel: 'Our commitments', trust: [
       { title: 'A human perspective', copy: 'An advisor follows your application.' },
       { title: 'Protected documents', copy: 'A private space for your documents.' },
@@ -85,7 +86,7 @@ export const en: Messages = {
     reference: 'Application reference', receiveChannel: 'Choose how to receive your code', email: 'Email address', phone: 'Phone number', emailExample: 'you@example.com', phoneExample: '06 12 34 56 78',
     sendCode: 'Send me a code', sending: 'Sending…', sent: 'If an application matches these details, a code has been sent.', developerCode: 'Developer preview · demo code', code: '6-digit code', verify: 'View my application', verifying: 'Checking…',
     editIdentity: 'Change my reference or contact details', validate: 'Check the information.', invalidCode: 'Invalid code.', sendFailed: 'Could not send the code.', verifyFailed: 'Could not verify the code.',
-    loadingLabel: 'Loading application', loading: 'Loading secure tracking…', none: 'No application to display.', retry: 'Try again', created: 'Application created on {date}', application: 'Your application', timeline: 'Application steps', current: 'Current step',
+    loadingLabel: 'Loading application', loading: 'Loading secure tracking…', none: 'No application to display.', retry: 'Try again', createdLabel: 'Application created on', application: 'Your application', timeline: 'Application steps', current: 'Current step',
     statuses: ['Application submitted', 'Document pre-check', 'Advisor review', 'Ready to apply', 'Application complete'], statusLabels: { SUBMITTED: 'Submitted', AI_REVIEWING: 'Pre-check', ADVISOR_REVIEW: 'In review', ACTION_REQUIRED: 'Action needed', READY_FOR_DEPOSIT: 'Ready to apply', COMPLETED: 'Complete', CLOSED: 'Closed' }, actionRequired: 'An action is needed. Contact your advisor to find out which documents to update.', closed: 'This application is closed. Contact Visago.ma if you have a question.',
     documents: 'Documents', received: 'Received', toComplete: 'Needs update', waiting: 'Waiting', advisorMessages: 'Messages from your advisor', refresh: 'Refresh tracking',
   },

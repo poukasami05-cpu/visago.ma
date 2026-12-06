@@ -4,27 +4,36 @@
 
 [dir='rtl'] .main-nav,
 [dir='rtl'] .footer-links,
-[dir='rtl'] .locale-switcher {
+[dir='rtl'] .locale-switcher,
+[dir='rtl'] .channel-switch {
   direction: rtl;
 }
 
-[dir='rtl'] .hero-copy {
-  padding-inline: 0 8px;
+[dir='rtl'] .mobile-drawer {
+  inset-inline: 0;
 }
 
-[dir='rtl'] .avatar-stack i + i {
-  margin-inline: -9px 0;
+[dir='rtl'] .pack-ribbon {
+  inset-inline-end: 24px;
 }
 
-[dir='rtl'] .hero-art,
-[dir='rtl'] .why-visual {
-  direction: ltr;
-}
-
-[dir='rtl'] .dropzone,
-[dir='rtl'] .tracking-card,
-[dir='rtl'] .application-form {
+[dir='rtl'] .gold-price small {
   text-align: start;
+}
+
+[dir='rtl'] .directional-icon {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] input[dir='ltr'],
+[dir='rtl'] select[dir='ltr'] {
+  text-align: end;
+}
+
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: end;
 }
 
 .locale-switcher {

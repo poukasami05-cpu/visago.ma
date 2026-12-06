@@ -6,7 +6,7 @@
 :global(.art-sun) {
   position: absolute;
   top: 15px;
-  right: 11%;
+  inset-inline-end: 11%;
   width: 310px;
   height: 310px;
   border-radius: 50%;
@@ -16,7 +16,7 @@
 :global(.art-window) {
   position: absolute;
   top: 40px;
-  right: 18%;
+  inset-inline-end: 18%;
   width: 235px;
   height: 330px;
   overflow: hidden;
@@ -27,9 +27,9 @@
 
 :global(.art-arch) {
   position: absolute;
-  right: 22px;
+  inset-inline-end: 22px;
   bottom: -25px;
-  left: 22px;
+  inset-inline-start: 22px;
   height: 210px;
   border: 2px solid rgb(18 48 90 / 18%);
   border-bottom: 0;
@@ -47,7 +47,7 @@
 :global(.art-flight) {
   position: absolute;
   top: 92px;
-  right: 8%;
+  inset-inline-end: 8%;
   color: var(--gold);
   font-size: 22px;
   transform: rotate(-18deg);
@@ -56,7 +56,7 @@
 :global(.art-flight) i {
   position: absolute;
   top: 24px;
-  right: 9px;
+  inset-inline-end: 9px;
   width: 74px;
   height: 45px;
   border-bottom: 1px dashed var(--gold);
@@ -67,7 +67,7 @@
   position: absolute;
   z-index: 2;
   top: 136px;
-  left: 2%;
+  inset-inline-start: 2%;
   display: flex;
   width: 248px;
   min-height: 278px;
@@ -122,7 +122,7 @@
 :global(.art-stamp) {
   position: absolute;
   z-index: 3;
-  right: 2%;
+  inset-inline-end: 2%;
   bottom: 69px;
   padding: 13px 17px;
   border: 1px solid rgb(168 121 47 / 55%);
@@ -141,7 +141,7 @@
 
 :global(.art-stamp) span {
   position: absolute;
-  right: -13px;
+  inset-inline-end: -13px;
   bottom: -18px;
   color: var(--gold-light);
   font-size: 32px;
@@ -149,7 +149,7 @@
 
 :global(.art-caption) {
   position: absolute;
-  right: 9%;
+  inset-inline-end: 9%;
   bottom: 14px;
   display: flex;
   align-items: center;

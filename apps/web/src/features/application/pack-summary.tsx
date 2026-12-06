@@ -32,7 +32,7 @@ function SummaryContent({ packId }: { packId: PackId }) {
         <h2>{copy.packName[packId]}</h2>
         <p>{copy.packTagline[packId]}</p>
         <div className="pack-summary-price">
-          <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>{pack.priceMad.toLocaleString('en-MA')} {copy.currencyLabel}</span> <small>{copy.packPriceNote}</small>
+          <bdi className="ltr-isolate" dir="ltr">{pack.priceMad.toLocaleString('en-MA')} {copy.currencyLabel}</bdi> <small>{copy.packPriceNote}</small>
         </div>
         <ul>
           {copy.packIncludes[packId].map((item) => (

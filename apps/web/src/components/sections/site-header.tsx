@@ -26,7 +26,7 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
         key={link.href}
         onClick={() => setMenuOpen(false)}
       >
-        {link.label}{link.tracking && <span aria-hidden="true">↗</span>}
+        {link.label}{link.tracking && <span aria-hidden="true" className="directional-icon">↗</span>}
       </Link>
     ));
   }

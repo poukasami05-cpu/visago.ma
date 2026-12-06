@@ -9,7 +9,7 @@
 
   :global(.hero-art) {
     transform: scale(0.9);
-    transform-origin: center right;
+    transform-origin: var(--inline-end-origin) center;
   }
 }
 
@@ -80,26 +80,26 @@
   }
 
   :global(.art-sun) {
-    right: 8%;
+    inset-inline-end: 8%;
     width: 265px;
     height: 265px;
   }
 
   :global(.art-window) {
-    right: 14%;
+    inset-inline-end: 14%;
     width: 205px;
     height: 290px;
   }
 
   :global(.passport-card) {
     top: 120px;
-    left: 0;
+    inset-inline-start: 0;
     width: 222px;
     min-height: 248px;
   }
 
   :global(.art-stamp) {
-    right: 0;
+    inset-inline-end: 0;
   }
 
   :global(.hero-bottom) {

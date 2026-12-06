@@ -1,4 +1,4 @@
-﻿.packs-section {
+.packs-section {
   background: var(--paper);
 }
 
@@ -26,7 +26,7 @@
 .pack-ribbon {
   position: absolute;
   top: -12px;
-  right: 24px;
+  inset-inline-end: 24px;
   border-radius: 3px;
   padding: 5px 10px;
   background: var(--gold);
@@ -159,7 +159,7 @@
 
 .gold-price {
   position: absolute;
-  right: 33px;
+  inset-inline-end: 33px;
   bottom: 20px;
   color: rgb(255 255 255 / 85%);
   font-family: var(--serif);
@@ -176,5 +176,5 @@
   color: rgb(255 255 255 / 55%);
   font-family: var(--sans);
   font-size: 8px;
-  text-align: right;
+  text-align: end;
 }

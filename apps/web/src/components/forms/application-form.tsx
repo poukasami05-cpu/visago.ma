@@ -180,7 +180,7 @@ export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
             )}
             <button className="button button-primary form-submit" disabled={busy} type="submit">
                 {busy ? copy.submitting : copy.submit}{' '}
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true" className="directional-icon">→</span>
             </button>
             <p className="field-hint">
               {copy.hint}

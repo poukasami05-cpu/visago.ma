@@ -15,8 +15,15 @@
   --muted: #697586;
   --serif: 'Fraunces', Georgia, serif;
   --sans: 'Inter', Arial, sans-serif;
+  --inline-end-origin: 100%;
   --page-width: 1160px;
   color-scheme: light;
+}
+
+html[lang='ar'] {
+  --sans: var(--font-arabic), Arial, sans-serif;
+  --serif: var(--font-arabic), Arial, sans-serif;
+  --inline-end-origin: 0%;
 }
 
 * {
@@ -36,6 +43,10 @@ body {
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+html[lang='ar'] body {
+  line-height: 1.8;
 }
 
 button,
@@ -83,6 +94,24 @@ h3 {
   line-height: 1.12;
 }
 
+html[lang='ar'] h1,
+html[lang='ar'] h2,
+html[lang='ar'] h3 {
+  letter-spacing: normal;
+  line-height: 1.7;
+}
+
+html[lang='ar'] .eyebrow,
+html[lang='ar'] .gold-label,
+html[lang='ar'] .pack-ribbon,
+html[lang='ar'] .passport-kicker,
+html[lang='ar'] .why-card small,
+html[lang='ar'] .why-card-meta,
+html[lang='ar'] .art-stamp {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 h1 em,
 h2 em {
   color: var(--gold);
@@ -108,7 +137,7 @@ h2 em {
   position: fixed;
   z-index: 100;
   top: 12px;
-  left: 12px;
+  inset-inline-start: 12px;
   padding: 12px 16px;
   transform: translateY(-150%);
   border-radius: 8px;

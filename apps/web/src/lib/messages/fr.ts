@@ -11,6 +11,8 @@ export const fr = {
     heroIntro: 'Des démarches plus claires, des documents bien préparés et un conseiller à vos côtés à chaque étape.',
     heroPrimary: 'Préparer mon dossier', heroSecondary: 'Découvrir comment ça marche', heroAlt: 'Illustration d’un dossier de voyage en préparation',
     humanTitle: 'Un accompagnement humain', humanCopy: 'Clair, attentif et adapté à votre projet.', heroBottomA: 'Votre projet de voyage, notre savoir-faire', heroBottomB: 'Maroc',
+    heroPassportKicker: 'DOCUMENT DE VOYAGE', heroPassportTitle: 'Votre prochain chapitre commence ici.', heroPassportMeta: 'MAROC · VISAGO.MA',
+    heroStamp: 'DOSSIER', heroStampStatus: 'EN PRÉPARATION', heroCaption: 'Chaque étape, en toute clarté',
     trustLabel: 'Nos engagements', trust: [
       { title: 'Un regard humain', copy: 'Un conseiller suit votre dossier.' },
       { title: 'Documents protégés', copy: 'Un espace privé pour vos pièces.' },
@@ -95,7 +97,7 @@ export const fr = {
     editIdentity: 'Modifier ma référence ou mes coordonnées', validate: 'Vérifiez les informations.', invalidCode: 'Code invalide.',
     sendFailed: 'Envoi du code impossible.', verifyFailed: 'Vérification du code impossible.',
     loadingLabel: 'Chargement du dossier', loading: 'Chargement du suivi sécurisé…', none: 'Aucun dossier à afficher.', retry: 'Réessayer',
-    created: 'Dossier créé le {date}', application: 'Votre demande', timeline: 'Étapes du dossier', current: 'Étape actuelle',
+    createdLabel: 'Dossier créé le', application: 'Votre demande', timeline: 'Étapes du dossier', current: 'Étape actuelle',
     statuses: ['Dossier soumis', 'Pré-contrôle des documents', 'Vérification par un conseiller', 'Prêt pour le dépôt', 'Dossier terminé'],
     statusLabels: { SUBMITTED: 'Soumis', AI_REVIEWING: 'Pré-contrôle', ADVISOR_REVIEW: 'En vérification', ACTION_REQUIRED: 'Action requise', READY_FOR_DEPOSIT: 'Prêt au dépôt', COMPLETED: 'Terminé', CLOSED: 'Clôturé' },
     actionRequired: 'Une action est nécessaire. Contactez votre conseiller pour connaître les pièces à compléter.', closed: 'Ce dossier est clôturé. Contactez Visago.ma si vous avez une question.',

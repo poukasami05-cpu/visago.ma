@@ -25,7 +25,8 @@
   width: 39px;
   height: 39px;
   place-items: center;
-  border-radius: 13px 13px 13px 4px;
+  border-radius: 13px;
+  border-end-start-radius: 4px;
   background: var(--navy);
   color: var(--gold-light);
   font-family: var(--serif);
