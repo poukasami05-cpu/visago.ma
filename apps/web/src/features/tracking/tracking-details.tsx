@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { STATUS_LABELS_FR, getPack, type ApplicationStatus } from '@visago/shared-types';
 import { apiClient } from '@/lib/api-client';
 import type { TrackingRecord } from '@/lib/api-types';
@@ -25,6 +25,7 @@ function getTimelineIndex(status: ApplicationStatus): number {
 export function TrackingDetails({ reference }: { readonly reference: string }) {
   const reduceMotion = useReducedMotion();
   const router = useRouter();
+  const locale = usePathname().split('/')[1] || 'fr';
   const [record, setRecord] = useState<TrackingRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -32,7 +33,7 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
   const loadTracking = useCallback(async () => {
     const token = sessionStorage.getItem(`visago-tracking:${reference}`);
     if (!token) {
-      router.replace(`/fr/suivi?reference=${encodeURIComponent(reference)}`);
+      router.replace(`/${locale}/suivi?reference=${encodeURIComponent(reference)}`);
       return;
     }
     setError('');
@@ -43,7 +44,7 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
     } finally {
       setLoading(false);
     }
-  }, [reference, router]);
+  }, [locale, reference, router]);
 
   useEffect(() => {
     void loadTracking();

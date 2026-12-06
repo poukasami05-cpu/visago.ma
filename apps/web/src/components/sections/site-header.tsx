@@ -2,14 +2,16 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { type Locale, UI_COPY } from '@/lib/i18n';
 
-export function SiteHeader() {
+export function SiteHeader({ locale }: { readonly locale: Locale }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const copy = UI_COPY[locale];
 
   return (
     <header className="site-header">
       <div className="header-inner page-wrap">
-        <Link aria-label="Visago.ma — accueil" className="brand" href="/fr">
+        <Link aria-label="Visago.ma" className="brand" href={`/${locale}`}>
           <span aria-hidden="true" className="brand-mark">
             v
           </span>
@@ -28,20 +30,20 @@ export function SiteHeader() {
           <span />
         </button>
         <nav
-          aria-label="Navigation principale"
+          aria-label={copy.navigation}
           className={menuOpen ? 'main-nav is-open' : 'main-nav'}
         >
-          <Link href="/fr/#accompagnement" onClick={() => setMenuOpen(false)}>
-            Notre accompagnement
+          <Link href={`/${locale}#accompagnement`} onClick={() => setMenuOpen(false)}>
+            {copy.accompaniment}
           </Link>
-          <Link href="/fr/#packs" onClick={() => setMenuOpen(false)}>
-            Nos packs
+          <Link href={`/${locale}#packs`} onClick={() => setMenuOpen(false)}>
+            {copy.packs}
           </Link>
-          <Link href="/fr/confidentialite" onClick={() => setMenuOpen(false)}>
-            Confidentialité
+          <Link href={`/${locale}/confidentialite`} onClick={() => setMenuOpen(false)}>
+            {copy.privacy}
           </Link>
-          <Link className="nav-tracking" href="/fr/suivi" onClick={() => setMenuOpen(false)}>
-            Suivre mon dossier <span aria-hidden="true">↗</span>
+          <Link className="nav-tracking" href={`/${locale}/suivi`} onClick={() => setMenuOpen(false)}>
+            {copy.tracking} <span aria-hidden="true">↗</span>
           </Link>
         </nav>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, useReducedMotion } from 'framer-motion';
 import { LandingOffers } from '@/components/sections/landing-offers';
 
@@ -19,6 +20,7 @@ function Arrow() {
 }
 
 export function LandingPage() {
+  const locale = usePathname().split('/')[1] || 'fr';
   const reduceMotion = useReducedMotion();
   const revealDuration = reduceMotion ? 0 : 0.24;
 
@@ -40,10 +42,10 @@ export function LandingPage() {
               chaque étape.
             </p>
             <div className="hero-actions">
-              <Link className="button button-primary" href="/fr/demande?pack=premium">
+              <Link className="button button-primary" href={`/${locale}/demande?pack=premium`}>
                 Préparer mon dossier <Arrow />
               </Link>
-              <Link className="button button-quiet" href="/fr/#accompagnement">
+              <Link className="button button-quiet" href={`/${locale}#accompagnement`}>
                 Découvrir comment ça marche
               </Link>
             </div>
@@ -197,7 +199,7 @@ export function LandingPage() {
                 <span>✓</span> Vos documents accessibles aux seules personnes habilitées
               </li>
             </ul>
-            <Link className="text-link" href="/fr/demande">
+            <Link className="text-link" href={`/${locale}/demande`}>
               Commencer ma demande <Arrow />
             </Link>
           </div>

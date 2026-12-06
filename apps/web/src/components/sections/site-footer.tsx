@@ -1,10 +1,13 @@
 import Link from 'next/link';
+import { type Locale, UI_COPY } from '@/lib/i18n';
+import { LocaleSwitcher } from '@/components/ui/locale-switcher';
 
-export function SiteFooter() {
+export function SiteFooter({ locale }: { readonly locale: Locale }) {
+  const copy = UI_COPY[locale];
   return (
     <footer className="site-footer">
       <div className="page-wrap footer-main">
-        <Link aria-label="Visago.ma — accueil" className="brand footer-brand" href="/fr">
+        <Link aria-label="Visago.ma" className="brand footer-brand" href={`/${locale}`}>
           <span aria-hidden="true" className="brand-mark">
             v
           </span>
@@ -12,18 +15,17 @@ export function SiteFooter() {
             visago<span>.ma</span>
           </span>
         </Link>
-        <p>
-          Nous préparons votre dossier avec soin. La décision de visa appartient exclusivement aux
-          autorités consulaires.
-        </p>
-        <nav aria-label="Informations légales" className="footer-links">
-          <Link href="/fr/confidentialite">Confidentialité</Link>
-          <Link href="/fr/mentions-legales">Mentions légales</Link>
-          <Link href="/fr/suivi">Suivre mon dossier</Link>
+        <p>{copy.footerDescription}</p>
+        <nav aria-label={copy.legalInfo} className="footer-links">
+          <Link href={`/${locale}/confidentialite`}>{copy.privacy}</Link>
+          <Link href={`/${locale}/mentions-legales`}>{locale === 'fr' ? 'Mentions légales' : copy.legalInfo}</Link>
+          <Link href={`/${locale}/suivi`}>{copy.tracking}</Link>
         </nav>
       </div>
       <div className="footer-bottom">
         <div className="page-wrap">© {new Date().getFullYear()} Visago.ma · Maroc</div>
+        <LocaleSwitcher locale={locale} />
+        {locale !== 'fr' && <p className="legal-locale-notice">{copy.legalNotice}</p>}
       </div>
     </footer>
   );

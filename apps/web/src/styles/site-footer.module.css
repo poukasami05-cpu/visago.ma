@@ -1,0 +1,39 @@
+:global(.site-footer) {
+  background: var(--ink);
+  color: rgb(255 255 255 / 76%);
+}
+
+:global(.footer-main) {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding-block: 38px;
+}
+
+:global(.footer-brand) :global(.brand-name) {
+  color: white;
+}
+
+:global(.footer-main) > p {
+  max-width: 390px;
+  margin: 0;
+  color: rgb(255 255 255 / 65%);
+  font-size: 11px;
+}
+
+:global(.footer-links) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 16px;
+  font-size: 10px;
+}
+
+:global(.footer-bottom) {
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  padding-block: 14px;
+  color: rgb(255 255 255 / 48%);
+  font-size: 10px;
+}
+

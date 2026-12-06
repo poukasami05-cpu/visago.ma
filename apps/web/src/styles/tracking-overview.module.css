@@ -1,0 +1,147 @@
+:global(.tracking-shell) {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+:global(.tracking-card) {
+  padding: 30px;
+}
+
+:global(.tracking-card) h2 {
+  margin-bottom: 8px;
+  font-size: 27px;
+}
+
+:global(.tracking-card) > p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+:global(.otp-form) {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+:global(.otp-form) :global(.button) {
+  justify-self: start;
+}
+
+:global(.preview-otp) {
+  margin-top: 18px;
+  border: 1px solid #ead8b5;
+  border-radius: 7px;
+  padding: 13px 15px;
+  background: #fff9ed;
+  color: #604b29;
+  font-size: 11px;
+}
+
+:global(.preview-otp) strong {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
+
+:global(.tracking-header) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+:global(.tracking-reference) {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+:global(.status-pill) {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  border-radius: 30px;
+  padding: 4px 12px;
+  background: #edf2f7;
+  color: var(--navy);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+:global(.status-pill).status-done {
+  background: #eaf4ee;
+  color: var(--ok);
+}
+
+:global(.status-pill).status-action {
+  background: #fff0ed;
+  color: var(--error);
+}
+
+:global(.tracking-timeline) {
+  display: grid;
+  gap: 0;
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+}
+
+:global(.timeline-step) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 13px;
+  min-height: 66px;
+}
+
+:global(.timeline-step):not(:last-child)::after {
+  position: absolute;
+  top: 19px;
+  bottom: -2px;
+  left: 8px;
+  width: 1px;
+  background: var(--line);
+  content: '';
+}
+
+:global(.timeline-marker) {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 1px solid #c9c3b8;
+  border-radius: 50%;
+  background: var(--surface);
+  color: transparent;
+  font-size: 9px;
+}
+
+:global(.timeline-step).is-complete :global(.timeline-marker),
+:global(.timeline-step).is-current :global(.timeline-marker) {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+:global(.timeline-step) strong,
+:global(.timeline-step) small {
+  display: block;
+}
+
+:global(.timeline-step) strong {
+  font-size: 11px;
+}
+
+:global(.timeline-step) small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 9px;
+}
+

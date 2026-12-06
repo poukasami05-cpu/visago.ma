@@ -1,0 +1,47 @@
+[dir='rtl'] {
+  text-align: start;
+}
+
+[dir='rtl'] .main-nav,
+[dir='rtl'] .footer-links,
+[dir='rtl'] .locale-switcher {
+  direction: rtl;
+}
+
+[dir='rtl'] .hero-copy {
+  padding-inline: 0 8px;
+}
+
+[dir='rtl'] .avatar-stack i + i {
+  margin-inline: -9px 0;
+}
+
+[dir='rtl'] .hero-art,
+[dir='rtl'] .why-visual {
+  direction: ltr;
+}
+
+[dir='rtl'] .dropzone,
+[dir='rtl'] .tracking-card,
+[dir='rtl'] .application-form {
+  text-align: start;
+}
+
+.locale-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-block: 10px;
+  font-size: 11px;
+}
+
+.locale-switcher a[aria-current='page'] {
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.legal-locale-notice {
+  margin: 0;
+  text-align: center;
+  font-size: 10px;
+}

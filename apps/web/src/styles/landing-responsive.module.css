@@ -1,0 +1,134 @@
+@media (max-width: 900px) {
+  :global(.main-nav) {
+    gap: 18px;
+  }
+
+  :global(.hero-grid) {
+    gap: 12px;
+  }
+
+  :global(.hero-art) {
+    transform: scale(0.9);
+    transform-origin: center right;
+  }
+}
+
+@media (max-width: 700px) {
+  :global(.page-wrap) {
+    width: min(var(--page-width), calc(100% - 36px));
+  }
+
+  :global(.header-inner) {
+    min-height: 70px;
+  }
+
+  :global(.menu-toggle) {
+    display: flex;
+  }
+
+  :global(.main-nav) {
+    position: absolute;
+    top: 69px;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 18px 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  :global(.main-nav).is-open {
+    display: flex;
+  }
+
+  :global(.main-nav) a {
+    min-height: 48px;
+    align-content: center;
+    padding: 10px 4px;
+  }
+
+  :global(.nav-tracking) {
+    justify-content: center;
+    margin-top: 8px;
+    padding-inline: 14px !important;
+  }
+
+  :global(.hero) {
+    padding-top: 49px;
+  }
+
+  :global(.hero-grid) {
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  :global(.hero-copy) {
+    padding: 0;
+  }
+
+  :global(.hero) h1 {
+    font-size: clamp(46px, 13vw, 64px);
+  }
+
+  :global(.hero-art) {
+    width: min(100%, 440px);
+    min-height: 400px;
+    justify-self: center;
+    transform: none;
+  }
+
+  :global(.art-sun) {
+    right: 8%;
+    width: 265px;
+    height: 265px;
+  }
+
+  :global(.art-window) {
+    right: 14%;
+    width: 205px;
+    height: 290px;
+  }
+
+  :global(.passport-card) {
+    top: 120px;
+    left: 0;
+    width: 222px;
+    min-height: 248px;
+  }
+
+  :global(.art-stamp) {
+    right: 0;
+  }
+
+  :global(.hero-bottom) {
+    gap: 10px;
+    font-size: 7px;
+  }
+
+  :global(.hero-bottom-line) {
+    width: 20px;
+  }
+
+  :global(.trust-grid) {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    padding-block: 23px;
+  }
+
+  :global(.trust-grid) > div {
+    justify-content: flex-start;
+  }
+
+  :global(.footer-main) {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  :global(.footer-links) {
+    justify-content: flex-start;
+  }
+}
+

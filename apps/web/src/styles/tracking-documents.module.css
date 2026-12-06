@@ -1,0 +1,100 @@
+:global(.tracking-documents) {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+:global(.tracking-document) {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 10px;
+}
+
+:global(.tracking-document) small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+:global(.tracking-summary) {
+  margin: 20px 0 0;
+  border-left: 2px solid var(--gold-light);
+  padding: 12px 14px;
+  background: #fcfaf6;
+  color: #526073;
+  font-size: 11px;
+}
+
+:global(.tracking-loading),
+:global(.tracking-error) {
+  border-radius: 6px;
+  padding: 13px;
+  font-size: 11px;
+}
+
+:global(.tracking-loading) {
+  background: #f4f2ee;
+  color: var(--muted);
+}
+
+:global(.tracking-error) {
+  background: #fff4f2;
+  color: var(--error);
+}
+
+:global(.channel-switch) {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #f7f6f3;
+}
+
+:global(.channel-switch) button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+:global(.channel-switch) button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: 0 1px 4px rgb(14 27 44 / 8%);
+  font-weight: 600;
+}
+
+:global(.advisor-messages) {
+  margin-top: 24px;
+}
+
+:global(.advisor-messages) h3,
+:global(.tracking-card) > h3 {
+  font-size: 19px;
+}
+
+:global(.advisor-messages) p {
+  border-radius: 6px;
+  padding: 12px;
+  background: #f4f2ee;
+  color: #536173;
+  font-size: 11px;
+}
+
+:global(.tracking-refresh) {
+  min-height: 44px;
+  margin-top: 18px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+

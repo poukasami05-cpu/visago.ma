@@ -1,4 +1,7 @@
+"use client";
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, useReducedMotion } from 'framer-motion';
 import { DOCUMENT_SLOT_LIST, PACKS } from '@visago/shared-types';
 
@@ -22,6 +25,7 @@ function Arrow() {
 }
 
 export function LandingOffers() {
+  const locale = usePathname().split('/')[1] || 'fr';
   const reduceMotion = useReducedMotion();
   return (
     <>
@@ -97,7 +101,7 @@ export function LandingOffers() {
                       ? 'button button-primary button-full'
                       : 'button button-outline button-full'
                   }
-                  href={`/fr/demande?pack=${pack.id}`}
+                  href={`/${locale}/demande?pack=${pack.id}`}
                 >
                   Choisir ce pack <Arrow />
                 </Link>
@@ -121,7 +125,7 @@ export function LandingOffers() {
             <p>
               Un accompagnement prioritaire, du premier échange jusqu’à la préparation du dépôt.
             </p>
-            <Link className="button button-gold" href="/fr/demande?pack=gold">
+            <Link className="button button-gold" href={`/${locale}/demande?pack=gold`}>
               Découvrir le Pack Gold <Arrow />
             </Link>
           </div>
@@ -167,7 +171,7 @@ export function LandingOffers() {
               <em>nos réponses.</em>
             </h2>
             <p>Vous avez une question particulière ? Notre équipe est là pour vous orienter.</p>
-            <Link className="text-link" href="/fr/demande">
+            <Link className="text-link" href={`/${locale}/demande`}>
               Parler à un conseiller <Arrow />
             </Link>
           </div>
@@ -195,7 +199,7 @@ export function LandingOffers() {
               <em>votre dossier ?</em>
             </h2>
           </div>
-          <Link className="button button-primary" href="/fr/demande?pack=premium">
+          <Link className="button button-primary" href={`/${locale}/demande?pack=premium`}>
             Créer mon dossier <Arrow />
           </Link>
         </div>

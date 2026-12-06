@@ -1,7 +1,11 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import type { CreatedApplication } from '@/lib/api-types';
 
 export function ApplicationConfirmation({ application }: { application: CreatedApplication }) {
+  const locale = usePathname().split('/')[1] || 'fr';
   return (
     <section className="flow-page">
       <div className="page-wrap confirmation-card">
@@ -17,7 +21,7 @@ export function ApplicationConfirmation({ application }: { application: CreatedA
         <p>Vos documents restent privés. Un conseiller vérifiera votre dossier.</p>
         <Link
           className="button button-primary"
-          href={`/fr/suivi?reference=${encodeURIComponent(application.reference)}`}
+          href={`/${locale}/suivi?reference=${encodeURIComponent(application.reference)}`}
         >
           Suivre mon dossier <span aria-hidden="true">↗</span>
         </Link>

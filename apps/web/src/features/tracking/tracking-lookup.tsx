@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { normalizeReference } from '@visago/shared-types';
 import { otpRequestSchema, otpSchema } from '@visago/validation';
 import { apiClient } from '@/lib/api-client';
@@ -12,6 +12,7 @@ interface TrackingLookupProps {
 
 export function TrackingLookup({ initialReference }: TrackingLookupProps) {
   const router = useRouter();
+  const locale = usePathname().split('/')[1] || 'fr';
   const [reference, setReference] = useState(initialReference);
   const [channel, setChannel] = useState<'email' | 'phone'>('email');
   const [identity, setIdentity] = useState('');
@@ -63,7 +64,7 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
     try {
       const session = await apiClient.verifyTrackingOtp(input.data);
       sessionStorage.setItem(`visago-tracking:${session.reference}`, session.token);
-      router.push(`/fr/suivi/${encodeURIComponent(session.reference)}`);
+      router.push(`/${locale}/suivi/${encodeURIComponent(session.reference)}`);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Vérification du code impossible.');
     } finally {
