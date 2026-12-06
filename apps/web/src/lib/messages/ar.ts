@@ -40,6 +40,7 @@ export const ar: Messages = {
     goldCopy: 'مواكبة ذات أولوية من أول تواصل إلى إعداد ملف الإيداع.', goldAction: 'اكتشف باقة Gold', goldPack: 'باقة Gold',
     promiseEyebrow: 'التزامنا', promiseTitleA: 'إعداد جاد،', promiseTitleB: 'من دون وعود زائفة.',
     promiseCopy: 'نُعِدّ ملفك ونرافقك. لا نصدر التأشيرات ولا نضمن قبول الطلب؛ فالقرار للسلطة القنصلية وحدها.',
+    reviewsEyebrow: 'آراء العملاء', reviewsTitle: 'تجاربهم مع Visago.ma.',
     faqEyebrow: 'معلومات تهمك', faqTitleA: 'أسئلتك،', faqTitleB: 'وإجاباتنا.', faqIntro: 'هل لديك سؤال محدد؟ فريقنا مستعد لإرشادك.', faqAction: 'تحدث إلى مستشار',
     faq: [
       { question: 'هل تصدر Visago.ma التأشيرات؟', answer: 'لا. تساعد Visago.ma في إعداد الملفات ومواكبة أصحاب الطلبات. القرار للسلطات القنصلية وحدها.' },

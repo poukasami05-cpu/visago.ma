@@ -47,6 +47,7 @@ export const en: Messages = {
     goldCopy: 'Priority support from your first conversation through application preparation.', goldAction: 'Discover the Gold Plan', goldPack: 'Gold Plan',
     promiseEyebrow: 'Our commitment', promiseTitleA: 'Careful preparation,', promiseTitleB: 'without impossible promises.',
     promiseCopy: 'We prepare your application and guide you. We do not issue visas or guarantee a favorable decision: only the consular authority decides.',
+    reviewsEyebrow: 'Client reviews', reviewsTitle: 'Their experience with Visago.ma.',
     faqEyebrow: 'Good to know', faqTitleA: 'Your questions,', faqTitleB: 'answered.', faqIntro: 'Have a specific question? Our team is here to point you in the right direction.', faqAction: 'Talk to an advisor',
     faq: [
       { question: 'Does Visago.ma issue visas?', answer: 'No. Visago.ma prepares applications and supports applicants. Only consular authorities make the decision.' },

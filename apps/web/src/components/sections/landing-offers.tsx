@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, useReducedMotion } from 'framer-motion';
 import { DOCUMENT_SLOT_LIST, PACKS, getPack } from '@visago/shared-types';
+import { ReviewsSection } from '@/components/sections/reviews-section';
 import { useMessages } from '@/lib/use-messages';
 
 function Arrow() {
@@ -148,6 +149,8 @@ export function LandingOffers() {
           </p>
         </div>
       </section>
+
+      <ReviewsSection />
 
       <section className="section faq-section">
         <div className="page-wrap faq-grid">

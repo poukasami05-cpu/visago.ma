@@ -51,6 +51,7 @@ export const fr = {
     goldCopy: 'Un accompagnement prioritaire, du premier échange jusqu’à la préparation du dépôt.', goldAction: 'Découvrir le Pack Gold', goldPack: 'Pack Gold',
     promiseEyebrow: 'Notre engagement', promiseTitleA: 'Du sérieux,', promiseTitleB: 'sans promesse impossible.',
     promiseCopy: 'Nous préparons votre dossier et vous accompagnons. Nous ne délivrons pas de visa et ne pouvons garantir une décision favorable : seule l’autorité consulaire décide.',
+    reviewsEyebrow: 'Avis clients', reviewsTitle: 'Leurs retours d’expérience.',
     faqEyebrow: 'Besoin de savoir', faqTitleA: 'Vos questions,', faqTitleB: 'nos réponses.', faqIntro: 'Vous avez une question particulière ? Notre équipe est là pour vous orienter.', faqAction: 'Parler à un conseiller',
     faq: [
       { question: 'Visago.ma délivre-t-il des visas ?', answer: 'Non. Visago.ma prépare les dossiers et accompagne les demandeurs. La décision appartient uniquement aux autorités consulaires.' },
