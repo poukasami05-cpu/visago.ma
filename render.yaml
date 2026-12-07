@@ -1,0 +1,126 @@
+# Déploiement Render des deux services backend.
+# Les secrets sont saisis dans le dashboard Render (sync: false) et ne sont
+# jamais committés. Les hooks de déploiement sont déclenchés par la CI/CD.
+services:
+  - type: web
+    name: visago-api
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm exec turbo run build --filter=@visago/api
+    startCommand: pnpm --filter @visago/api start
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: NODE_ENV
+        value: production
+      - key: API_PORT
+        value: '4000'
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: APP_BASE_URL
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+      - key: API_BASE_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: visa-documents
+      - key: SUPABASE_UPLOAD_URL_TTL_SECONDS
+        value: '600'
+      - key: SUPABASE_VIEW_URL_TTL_SECONDS
+        value: '300'
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: visago
+      - key: REDIS_URL
+        sync: false
+      - key: TRACKING_TOKEN_SECRET
+        sync: false
+      - key: TRACKING_TOKEN_TTL_SECONDS
+        value: '900'
+      - key: OTP_SECRET
+        sync: false
+      - key: OTP_TTL_SECONDS
+        value: '600'
+      - key: OTP_MAX_ATTEMPTS
+        value: '5'
+      - key: OTP_RESEND_COOLDOWN_SECONDS
+        value: '60'
+      - key: AI_AGENT_URL
+        sync: false
+      - key: AI_WEBHOOK_SECRET
+        sync: false
+      - key: AI_TIMEOUT_MS
+        value: '900000'
+      - key: EMAIL_PROVIDER
+        value: console
+      - key: EMAIL_FROM
+        value: no-reply@visago.ma
+      - key: WHATSAPP_PROVIDER
+        value: console
+      - key: CONSENT_TEXT_VERSION
+        value: law-09-08-v1
+      - key: RATE_LIMIT_WINDOW_MS
+        value: '60000'
+      - key: RATE_LIMIT_MAX
+        value: '60'
+      - key: REQUEST_BODY_LIMIT_MB
+        value: '8'
+      - key: LOG_LEVEL
+        value: info
+
+  - type: web
+    name: visago-ai-agent
+    runtime: python
+    plan: starter
+    region: frankfurt
+    rootDir: apps/ai-agent
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: API_BASE_URL
+        sync: false
+      - key: AI_WEBHOOK_SECRET
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: visago
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: visa-documents
+      - key: AI_PROVIDER
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: AI_TIMEOUT_MS
+        value: '900000'
+      - key: MAX_FILE_BYTES
+        value: '5242880'
+      - key: LOG_LEVEL
+        value: info

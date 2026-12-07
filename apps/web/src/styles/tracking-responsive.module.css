@@ -1,0 +1,13 @@
+@media (max-width: 600px) {
+  :global(.tracking-card) {
+    padding: 21px;
+  }
+
+  :global(.tracking-documents) {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.otp-form) :global(.button) {
+    width: 100%;
+  }
+}

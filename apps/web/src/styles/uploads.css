@@ -1,0 +1,143 @@
+﻿.upload-list {
+  display: grid;
+  gap: 12px;
+}
+
+.upload-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+}
+
+.upload-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.upload-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.dropzone {
+  display: flex;
+  min-height: 96px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px dashed #c6c0b4;
+  border-radius: 6px;
+  background: #fcfbf9;
+  color: #637083;
+  cursor: pointer;
+  font-size: 10px;
+  text-align: center;
+}
+
+.dropzone:hover {
+  border-color: var(--gold);
+  background: #fcf8ef;
+}
+
+.dropzone.is-dragging {
+  border-color: var(--gold);
+  background: #f8edda;
+  color: var(--navy);
+}
+
+.dropzone strong {
+  color: var(--navy);
+}
+
+.dropzone small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.dropzone-icon {
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.dropzone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.dropzone:focus-within {
+  outline: 3px solid var(--navy-2);
+  outline-offset: 3px;
+}
+
+.upload-files {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upload-file {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 7px;
+  border-radius: 5px;
+  background: #f7f6f3;
+}
+
+.file-thumbnail {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.file-document {
+  display: grid;
+  place-items: center;
+  background: #f4e7e5;
+  color: var(--error);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.file-name {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+}
+
+.file-name strong {
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-name bdi {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.file-remove {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--error);
+  font-size: 10px;
+}

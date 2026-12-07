@@ -83,6 +83,16 @@ jobs:
         working-directory: apps/ai-agent
         run: uv sync --frozen
 
+      - name: Ruff
+        if: steps.detect.outputs.present == 'true'
+        working-directory: apps/ai-agent
+        run: uv run ruff check .
+
+      - name: Mypy
+        if: steps.detect.outputs.present == 'true'
+        working-directory: apps/ai-agent
+        run: uv run mypy app
+
       - name: Tests Python
         if: steps.detect.outputs.present == 'true'
         working-directory: apps/ai-agent

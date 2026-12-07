@@ -1,0 +1,56 @@
+[dir='rtl'] {
+  text-align: start;
+}
+
+[dir='rtl'] .main-nav,
+[dir='rtl'] .footer-links,
+[dir='rtl'] .locale-switcher,
+[dir='rtl'] .channel-switch {
+  direction: rtl;
+}
+
+[dir='rtl'] .mobile-drawer {
+  inset-inline: 0;
+}
+
+[dir='rtl'] .pack-ribbon {
+  inset-inline-end: 24px;
+}
+
+[dir='rtl'] .gold-price small {
+  text-align: start;
+}
+
+[dir='rtl'] .directional-icon {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] input[dir='ltr'],
+[dir='rtl'] select[dir='ltr'] {
+  text-align: end;
+}
+
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: end;
+}
+
+.locale-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-block: 10px;
+  font-size: 11px;
+}
+
+.locale-switcher a[aria-current='page'] {
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.legal-locale-notice {
+  margin: 0;
+  text-align: center;
+  font-size: 10px;
+}

@@ -1,0 +1,180 @@
+.packs-section {
+  background: var(--paper);
+}
+
+.packs-grid {
+  display: grid;
+  max-width: 930px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-inline: auto;
+}
+
+.pack-card {
+  position: relative;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.pack-recommended {
+  border-color: var(--gold);
+  box-shadow: 0 12px 38px rgb(168 121 47 / 9%);
+}
+
+.pack-ribbon {
+  position: absolute;
+  top: -12px;
+  inset-inline-end: 24px;
+  border-radius: 3px;
+  padding: 5px 10px;
+  background: var(--gold);
+  color: white;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.pack-name {
+  margin-bottom: 7px;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: 26px;
+}
+
+.pack-tagline {
+  min-height: 42px;
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.pack-price {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 42px;
+  line-height: 1.1;
+}
+
+.pack-price span,
+.gold-price span {
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pack-price-note {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.pack-card ul {
+  min-height: 120px;
+  margin-block: 23px;
+}
+
+.gold-section {
+  padding: 30px 0 90px;
+  background: var(--paper);
+}
+
+.gold-card {
+  position: relative;
+  display: grid;
+  min-height: 355px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  overflow: hidden;
+  gap: 30px;
+  padding: 48px 60px;
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 81% 47%, rgb(215 182 118 / 18%), transparent 27%),
+    linear-gradient(120deg, #112948, #1c3c63);
+  color: white;
+}
+
+.gold-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
+}
+
+.gold-label {
+  color: var(--gold-light);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.gold-copy h2 {
+  margin: 17px 0;
+  color: white;
+  font-size: clamp(32px, 4vw, 46px);
+}
+
+.gold-copy h2 em {
+  color: var(--gold-light);
+}
+
+.gold-copy p {
+  max-width: 475px;
+  color: rgb(255 255 255 / 70%);
+  font-size: 12px;
+}
+
+.button-gold {
+  margin-top: 8px;
+  background: var(--gold-light);
+  color: var(--ink);
+}
+
+.gold-seal {
+  display: grid;
+  width: 155px;
+  height: 155px;
+  place-content: center;
+  border: 1px solid rgb(215 182 118 / 72%);
+  border-radius: 50%;
+  color: var(--gold-light);
+  text-align: center;
+  transform: rotate(-12deg);
+}
+
+.gold-seal span {
+  font-family: var(--serif);
+  font-size: 48px;
+  line-height: 1;
+}
+
+.gold-seal i {
+  margin-top: 6px;
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.2em;
+}
+
+.gold-price {
+  position: absolute;
+  inset-inline-end: 33px;
+  bottom: 20px;
+  color: rgb(255 255 255 / 85%);
+  font-family: var(--serif);
+  font-size: 22px;
+}
+
+.gold-price span {
+  color: var(--gold-light);
+  font-size: 10px;
+}
+
+.gold-price small {
+  display: block;
+  color: rgb(255 255 255 / 55%);
+  font-family: var(--sans);
+  font-size: 8px;
+  text-align: end;
+}
