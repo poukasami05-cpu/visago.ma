@@ -17,6 +17,7 @@ export const en: Messages = {
     closeMenu: 'Close menu',
     legal: 'Legal notice',
     copyright: 'Morocco',
+    demoVersion: 'Demo version — fictional data, no real documents.',
   },
   landing: {
     heroEyebrow: 'Your plans deserve a well-prepared application',

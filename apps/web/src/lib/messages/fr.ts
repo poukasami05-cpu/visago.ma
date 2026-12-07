@@ -15,6 +15,7 @@ export const fr = {
     closeMenu: 'Fermer le menu',
     legal: 'Mentions légales',
     copyright: 'Maroc',
+    demoVersion: 'Version de démonstration — données fictives, aucun document réel.',
   },
   landing: {
     heroEyebrow: 'Votre projet mérite un dossier bien préparé',

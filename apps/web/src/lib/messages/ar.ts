@@ -16,6 +16,7 @@ export const ar: Messages = {
     closeMenu: 'إغلاق القائمة',
     legal: 'إشعار قانوني',
     copyright: 'المغرب',
+    demoVersion: 'نسخة تجريبية — بيانات افتراضية، لا توجد مستندات حقيقية.',
   },
   landing: {
     heroEyebrow: 'مشروع سفرك يستحق ملفاً مُعَدّاً بعناية',

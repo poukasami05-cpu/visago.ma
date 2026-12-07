@@ -10,6 +10,7 @@ export function AdminLoginForm() {
   const router = useRouter();
   const { locale, messages } = useMessages();
   const copy = messages.admin.login;
+  const showDemoAccounts = !isHttpAuthMode && process.env.NODE_ENV !== 'production';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -76,7 +77,7 @@ export function AdminLoginForm() {
         <p className="admin-muted admin-small">{copy.protected}</p>
       </form>
 
-      {!isHttpAuthMode && (
+      {showDemoAccounts && (
         <aside className="admin-demo-banner" data-testid="admin-demo-accounts">
           <strong>{copy.demoTitle}</strong>
           <ul>

@@ -259,6 +259,19 @@ export const ENV_VARIABLES: readonly EnvVariableSpec[] = [
     'URL publique de l’API (navigateur)',
     url,
   ),
+  optional(
+    'NEXT_PUBLIC_API_MODE',
+    ['web'],
+    'application',
+    'http = API réelle ; mock ou vide = version aperçu',
+  ),
+  optional(
+    'NEXT_PUBLIC_ALLOW_PREVIEW',
+    ['web'],
+    'application',
+    'true = autorise explicitement la démo en production',
+    z.enum(['true', 'false']),
+  ),
 
   // Mobile (Expo)
   required('EXPO_PUBLIC_API_BASE_URL', ['mobile'], 'mobile', 'URL publique de l’API', url),
