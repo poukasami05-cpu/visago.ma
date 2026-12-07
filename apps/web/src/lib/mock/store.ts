@@ -48,6 +48,11 @@ type SerializedApplication = Omit<MockApplication, 'documents'> & {
   documents: [DocumentSlot, AdminDocument][];
 };
 
+interface PersistedStore {
+  readonly seeded: boolean;
+  readonly applications: readonly SerializedApplication[];
+}
+
 function browserStorage(): Storage | null {
   if (typeof window === 'undefined') return null;
   try {
@@ -72,8 +77,13 @@ function hydrate(store: MockStore): void {
   if (!raw) return;
   try {
     const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return;
-    for (const entry of parsed as SerializedApplication[]) {
+    const persisted: PersistedStore | null = Array.isArray(parsed)
+      ? { seeded: false, applications: parsed as SerializedApplication[] }
+      : typeof parsed === 'object' && parsed !== null
+        ? (parsed as PersistedStore)
+        : null;
+    if (!persisted || !Array.isArray(persisted.applications)) return;
+    for (const entry of persisted.applications) {
       if (!entry || typeof entry.id !== 'string' || typeof entry.reference !== 'string') continue;
       const application: MockApplication = {
         ...entry,
@@ -82,6 +92,7 @@ function hydrate(store: MockStore): void {
       store.applications.set(application.id, application);
       store.references.set(application.reference, application.id);
     }
+    store.seeded = persisted.seeded === true;
   } catch {
     storage.removeItem(STORAGE_KEY);
   }
@@ -100,13 +111,14 @@ export const mockStore: MockStore =
 export function persistMockStore(): void {
   const storage = browserStorage();
   if (!storage) return;
-  const serialized: SerializedApplication[] = Array.from(mockStore.applications.values()).map(
-    (application) => ({
+  const persisted: PersistedStore = {
+    seeded: mockStore.seeded,
+    applications: Array.from(mockStore.applications.values()).map((application) => ({
       ...application,
       documents: Array.from(application.documents.entries()),
-    }),
-  );
-  storage.setItem(STORAGE_KEY, JSON.stringify(serialized));
+    })),
+  };
+  storage.setItem(STORAGE_KEY, JSON.stringify(persisted));
 }
 
 export function clearPersistedMockStore(): void {
