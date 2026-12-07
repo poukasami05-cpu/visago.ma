@@ -19,6 +19,7 @@
     "db:seed": "node ../../infra/scripts/run-with-env.mjs tsx prisma/seed.ts",
     "db:studio": "node ../../infra/scripts/run-with-env.mjs prisma studio",
     "lint": "eslint .",
+    "test": "tsx --test src/__tests__/schema-sync.test.ts",
     "typecheck": "prisma generate && tsc --noEmit"
   },
   "dependencies": {
