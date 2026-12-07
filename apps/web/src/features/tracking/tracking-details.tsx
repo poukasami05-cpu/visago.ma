@@ -10,7 +10,11 @@ import { useMessages } from '@/lib/use-messages';
 import { translateValidationMessage } from '@/lib/i18n';
 
 const timeline: readonly ApplicationStatus[] = [
-  'SUBMITTED', 'AI_REVIEWING', 'ADVISOR_REVIEW', 'READY_FOR_DEPOSIT', 'COMPLETED',
+  'SUBMITTED',
+  'AI_REVIEWING',
+  'ADVISOR_REVIEW',
+  'READY_FOR_DEPOSIT',
+  'COMPLETED',
 ];
 
 function getTimelineIndex(status: ApplicationStatus): number {
@@ -39,7 +43,11 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
     try {
       setRecord(await apiClient.getTracking(reference, token));
     } catch (cause) {
-      setError(cause instanceof Error ? translateValidationMessage(cause.message, locale) : messages.errors.generic);
+      setError(
+        cause instanceof Error
+          ? translateValidationMessage(cause.message, locale)
+          : messages.errors.generic,
+      );
     } finally {
       setLoading(false);
     }
@@ -53,11 +61,7 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
 
   if (loading) {
     return (
-      <div
-        aria-label={copy.loadingLabel}
-        className="tracking-card tracking-loading"
-        role="status"
-      >
+      <div aria-label={copy.loadingLabel} className="tracking-card tracking-loading" role="status">
         {copy.loading}
       </div>
     );
@@ -88,9 +92,16 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
       <section className="tracking-card">
         <div className="tracking-header">
           <div>
-            <p className="eyebrow">{copy.createdLabel} <bdi className="ltr-isolate" dir="ltr">{date}</bdi></p>
+            <p className="eyebrow">
+              {copy.createdLabel}{' '}
+              <bdi className="ltr-isolate" dir="ltr">
+                {date}
+              </bdi>
+            </p>
             <h2>{copy.application}</h2>
-            <span className="tracking-reference ltr-isolate" dir="ltr">{record.reference}</span>
+            <span className="tracking-reference ltr-isolate" dir="ltr">
+              {record.reference}
+            </span>
           </div>
           <span
             className={`status-pill${record.status === 'COMPLETED' ? ' status-done' : ''}${record.status === 'ACTION_REQUIRED' || record.status === 'CLOSED' ? ' status-action' : ''}`}
@@ -99,7 +110,10 @@ export function TrackingDetails({ reference }: { readonly reference: string }) {
           </span>
         </div>
         <p className="field-hint">
-          {messages.landing.packName[pack.id]} · <bdi className="ltr-isolate" dir="ltr">{pack.priceMad.toLocaleString('en-MA')} {messages.landing.currencyLabel}</bdi>
+          {messages.landing.packName[pack.id]} ·{' '}
+          <bdi className="ltr-isolate" dir="ltr">
+            {pack.priceMad.toLocaleString('en-MA')} {messages.landing.currencyLabel}
+          </bdi>
         </p>
         <ol aria-label={copy.timeline} className="tracking-timeline">
           {timeline.map((status, index) => (

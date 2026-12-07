@@ -1,4 +1,4 @@
-﻿"""HTTP endpoint tests: health, ready, signature acceptance and rejection."""
+"""HTTP endpoint tests: health, ready, signature acceptance and rejection."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import time
 
 from fastapi.testclient import TestClient
 
-from app.core.security import build_signature_header
+from app.core.security import compute_signature
 from app.main import create_app
 from tests.helpers import (
     build_request,
@@ -15,6 +15,11 @@ from tests.helpers import (
     make_settings,
     sharp_image,
 )
+
+
+def _signed_header(secret: str, body: bytes, timestamp: int | None = None) -> str:
+    resolved = int(time.time()) if timestamp is None else timestamp
+    return f"{resolved}.{compute_signature(secret, body, resolved)}"
 
 
 def _client_and_body() -> tuple[TestClient, bytes, list[object], str]:
@@ -48,7 +53,7 @@ def test_ready_is_503_without_secret() -> None:
 
 def test_good_signature_is_accepted() -> None:
     client, body, jobs, secret = _client_and_body()
-    header = build_signature_header(secret, body)
+    header = _signed_header(secret, body)
 
     response = client.post(
         "/v1/analyze",
@@ -66,7 +71,7 @@ def test_good_signature_is_accepted() -> None:
 
 def test_bad_signature_is_rejected() -> None:
     client, body, jobs, _ = _client_and_body()
-    wrong_secret = build_signature_header("wrong-secret", body)
+    wrong_secret = _signed_header("wrong-secret", body)
 
     response = client.post(
         "/v1/analyze",
@@ -84,7 +89,7 @@ def test_bad_signature_is_rejected() -> None:
 def test_replayed_signature_is_rejected() -> None:
     client, body, jobs, secret = _client_and_body()
     stale = int(time.time()) - 400
-    header = build_signature_header(secret, body, stale)
+    header = _signed_header(secret, body, stale)
 
     response = client.post(
         "/v1/analyze",

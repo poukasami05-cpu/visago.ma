@@ -79,7 +79,10 @@ export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
       for (const issue of parsed.error.issues) {
         const key = issue.path[issue.path.length - 1];
         if (typeof key === 'string' && key in applicant) {
-          nextErrors[key as keyof ApplicantFormState] ??= translateValidationMessage(issue.message, locale);
+          nextErrors[key as keyof ApplicantFormState] ??= translateValidationMessage(
+            issue.message,
+            locale,
+          );
         }
       }
     }
@@ -179,12 +182,12 @@ export function ApplicationForm({ initialPackId }: { initialPackId: string }) {
               </p>
             )}
             <button className="button button-primary form-submit" disabled={busy} type="submit">
-                {busy ? copy.submitting : copy.submit}{' '}
-              <span aria-hidden="true" className="directional-icon">→</span>
+              {busy ? copy.submitting : copy.submit}{' '}
+              <span aria-hidden="true" className="directional-icon">
+                →
+              </span>
             </button>
-            <p className="field-hint">
-              {copy.hint}
-            </p>
+            <p className="field-hint">{copy.hint}</p>
           </form>
           <PackSummary packId={packId} />
         </div>

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -8,7 +8,11 @@ import { ReviewsSection } from '@/components/sections/reviews-section';
 import { useMessages } from '@/lib/use-messages';
 
 function Arrow() {
-  return <span aria-hidden="true" className="directional-icon">↗</span>;
+  return (
+    <span aria-hidden="true" className="directional-icon">
+      ↗
+    </span>
+  );
 }
 
 export function LandingOffers() {
@@ -74,7 +78,9 @@ export function LandingOffers() {
                 <p className="pack-name">{copy.packName[pack.id]}</p>
                 <p className="pack-tagline">{copy.packTagline[pack.id]}</p>
                 <p className="pack-price">
-                  <b className="ltr-isolate" dir="ltr" style={{ fontWeight: 500 }}>{pack.priceMad.toLocaleString('en-MA')} <span>{copy.currencyLabel}</span></b>
+                  <b className="ltr-isolate" dir="ltr" style={{ fontWeight: 500 }}>
+                    {pack.priceMad.toLocaleString('en-MA')} <span>{copy.currencyLabel}</span>
+                  </b>
                 </p>
                 <span className="pack-price-note">{copy.packPriceNote}</span>
                 <ul>
@@ -112,9 +118,7 @@ export function LandingOffers() {
               <br />
               {copy.goldTitleC}
             </h2>
-            <p>
-              {copy.goldCopy}
-            </p>
+            <p>{copy.goldCopy}</p>
             <Link className="button button-gold" href={`/${locale}/demande?pack=gold`}>
               {copy.goldAction} <Arrow />
             </Link>
@@ -128,7 +132,9 @@ export function LandingOffers() {
             </i>
           </div>
           <p className="gold-price">
-            <b className="ltr-isolate" dir="ltr" style={{ fontWeight: 500 }}>{goldPrice.toLocaleString('en-MA')} <span>{copy.currencyLabel}</span></b>
+            <b className="ltr-isolate" dir="ltr" style={{ fontWeight: 500 }}>
+              {goldPrice.toLocaleString('en-MA')} <span>{copy.currencyLabel}</span>
+            </b>
             <small>{copy.goldPack}</small>
           </p>
         </div>
@@ -144,9 +150,7 @@ export function LandingOffers() {
               <em>{copy.promiseTitleB}</em>
             </h2>
           </div>
-          <p>
-            {copy.promiseCopy}
-          </p>
+          <p>{copy.promiseCopy}</p>
         </div>
       </section>
 

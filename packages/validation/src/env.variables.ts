@@ -118,6 +118,13 @@ export const ENV_VARIABLES: readonly EnvVariableSpec[] = [
     url,
   ),
   optional('API_PORT', ['api'], 'application', 'Port local de l’API (défaut 4000)', positiveInt),
+  optional('API_HOST', ['api'], 'application', 'Hôte d’écoute de l’API (défaut 0.0.0.0)'),
+  optional(
+    'CONSENT_TEXT_VERSION',
+    ['api'],
+    'security',
+    'Version du texte de consentement (défaut law-09-08-v1)',
+  ),
   required('SUPABASE_URL', ['api', 'ai-agent'], 'supabase', 'Supabase → API → URL', url),
   required('SUPABASE_ANON_KEY', ['api'], 'supabase', 'Supabase → API → anon key'),
   required(
@@ -164,6 +171,13 @@ export const ENV_VARIABLES: readonly EnvVariableSpec[] = [
     'auth',
     'Secret de signature des jetons de suivi',
     secret,
+  ),
+  optional(
+    'TRACKING_TOKEN_TTL_SECONDS',
+    ['api'],
+    'auth',
+    'Durée de vie du jeton de suivi (défaut 900)',
+    positiveInt,
   ),
   required('OTP_SECRET', ['api'], 'auth', 'Secret de hachage des codes OTP', secret),
   optional('OTP_TTL_SECONDS', ['api'], 'auth', 'Durée de vie OTP (défaut 600)', positiveInt),

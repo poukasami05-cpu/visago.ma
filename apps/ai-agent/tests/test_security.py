@@ -4,11 +4,7 @@ from __future__ import annotations
 
 import time
 
-from app.core.security import (
-    build_signature_header,
-    compute_signature,
-    verify_signature,
-)
+from app.core.security import compute_signature, verify_signature
 
 SECRET = "unit-test-secret"
 BODY = b'{"applicationId":"app_1"}'
@@ -16,13 +12,13 @@ BODY = b'{"applicationId":"app_1"}'
 
 def test_valid_signature_is_accepted() -> None:
     timestamp = int(time.time())
-    header = build_signature_header(SECRET, BODY, timestamp)
+    header = f"{timestamp}.{compute_signature(SECRET, BODY, timestamp)}"
     assert verify_signature(SECRET, BODY, header, now=timestamp) is True
 
 
 def test_tampered_body_is_rejected() -> None:
     timestamp = int(time.time())
-    header = build_signature_header(SECRET, BODY, timestamp)
+    header = f"{timestamp}.{compute_signature(SECRET, BODY, timestamp)}"
     assert verify_signature(SECRET, BODY + b" ", header, now=timestamp) is False
 
 

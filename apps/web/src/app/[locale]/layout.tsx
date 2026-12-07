@@ -37,15 +37,20 @@ const arabicFont = localFont({
   variable: '--font-arabic',
 });
 
-const localeMetadata: Record<Locale, { title: string; description: string; openGraphLocale: string }> = {
+const localeMetadata: Record<
+  Locale,
+  { title: string; description: string; openGraphLocale: string }
+> = {
   fr: {
     title: 'Préparez votre dossier de visa',
-    description: 'Un accompagnement clair pour préparer votre dossier. La décision appartient aux autorités consulaires.',
+    description:
+      'Un accompagnement clair pour préparer votre dossier. La décision appartient aux autorités consulaires.',
     openGraphLocale: 'fr_MA',
   },
   en: {
     title: 'Prepare your visa application',
-    description: 'Clear support to prepare your application. Visa decisions belong to consular authorities.',
+    description:
+      'Clear support to prepare your application. Visa decisions belong to consular authorities.',
     openGraphLocale: 'en_MA',
   },
   ar: {
@@ -69,7 +74,12 @@ export async function generateMetadata({
     title: { default: `Visago.ma — ${copy.title}`, template: '%s | Visago.ma' },
     description: copy.description,
     metadataBase: new URL('http://localhost:3000'),
-    openGraph: { title: `Visago.ma — ${copy.title}`, description: copy.description, locale: copy.openGraphLocale, type: 'website' },
+    openGraph: {
+      title: `Visago.ma — ${copy.title}`,
+      description: copy.description,
+      locale: copy.openGraphLocale,
+      type: 'website',
+    },
   };
 }
 
@@ -81,9 +91,15 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
 
   return (
-    <html className={locale === 'ar' ? arabicFont.variable : undefined} dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale}>
+    <html
+      className={locale === 'ar' ? arabicFont.variable : undefined}
+      dir={locale === 'ar' ? 'rtl' : 'ltr'}
+      lang={locale}
+    >
       <body>
-        <a className="skip-link" href="#contenu">{UI_COPY[locale].shell.skip}</a>
+        <a className="skip-link" href="#contenu">
+          {UI_COPY[locale].shell.skip}
+        </a>
         <SiteHeader locale={locale} />
         <main id="contenu">{children}</main>
         <SiteFooter locale={locale} />

@@ -26,7 +26,12 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
         key={link.href}
         onClick={() => setMenuOpen(false)}
       >
-        {link.label}{link.tracking && <span aria-hidden="true" className="directional-icon">↗</span>}
+        {link.label}
+        {link.tracking && (
+          <span aria-hidden="true" className="directional-icon">
+            ↗
+          </span>
+        )}
       </Link>
     ));
   }
@@ -52,15 +57,25 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
           <span />
           <span />
         </button>
-        <nav aria-label={copy.navigation} className="main-nav desktop-nav">{renderLinks()}</nav>
+        <nav aria-label={copy.navigation} className="main-nav desktop-nav">
+          {renderLinks()}
+        </nav>
         <AnimatePresence initial={false}>
           {menuOpen && (
             <motion.nav
               animate={{ opacity: 1, x: 0, y: 0 }}
               aria-label={copy.navigation}
               className="main-nav mobile-drawer"
-              exit={{ opacity: reduceMotion ? 1 : 0, x: reduceMotion ? 0 : locale === 'ar' ? -18 : 18, y: 0 }}
-              initial={{ opacity: reduceMotion ? 1 : 0, x: reduceMotion ? 0 : locale === 'ar' ? -18 : 18, y: reduceMotion ? 0 : -4 }}
+              exit={{
+                opacity: reduceMotion ? 1 : 0,
+                x: reduceMotion ? 0 : locale === 'ar' ? -18 : 18,
+                y: 0,
+              }}
+              initial={{
+                opacity: reduceMotion ? 1 : 0,
+                x: reduceMotion ? 0 : locale === 'ar' ? -18 : 18,
+                y: reduceMotion ? 0 : -4,
+              }}
               key="mobile-navigation"
               transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
             >

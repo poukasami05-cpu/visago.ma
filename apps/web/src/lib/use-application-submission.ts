@@ -43,14 +43,23 @@ export function useApplicationSubmission() {
         for (const file of files[definition.slot]) {
           const key = `${definition.slot}:${file.name}:${file.lastModified}:${file.size}`;
           if (uploadedFiles.has(key)) continue;
-          setProgress(messages.form.uploadProgress.replace('{slot}', messages.landing.slots[definition.slot].label));
+          setProgress(
+            messages.form.uploadProgress.replace(
+              '{slot}',
+              messages.landing.slots[definition.slot].label,
+            ),
+          );
           await apiClient.uploadDocument(currentDraft.id, definition.slot, file);
           setUploadedFiles((current) => new Set(current).add(key));
         }
       }
       setCompleted(currentDraft);
     } catch (cause) {
-      setError(cause instanceof Error ? translateValidationMessage(cause.message, locale) : messages.errors.generic);
+      setError(
+        cause instanceof Error
+          ? translateValidationMessage(cause.message, locale)
+          : messages.errors.generic,
+      );
     } finally {
       setProgress('');
       setBusy(false);

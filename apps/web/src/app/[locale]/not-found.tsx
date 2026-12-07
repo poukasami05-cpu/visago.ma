@@ -11,7 +11,9 @@ export default function LocaleNotFound() {
         <p className="eyebrow">404</p>
         <h1>{messages.errors.notFoundTitle}</h1>
         <p>{messages.errors.notFoundCopy}</p>
-        <Link className="button button-primary" href={`/${locale}`}>{messages.errors.home}</Link>
+        <Link className="button button-primary" href={`/${locale}`}>
+          {messages.errors.home}
+        </Link>
       </div>
     </section>
   );

@@ -95,8 +95,20 @@ export function ApplicantFields({
                 name={field.key}
                 onBlur={() => onBlur(field.key)}
                 onChange={(event) => onChange(field.key, event.currentTarget.value)}
-                dir={['email', 'phone', 'birthDate', 'plannedReturnDate', 'nationality'].includes(field.key) ? 'ltr' : undefined}
-                className={['email', 'phone', 'birthDate', 'plannedReturnDate', 'nationality'].includes(field.key) ? 'ltr-isolate' : undefined}
+                dir={
+                  ['email', 'phone', 'birthDate', 'plannedReturnDate', 'nationality'].includes(
+                    field.key,
+                  )
+                    ? 'ltr'
+                    : undefined
+                }
+                className={
+                  ['email', 'phone', 'birthDate', 'plannedReturnDate', 'nationality'].includes(
+                    field.key,
+                  )
+                    ? 'ltr-isolate'
+                    : undefined
+                }
                 placeholder={copy.field[field.key].placeholder}
                 required={field.required}
                 type={field.type}

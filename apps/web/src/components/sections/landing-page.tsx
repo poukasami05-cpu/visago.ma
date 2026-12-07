@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -6,7 +6,11 @@ import { LandingOffers } from '@/components/sections/landing-offers';
 import { useMessages } from '@/lib/use-messages';
 
 function Arrow() {
-  return <span aria-hidden="true" className="directional-icon">↗</span>;
+  return (
+    <span aria-hidden="true" className="directional-icon">
+      ↗
+    </span>
+  );
 }
 
 export function LandingPage() {
@@ -28,9 +32,7 @@ export function LandingPage() {
               <br />
               <em>{copy.heroTitleB}</em>
             </h1>
-            <p className="hero-intro">
-              {copy.heroIntro}
-            </p>
+            <p className="hero-intro">{copy.heroIntro}</p>
             <div className="hero-actions">
               <Link className="button button-primary" href={`/${locale}/demande?pack=premium`}>
                 {copy.heroPrimary} <Arrow />
@@ -50,11 +52,7 @@ export function LandingPage() {
               </span>
             </div>
           </div>
-          <div
-            aria-label={copy.heroAlt}
-            className="hero-art"
-            role="img"
-          >
+          <div aria-label={copy.heroAlt} className="hero-art" role="img">
             <div className="art-sun" />
             <div className="art-window">
               <div className="art-arch">
@@ -88,9 +86,9 @@ export function LandingPage() {
           </div>
         </div>
         <div className="hero-bottom page-wrap">
-              <span>{copy.heroBottomA}</span>
+          <span>{copy.heroBottomA}</span>
           <span className="hero-bottom-line" />
-              <span>Visago.ma · {copy.heroBottomB}</span>
+          <span>Visago.ma · {copy.heroBottomB}</span>
         </div>
       </section>
 
@@ -98,8 +96,13 @@ export function LandingPage() {
         <div className="page-wrap trust-grid">
           {copy.trust.map((item, index) => (
             <div key={item.title}>
-              <span aria-hidden="true" className="trust-icon">{['✳', '⌑', '↗'][index]}</span>
-              <span><strong>{item.title}</strong><small>{item.copy}</small></span>
+              <span aria-hidden="true" className="trust-icon">
+                {['✳', '⌑', '↗'][index]}
+              </span>
+              <span>
+                <strong>{item.title}</strong>
+                <small>{item.copy}</small>
+              </span>
             </div>
           ))}
         </div>
@@ -116,9 +119,26 @@ export function LandingPage() {
             </h2>
             <p>{copy.stepsIntro}</p>
           </div>
-          <motion.div className="steps-grid" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{ visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.07 } } }}>
+          <motion.div
+            className="steps-grid"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={{ visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.07 } } }}
+          >
             {copy.steps.map((step, index) => (
-              <motion.article className="step-card" key={step.title} variants={{ hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 12 }, visible: { opacity: 1, y: 0, transition: { duration: revealDuration, ease: 'easeOut' } } }}>
+              <motion.article
+                className="step-card"
+                key={step.title}
+                variants={{
+                  hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 12 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: revealDuration, ease: 'easeOut' },
+                  },
+                }}
+              >
                 <span className="step-number">0{index + 1}</span>
                 <div aria-hidden="true" className="step-icon">
                   {index === 0 ? '◇' : index === 1 ? '▤' : '↗'}
@@ -151,11 +171,13 @@ export function LandingPage() {
               <br />
               <em>{copy.whyTitleB}</em>
             </h2>
-            <p>
-              {copy.whyCopy}
-            </p>
+            <p>{copy.whyCopy}</p>
             <ul className="check-list">
-              {copy.whyChecks.map((check) => <li key={check}><span>✓</span> {check}</li>)}
+              {copy.whyChecks.map((check) => (
+                <li key={check}>
+                  <span>✓</span> {check}
+                </li>
+              ))}
             </ul>
             <Link className="text-link" href={`/${locale}/demande`}>
               {copy.whyAction} <Arrow />

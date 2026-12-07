@@ -21,15 +21,6 @@ def compute_signature(secret: str, body: bytes, timestamp: int) -> str:
     return hmac.new(secret.encode("utf-8"), message, hashlib.sha256).hexdigest()
 
 
-def build_signature_header(
-    secret: str, body: bytes, timestamp: int | None = None
-) -> str:
-    """Build a ``<timestamp>.<signature>`` header value."""
-
-    resolved = int(time.time()) if timestamp is None else timestamp
-    return f"{resolved}.{compute_signature(secret, body, resolved)}"
-
-
 def _parse_header(
     header: str, timestamp_header: str | None
 ) -> tuple[int, str] | None:

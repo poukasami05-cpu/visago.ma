@@ -24,7 +24,9 @@ export function SiteFooter({ locale }: { readonly locale: Locale }) {
         </nav>
       </div>
       <div className="footer-bottom">
-        <div className="page-wrap">© {new Date().getFullYear()} Visago.ma · {copy.copyright}</div>
+        <div className="page-wrap">
+          © {new Date().getFullYear()} Visago.ma · {copy.copyright}
+        </div>
         <LocaleSwitcher locale={locale} />
       </div>
     </footer>

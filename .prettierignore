@@ -12,6 +12,7 @@ packages/database/prisma/migrations
 # Placeholders vides remplacés dans les phases suivantes (fichiers JSON invalides si parsés)
 apps/api/tsconfig.json
 apps/web/tsconfig.json
+apps/web/next-env.d.ts
 apps/mobile/app.json
 apps/mobile/eas.json
 # Spécification de référence, conservée telle quelle

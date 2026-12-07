@@ -32,7 +32,10 @@ function SummaryContent({ packId }: { packId: PackId }) {
         <h2>{copy.packName[packId]}</h2>
         <p>{copy.packTagline[packId]}</p>
         <div className="pack-summary-price">
-          <bdi className="ltr-isolate" dir="ltr">{pack.priceMad.toLocaleString('en-MA')} {copy.currencyLabel}</bdi> <small>{copy.packPriceNote}</small>
+          <bdi className="ltr-isolate" dir="ltr">
+            {pack.priceMad.toLocaleString('en-MA')} {copy.currencyLabel}
+          </bdi>{' '}
+          <small>{copy.packPriceNote}</small>
         </div>
         <ul>
           {copy.packIncludes[packId].map((item) => (
@@ -54,7 +57,9 @@ export function PackSummary({ packId }: { packId: PackId }) {
         <SummaryContent packId={packId} />
       </div>
       <details className="pack-summary-mobile">
-        <summary>{messages.form.summaryMobile.replace('{pack}', messages.landing.packShortName[packId])}</summary>
+        <summary>
+          {messages.form.summaryMobile.replace('{pack}', messages.landing.packShortName[packId])}
+        </summary>
         <SummaryContent packId={packId} />
       </details>
     </aside>

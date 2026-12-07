@@ -40,7 +40,10 @@ function acceptFiles(
     })),
   });
   if (!result.success) {
-    onError(definition.slot, translateValidationMessage(result.error.issues[0]?.message ?? '', locale));
+    onError(
+      definition.slot,
+      translateValidationMessage(result.error.issues[0]?.message ?? '', locale),
+    );
     return;
   }
   onError(definition.slot, '');
@@ -68,8 +71,12 @@ function FilePreview({ file, onRemove }: { file: File; onRemove: () => void }) {
         </span>
       )}
       <span className="file-name">
-        <strong className="ltr-isolate" dir="ltr">{file.name}</strong>
-        <bdi className="ltr-isolate" dir="ltr">{(file.size / 1024 / 1024).toFixed(2)} {messages.form.fileSizeUnit}</bdi>
+        <strong className="ltr-isolate" dir="ltr">
+          {file.name}
+        </strong>
+        <bdi className="ltr-isolate" dir="ltr">
+          {(file.size / 1024 / 1024).toFixed(2)} {messages.form.fileSizeUnit}
+        </bdi>
       </span>
       <button
         aria-label={messages.form.removeFile.replace('{name}', file.name)}
@@ -77,7 +84,7 @@ function FilePreview({ file, onRemove }: { file: File; onRemove: () => void }) {
         onClick={onRemove}
         type="button"
       >
-        {messages.form.removeFile.replace('{name}', '') .trim()}
+        {messages.form.removeFile.replace('{name}', '').trim()}
       </button>
     </li>
   );
@@ -106,7 +113,11 @@ export function DocumentUpload({ files, errors, onChange, onError }: DocumentUpl
               </span>
             </div>
             <motion.label
-              animate={dragSlot === definition.slot ? { backgroundColor: 'rgba(245, 237, 223, 1)', scale: reduceMotion ? 1 : 1.01 } : { backgroundColor: 'rgba(250, 248, 244, 1)', scale: 1 }}
+              animate={
+                dragSlot === definition.slot
+                  ? { backgroundColor: 'rgba(245, 237, 223, 1)', scale: reduceMotion ? 1 : 1.01 }
+                  : { backgroundColor: 'rgba(250, 248, 244, 1)', scale: 1 }
+              }
               className={dragSlot === definition.slot ? 'dropzone is-dragging' : 'dropzone'}
               htmlFor={inputId}
               onDragEnter={(event) => {
@@ -136,7 +147,8 @@ export function DocumentUpload({ files, errors, onChange, onError }: DocumentUpl
                 <strong>{messages.form.uploadChoose}</strong> {messages.form.uploadDrop}
               </span>
               <small>
-                {messages.form.acceptedFormats} · {messages.form.uploadMax} · {selected.length}/{definition.maxFiles}
+                {messages.form.acceptedFormats} · {messages.form.uploadMax} · {selected.length}/
+                {definition.maxFiles}
               </small>
               <input
                 accept={ACCEPTED_EXTENSIONS.join(',')}

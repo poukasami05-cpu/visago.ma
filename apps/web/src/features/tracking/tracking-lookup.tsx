@@ -46,7 +46,11 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
       setDevCode(process.env.NODE_ENV === 'development' && result.devCode ? result.devCode : '');
       setMessage(copy.sent);
     } catch (cause) {
-      setError(cause instanceof Error ? translateValidationMessage(cause.message, locale) : copy.sendFailed);
+      setError(
+        cause instanceof Error
+          ? translateValidationMessage(cause.message, locale)
+          : copy.sendFailed,
+      );
     } finally {
       setBusy(false);
     }
@@ -69,7 +73,11 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
       sessionStorage.setItem(`visago-tracking:${session.reference}`, session.token);
       router.push(`/${locale}/suivi/${encodeURIComponent(session.reference)}`);
     } catch (cause) {
-      setError(cause instanceof Error ? translateValidationMessage(cause.message, locale) : copy.verifyFailed);
+      setError(
+        cause instanceof Error
+          ? translateValidationMessage(cause.message, locale)
+          : copy.verifyFailed,
+      );
     } finally {
       setBusy(false);
     }
@@ -129,7 +137,10 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
               />
             </div>
             <button className="button button-primary" disabled={busy} type="submit">
-              {busy ? copy.sending : copy.sendCode} <span aria-hidden="true" className="directional-icon">→</span>
+              {busy ? copy.sending : copy.sendCode}{' '}
+              <span aria-hidden="true" className="directional-icon">
+                →
+              </span>
             </button>
           </form>
         ) : (
@@ -139,7 +150,10 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
             </p>
             {devCode && (
               <p className="preview-otp" role="status">
-                {copy.developerCode} <strong className="ltr-isolate" dir="ltr">{devCode}</strong>
+                {copy.developerCode}{' '}
+                <strong className="ltr-isolate" dir="ltr">
+                  {devCode}
+                </strong>
               </p>
             )}
             <div className="form-field">
@@ -159,7 +173,10 @@ export function TrackingLookup({ initialReference }: TrackingLookupProps) {
               />
             </div>
             <button className="button button-primary" disabled={busy} type="submit">
-              {busy ? copy.verifying : copy.verify} <span aria-hidden="true" className="directional-icon">→</span>
+              {busy ? copy.verifying : copy.verify}{' '}
+              <span aria-hidden="true" className="directional-icon">
+                →
+              </span>
             </button>
             <button className="text-link" onClick={() => setOtpSent(false)} type="button">
               {copy.editIdentity}
