@@ -33,3 +33,17 @@ Les tests utilisent Jest, `jest-expo` et React Native Testing Library. Les dicti
 arabe et anglais sont typés à partir du dictionnaire français : toute clé manquante échoue à la
 vérification TypeScript. Le choix de l’arabe persiste et demande un redémarrage pour appliquer le
 sens RTL natif.
+
+## Authentification
+
+L’écran de connexion accepte un e-mail ou un numéro marocain normalisé par
+`@visago/validation`. Le mode mock génère un code à 6 chiffres visible uniquement dans la
+prévisualisation de développement, simule l’envoi, l’expiration après 10 minutes et le blocage
+après 5 erreurs. La vérification inclut un délai de 60 secondes avant le renvoi. Le jeton de
+session est conservé avec `expo-secure-store` et supprimé à la déconnexion.
+
+Le client HTTP utilise les endpoints de suivi existants (`/v1/tracking/otp` et
+`/v1/tracking/verify`), qui exigent une référence de dossier. Comme l’écran d’authentification
+ne collecte qu’un e-mail ou un téléphone, la connexion HTTP depuis cet écran affiche une erreur
+explicite jusqu’à ce qu’une API de connexion par identifiant soit disponible. Le mode mock reste
+le mode par défaut.
