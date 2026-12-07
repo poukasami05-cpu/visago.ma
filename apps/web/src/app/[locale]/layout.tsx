@@ -24,6 +24,7 @@ import '@/styles/tracking-overview.module.css';
 import '@/styles/tracking-documents.module.css';
 import '@/styles/tracking-responsive.module.css';
 import '@/styles/legal.css';
+import '@/styles/admin.css';
 import '@/styles/rtl.css';
 
 const arabicFont = localFont({
