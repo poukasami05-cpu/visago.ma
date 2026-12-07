@@ -169,11 +169,7 @@ export interface AdminPaymentInput {
 }
 
 export type AdminErrorCode =
-  | 'FORBIDDEN'
-  | 'NOT_FOUND'
-  | 'INVALID_TRANSITION'
-  | 'VALIDATION'
-  | 'UNKNOWN';
+  'FORBIDDEN' | 'NOT_FOUND' | 'INVALID_TRANSITION' | 'VALIDATION' | 'UNKNOWN';
 
 export class AdminApiError extends Error {
   readonly code: AdminErrorCode;

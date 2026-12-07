@@ -180,13 +180,15 @@ export function AdminDossierDetail({ id }: { readonly id: string }) {
           <div>
             <p className="eyebrow">
               {copy.referenceLabel}{' '}
-              <bdi className="ltr-isolate" dir="ltr">
+              <bdi className="ltr-isolate" data-testid="admin-dossier-reference" dir="ltr">
                 {detail.reference}
               </bdi>
             </p>
             <h2 className="admin-dossier-title">{detail.applicantName}</h2>
           </div>
-          <span className={statusPillClass(detail.status)}>{statusLabels[detail.status]}</span>
+          <span className={statusPillClass(detail.status)} data-testid="admin-status-pill">
+            {statusLabels[detail.status]}
+          </span>
         </div>
         <dl className="admin-meta-grid">
           <div>
@@ -286,7 +288,7 @@ export function AdminDossierDetail({ id }: { readonly id: string }) {
               <div>
                 <dt>{copy.email}</dt>
                 <dd>
-                  <bdi className="ltr-isolate" dir="ltr">
+                  <bdi className="ltr-isolate" data-testid="admin-applicant-email" dir="ltr">
                     {detail.applicant.email}
                   </bdi>
                 </dd>

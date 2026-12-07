@@ -92,9 +92,7 @@ export function AdminDashboard() {
       else setLoadingMore(true);
       try {
         const result = await adminApiClient.listApplications(readFilter(cursor), actor);
-        setItems((previous) =>
-          replace ? result.items : [...previous, ...result.items],
-        );
+        setItems((previous) => (replace ? result.items : [...previous, ...result.items]));
         setCounters(result.counters);
         setNextCursor(result.nextCursor);
       } catch (cause) {
@@ -297,7 +295,11 @@ export function AdminDashboard() {
       ) : error ? (
         <div className="admin-card admin-state" role="alert">
           <p>{error || copy.error}</p>
-          <button className="button button-primary" onClick={() => void loadPage(null, true)} type="button">
+          <button
+            className="button button-primary"
+            onClick={() => void loadPage(null, true)}
+            type="button"
+          >
             {copy.retry}
           </button>
         </div>
@@ -371,9 +373,7 @@ export function AdminDashboard() {
                   <bdi className="ltr-isolate" dir="ltr">
                     {item.reference}
                   </bdi>
-                  <span className={statusPillClass(item.status)}>
-                    {statusLabels[item.status]}
-                  </span>
+                  <span className={statusPillClass(item.status)}>{statusLabels[item.status]}</span>
                 </div>
                 <p>{item.applicantName}</p>
                 <p className="admin-muted">

@@ -8,6 +8,7 @@ describe('preview API client', () => {
   beforeEach(() => {
     mockStore.applications.clear();
     mockStore.references.clear();
+    mockStore.seeded = false;
   });
 
   it('creates a validated dossier and requires its OTP for tracking', async () => {

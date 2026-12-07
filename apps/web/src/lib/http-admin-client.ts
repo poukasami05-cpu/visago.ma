@@ -83,16 +83,10 @@ export function createHttpAdminClient(baseUrl: string): AdminApi {
 
   return {
     listApplications: (filter, actor) =>
-      request<AdminApplicationListResult>(
-        actor,
-        `/v1/admin/applications${buildQuery(filter)}`,
-      ),
+      request<AdminApplicationListResult>(actor, `/v1/admin/applications${buildQuery(filter)}`),
 
     getApplication: (id, actor) =>
-      request<AdminApplicationDetail>(
-        actor,
-        `/v1/admin/applications/${encodeURIComponent(id)}`,
-      ),
+      request<AdminApplicationDetail>(actor, `/v1/admin/applications/${encodeURIComponent(id)}`),
 
     getDocumentViewUrl: (documentId, actor) =>
       request<{ url: string; expiresAt: string }>(

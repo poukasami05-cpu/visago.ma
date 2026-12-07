@@ -3,8 +3,7 @@ import { MOCK_ADMIN_ACCOUNTS, MOCK_ADMIN_PASSWORD } from './mock/admin-data';
 
 const SESSION_KEY = 'visago-admin-session';
 
-export const isHttpAuthMode =
-  process.env.NEXT_PUBLIC_API_MODE?.trim().toLowerCase() === 'http';
+export const isHttpAuthMode = process.env.NEXT_PUBLIC_API_MODE?.trim().toLowerCase() === 'http';
 
 function browserSessionStorage(): Storage | null {
   if (typeof window === 'undefined') return null;

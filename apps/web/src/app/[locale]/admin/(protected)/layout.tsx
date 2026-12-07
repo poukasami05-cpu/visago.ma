@@ -54,11 +54,13 @@ export default function ProtectedAdminLayout({ children }: { readonly children: 
           <div className="admin-topbar-actions">
             <span className="admin-session">
               {copy.signedInAs} <strong>{session.name}</strong>
-              <small>
-                {session.role === 'ADMIN' ? copy.roleAdmin : copy.roleAdvisor}
-              </small>
+              <small>{session.role === 'ADMIN' ? copy.roleAdmin : copy.roleAdvisor}</small>
             </span>
-            <button className="button button-outline" onClick={() => void handleSignOut()} type="button">
+            <button
+              className="button button-outline"
+              onClick={() => void handleSignOut()}
+              type="button"
+            >
               {copy.logout}
             </button>
           </div>

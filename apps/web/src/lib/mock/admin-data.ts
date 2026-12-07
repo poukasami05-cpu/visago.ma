@@ -190,13 +190,7 @@ const STATUS_PATH: Readonly<Record<ApplicationStatus, readonly ApplicationStatus
   ADVISOR_REVIEW: ['SUBMITTED', 'AI_REVIEWING', 'ADVISOR_REVIEW'],
   ACTION_REQUIRED: ['SUBMITTED', 'AI_REVIEWING', 'ADVISOR_REVIEW', 'ACTION_REQUIRED'],
   READY_FOR_DEPOSIT: ['SUBMITTED', 'AI_REVIEWING', 'ADVISOR_REVIEW', 'READY_FOR_DEPOSIT'],
-  COMPLETED: [
-    'SUBMITTED',
-    'AI_REVIEWING',
-    'ADVISOR_REVIEW',
-    'READY_FOR_DEPOSIT',
-    'COMPLETED',
-  ],
+  COMPLETED: ['SUBMITTED', 'AI_REVIEWING', 'ADVISOR_REVIEW', 'READY_FOR_DEPOSIT', 'COMPLETED'],
   CLOSED: ['SUBMITTED', 'AI_REVIEWING', 'ADVISOR_REVIEW', 'CLOSED'],
 };
 
@@ -313,9 +307,7 @@ export function createMockDocument(
     `demo-${slot}-${String(index + 1).padStart(2, '0')}.${asPdf ? 'pdf' : 'png'}`;
   const uploadedAt = options.uploadedAt ?? new Date().toISOString();
   return {
-    id:
-      options.id ??
-      `doc-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+    id: options.id ?? `doc-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     slot,
     label: definition.label,
     status: options.status ?? 'AI_CHECKED',
@@ -459,8 +451,11 @@ function buildPayments(
   const pack = getPack(packId);
   const isSettled = status === 'COMPLETED';
   const isReady = status === 'READY_FOR_DEPOSIT';
-  if (!isSettled && !isReady) return [];
-  const amountMad = isSettled ? pack.priceMad : Math.round(pack.priceMad / 2);
+  const amountMad = isSettled
+    ? pack.priceMad
+    : isReady
+      ? Math.round(pack.priceMad / 2)
+      : Math.min(100, pack.priceMad);
   return [
     {
       id: makeId(`pay${dossierIndex}`, 0),
@@ -469,7 +464,11 @@ function buildPayments(
       status: 'PAID',
       date: new Date(baseTime + 6 * HOUR_MS).toISOString(),
       reference: 'VIR-DEMO-0001',
-      note: isSettled ? 'Paiement complet (démo).' : 'Acompte de démonstration.',
+      note: isSettled
+        ? 'Paiement complet (démo).'
+        : isReady
+          ? 'Acompte de démonstration.'
+          : 'Acompte initial de démonstration.',
       recordedBy: advisorName,
     },
   ];
@@ -567,9 +566,7 @@ export function ensureAdminSeed(): void {
   persistMockStore();
 }
 
-export function toAdminApplicationListItem(
-  application: MockApplication,
-): AdminApplicationListItem {
+export function toAdminApplicationListItem(application: MockApplication): AdminApplicationListItem {
   return {
     id: application.id,
     reference: application.reference,

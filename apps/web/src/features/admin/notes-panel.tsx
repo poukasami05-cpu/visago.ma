@@ -1,11 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import type {
-  AdminApplicationDetail,
-  AdminNoteVisibility,
-  AdminSession,
-} from '@/lib/admin-types';
+import type { AdminApplicationDetail, AdminNoteVisibility, AdminSession } from '@/lib/admin-types';
 import { adminApiClient } from '@/lib/api-client';
 import { useMessages } from '@/lib/use-messages';
 
