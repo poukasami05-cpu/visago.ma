@@ -1,4 +1,7 @@
 import type { NextConfig } from 'next';
+import { assertPreviewModeAllowed } from './src/lib/preview-guard';
+
+assertPreviewModeAllowed();
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,

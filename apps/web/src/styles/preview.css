@@ -1,0 +1,12 @@
+.preview-version-banner {
+  margin: 0;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--gold-light);
+  background: var(--gold-soft);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+}

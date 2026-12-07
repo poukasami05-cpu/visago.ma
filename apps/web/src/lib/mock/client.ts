@@ -19,7 +19,8 @@ import type {
   TrackingRecord,
   TrackingSession,
 } from '../api-client';
-import { mockStore, type MockApplication } from './store';
+import { createMockDocument } from './admin-data';
+import { mockStore, persistMockStore, type MockApplication } from './store';
 
 const MOCK_DELAY_MS = 380;
 const CONSENT_VERSION = 'law-09-08-v1';
@@ -52,11 +53,18 @@ function toTrackingRecord(application: MockApplication): TrackingRecord {
     packId: application.packId,
     status: application.status,
     createdAt: application.createdAt,
-    documents: DOCUMENT_SLOT_LIST.map((definition) => ({
-      slot: definition.slot,
-      label: definition.label,
-      status: application.documents.has(definition.slot) ? 'RECEIVED' : 'PENDING',
-    })),
+    documents: DOCUMENT_SLOT_LIST.map((definition) => {
+      const document = application.documents.get(definition.slot);
+      return {
+        slot: definition.slot,
+        label: definition.label,
+        status: document
+          ? document.status === 'REJECTED'
+            ? 'ACTION_REQUIRED'
+            : 'RECEIVED'
+          : 'PENDING',
+      };
+    }),
     aiSummary:
       application.status === 'ADVISOR_REVIEW'
         ? `Le pré-contrôle est terminé. Un conseiller vérifie votre dossier ${pack.shortName}.`
@@ -74,21 +82,49 @@ export function createMockClient(): ApplicationApiClient {
       await delay();
       let reference = generateReference();
       while (mockStore.references.has(reference)) reference = generateReference();
+      const now = new Date().toISOString();
       const application: MockApplication = {
         id: makeId(),
         reference,
         packId: parsed.packId,
         applicant: parsed.applicant,
-        createdAt: new Date().toISOString(),
-        documents: new Set(),
+        createdAt: now,
+        updatedAt: now,
+        documents: new Map(),
         status: 'SUBMITTED',
         consentAccepted: false,
         otpCode: null,
         trackingToken: null,
         advisorMessages: [],
+        advisorId: null,
+        statusHistory: [
+          {
+            id: makeId(),
+            fromStatus: null,
+            toStatus: 'SUBMITTED',
+            reason: 'Dossier créé.',
+            message: null,
+            automatic: false,
+            actorName: 'Client',
+            createdAt: now,
+          },
+        ],
+        notes: [],
+        payments: [],
+        auditLog: [
+          {
+            id: makeId(),
+            actorName: 'Client',
+            actorRole: 'SYSTEM',
+            action: 'APPLICATION_CREATED',
+            detail: reference,
+            createdAt: now,
+          },
+        ],
       };
       mockStore.applications.set(application.id, application);
       mockStore.references.set(reference, application.id);
+      persistMockStore();
       return { id: application.id, reference };
     },
 
@@ -99,6 +135,7 @@ export function createMockClient(): ApplicationApiClient {
       if (!application) throw new Error('Dossier introuvable dans l’aperçu.');
       application.consentAccepted = parsed.accepted && parsed.consentVersion === CONSENT_VERSION;
       if (!application.consentAccepted) throw new Error('Version de consentement invalide.');
+      persistMockStore();
     },
 
     async uploadDocument(applicationId, slot, file) {
@@ -111,17 +148,52 @@ export function createMockClient(): ApplicationApiClient {
       const application = mockStore.applications.get(applicationId);
       if (!application) throw new Error('Dossier introuvable dans l’aperçu.');
       if (!application.consentAccepted) throw new Error('Veuillez accepter le consentement.');
-      application.documents.add(slot);
+      const now = new Date().toISOString();
+      application.documents.set(
+        slot,
+        createMockDocument(slot, {
+          fileName: file.name,
+          mimeType: file.type,
+          uploadedAt: now,
+        }),
+      );
+      application.updatedAt = now;
       const allRequiredUploaded = REQUIRED_DOCUMENT_SLOTS.every((required) =>
         application.documents.has(required),
       );
       if (allRequiredUploaded && application.status === 'SUBMITTED') {
         application.status = 'AI_REVIEWING';
+        application.statusHistory.push({
+          id: makeId(),
+          fromStatus: 'SUBMITTED',
+          toStatus: 'AI_REVIEWING',
+          reason: 'Tous les documents requis sont déposés.',
+          message: null,
+          automatic: true,
+          actorName: 'Système',
+          createdAt: now,
+        });
         setTimeout(() => {
           const current = mockStore.applications.get(applicationId);
-          if (current?.status === 'AI_REVIEWING') current.status = 'ADVISOR_REVIEW';
+          if (current?.status === 'AI_REVIEWING') {
+            const transitionAt = new Date().toISOString();
+            current.status = 'ADVISOR_REVIEW';
+            current.updatedAt = transitionAt;
+            current.statusHistory.push({
+              id: makeId(),
+              fromStatus: 'AI_REVIEWING',
+              toStatus: 'ADVISOR_REVIEW',
+              reason: 'Pré-contrôle terminé.',
+              message: null,
+              automatic: true,
+              actorName: 'Système',
+              createdAt: transitionAt,
+            });
+            persistMockStore();
+          }
         }, 2_800);
       }
+      persistMockStore();
     },
 
     async requestTrackingOtp(input): Promise<TrackingOtpResult> {
@@ -132,6 +204,7 @@ export function createMockClient(): ApplicationApiClient {
       const matchesPhone = !parsed.phone || parsed.phone === application?.applicant.phone;
       if (application && matchesEmail && matchesPhone) {
         application.otpCode = makeOtp();
+        persistMockStore();
         return { accepted: true, devCode: application.otpCode };
       }
       return { accepted: true };
@@ -147,6 +220,7 @@ export function createMockClient(): ApplicationApiClient {
       const token = makeId();
       application.trackingToken = token;
       application.otpCode = null;
+      persistMockStore();
       return { token, reference: application.reference };
     },
 

@@ -5,7 +5,9 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/sections/site-footer';
 import { SiteHeader } from '@/components/sections/site-header';
 import { isLocale, LOCALES, UI_COPY, type Locale } from '@/lib/i18n';
+import { isPreviewModeInProduction } from '@/lib/preview-guard';
 import '@/styles/tokens.css';
+import '@/styles/preview.css';
 import '@/styles/site-header.module.css';
 import '@/styles/landing-hero-copy.module.css';
 import '@/styles/landing-hero-art.module.css';
@@ -24,6 +26,7 @@ import '@/styles/tracking-overview.module.css';
 import '@/styles/tracking-documents.module.css';
 import '@/styles/tracking-responsive.module.css';
 import '@/styles/legal.css';
+import '@/styles/admin.css';
 import '@/styles/rtl.css';
 
 const arabicFont = localFont({
@@ -90,6 +93,12 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
+  const showPreviewBanner = isPreviewModeInProduction({
+    nodeEnv: process.env.NODE_ENV,
+    apiMode: process.env.NEXT_PUBLIC_API_MODE,
+    allowPreview: process.env.NEXT_PUBLIC_ALLOW_PREVIEW,
+  });
+
   return (
     <html
       className={locale === 'ar' ? arabicFont.variable : undefined}
@@ -97,6 +106,11 @@ export default async function LocaleLayout({
       lang={locale}
     >
       <body>
+        {showPreviewBanner && (
+          <p className="preview-version-banner" role="note">
+            {UI_COPY[locale].shell.demoVersion}
+          </p>
+        )}
         <a className="skip-link" href="#contenu">
           {UI_COPY[locale].shell.skip}
         </a>
