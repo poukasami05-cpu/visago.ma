@@ -123,6 +123,10 @@ export interface OtpRepository {
   consume(id: string, at: Date): Promise<void>;
 }
 
+export interface OtpContactRateLimiter {
+  allowSend(contactHash: string, now: Date): Promise<boolean>;
+}
+
 export interface CreateStatusEventRecord {
   readonly applicationId: string;
   readonly fromStatus: ApplicationStatus | null;

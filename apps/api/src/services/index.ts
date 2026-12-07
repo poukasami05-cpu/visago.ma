@@ -70,6 +70,7 @@ export function createServices(deps: AppDeps): Services {
   );
   const otp = new OtpService({
     otp: repositories.otp,
+    contactRateLimiter: adapters.otpContactRateLimiter,
     applications: repositories.applications,
     audit,
     email: adapters.email,

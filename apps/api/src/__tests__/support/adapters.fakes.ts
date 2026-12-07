@@ -1,15 +1,43 @@
+import { OTP_CONTACT_RATE_LIMIT } from '../../config/otp-contact-rate-limit';
 import type {
   AuthRepository,
   AuthenticatedUser,
   EmailMessage,
   EmailPort,
   NotificationJob,
+  OtpContactRateLimiter,
   QueueRepository,
   SignedUpload,
   StorageRepository,
   WhatsAppMessage,
   WhatsAppPort,
 } from '../../repositories/ports';
+
+export class InMemoryOtpContactRateLimiter implements OtpContactRateLimiter {
+  private readonly sendsByContact = new Map<string, number[]>();
+
+  async allowSend(contactHash: string, now: Date): Promise<boolean> {
+    const nowMs = now.getTime();
+    const existing = this.sendsByContact.get(contactHash) ?? [];
+    const retained = existing.filter(
+      (sentAt) => sentAt > nowMs - OTP_CONTACT_RATE_LIMIT.oneDayMs && sentAt <= nowMs,
+    );
+    const recentSends = retained.filter(
+      (sentAt) => sentAt > nowMs - OTP_CONTACT_RATE_LIMIT.fifteenMinutesMs,
+    );
+
+    this.sendsByContact.set(contactHash, retained);
+    if (
+      recentSends.length >= OTP_CONTACT_RATE_LIMIT.fifteenMinutesMax ||
+      retained.length >= OTP_CONTACT_RATE_LIMIT.oneDayMax
+    ) {
+      return false;
+    }
+
+    retained.push(nowMs);
+    return true;
+  }
+}
 
 export class FakeStorageRepository implements StorageRepository {
   readonly objects = new Map<string, Uint8Array>();

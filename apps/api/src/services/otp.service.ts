@@ -2,6 +2,7 @@ import type { TrackingTokenResponse } from '@visago/shared-types';
 import type { OtpInput, OtpRequestInput } from '@visago/validation';
 import { AppError } from '../errors/app-error';
 import { hmacSha256Hex, randomDigits, safeEqualString } from '../lib/crypto';
+import type { OtpContactRateLimiter } from '../repositories/ports';
 import type {
   ApplicationRepository,
   EmailPort,
@@ -15,6 +16,7 @@ import type { TrackingTokenService } from './tracking-token.service';
 
 interface OtpServiceDeps {
   readonly otp: OtpRepository;
+  readonly contactRateLimiter: OtpContactRateLimiter;
   readonly applications: ApplicationRepository;
   readonly audit: AuditService;
   readonly email: EmailPort;
@@ -49,6 +51,13 @@ export class OtpService {
     if (latest && now.getTime() - latest.createdAt.getTime() < cooldownMs) {
       return { sent: true };
     }
+    const channel = input.email ? 'EMAIL' : 'SMS';
+    const contact = input.email?.trim().toLowerCase() ?? normalizePhone(input.phone ?? '');
+    const contactHash = hmacSha256Hex(this.deps.secret, `otp-contact:${channel}:${contact}`);
+    if (!(await this.deps.contactRateLimiter.allowSend(contactHash, now))) {
+      return { sent: true };
+    }
+
     await this.issue(application, input, now, context);
     return { sent: true };
   }

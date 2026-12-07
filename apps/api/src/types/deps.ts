@@ -9,6 +9,7 @@ import type {
   EmailPort,
   NoteRepository,
   OtpRepository,
+  OtpContactRateLimiter,
   PaymentRepository,
   QueueRepository,
   StatusEventRepository,
@@ -37,6 +38,7 @@ export interface Adapters {
   readonly email: EmailPort;
   readonly whatsapp: WhatsAppPort;
   readonly queue: QueueRepository;
+  readonly otpContactRateLimiter: OtpContactRateLimiter;
 }
 
 export interface AppDeps {

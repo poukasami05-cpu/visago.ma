@@ -8,6 +8,7 @@ import { buildApp } from './app';
 import { buildEmailAdapter } from './adapters/email/email.adapter';
 import { buildWhatsAppAdapter } from './adapters/whatsapp/whatsapp.adapter';
 import { BullMqQueueRepository } from './adapters/queue/bullmq-queue.adapter';
+import { RedisOtpContactRateLimiter } from './adapters/otp-contact-rate-limit.redis';
 import { SupabaseAuthRepository } from './adapters/supabase-auth.repository';
 import { PrismaApplicationRepository } from './repositories/prisma/application.repository';
 import { PrismaConsentRepository } from './repositories/prisma/consent.repository';
@@ -39,6 +40,12 @@ async function main(): Promise<void> {
   const config = loadConfig(process.env);
   const clock = () => new Date();
 
+  const redis = config.redisUrl ? new Redis(config.redisUrl, { maxRetriesPerRequest: null }) : null;
+  if (!redis) {
+    throw new Error('REDIS_URL is required for OTP contact rate limiting.');
+  }
+  const otpContactRateLimiter = new RedisOtpContactRateLimiter(redis);
+
   const prisma = new PrismaClient();
   const mongoClient = new MongoClient(config.mongo.uri);
   await mongoClient.connect();
@@ -49,7 +56,6 @@ async function main(): Promise<void> {
   const auditCollection = db.collection<AuditRecord>(AUDIT_LOG_COLLECTION);
   const adminClient = supabaseAdminClient(config.supabase.url, config.supabase.serviceRoleKey);
   const authClient = supabaseAdminClient(config.supabase.url, config.supabase.anonKey);
-  const redis = config.redisUrl ? new Redis(config.redisUrl, { maxRetriesPerRequest: null }) : null;
   const queue = new BullMqQueueRepository({ url: config.redisUrl ?? 'redis://localhost:6379' });
 
   const deps: AppDeps = {
@@ -73,6 +79,7 @@ async function main(): Promise<void> {
       email: buildEmailAdapter(config.email),
       whatsapp: buildWhatsAppAdapter(config.whatsapp),
       queue,
+      otpContactRateLimiter,
     },
     readiness: createReadinessProbes({ prisma, db, redis }),
   };

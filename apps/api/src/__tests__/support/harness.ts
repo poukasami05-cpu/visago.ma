@@ -7,6 +7,7 @@ import { createClock, type TestClock } from './clock';
 import {
   FakeAuthRepository,
   FakeEmailPort,
+  InMemoryOtpContactRateLimiter,
   FakeQueueRepository,
   FakeStorageRepository,
   FakeWhatsAppPort,
@@ -58,6 +59,7 @@ export interface TestFakes {
   readonly email: FakeEmailPort;
   readonly whatsapp: FakeWhatsAppPort;
   readonly queue: FakeQueueRepository;
+  readonly otpContactRateLimiter: InMemoryOtpContactRateLimiter;
 }
 
 export interface TestHarness {
@@ -89,6 +91,7 @@ export async function createHarness(): Promise<TestHarness> {
     email: new FakeEmailPort(),
     whatsapp: new FakeWhatsAppPort(),
     queue: new FakeQueueRepository(),
+    otpContactRateLimiter: new InMemoryOtpContactRateLimiter(),
   };
 
   const deps: AppDeps = {
@@ -112,6 +115,7 @@ export async function createHarness(): Promise<TestHarness> {
       email: fakes.email,
       whatsapp: fakes.whatsapp,
       queue: fakes.queue,
+      otpContactRateLimiter: fakes.otpContactRateLimiter,
     },
     readiness: [{ name: 'fake', check: async () => undefined }],
   };
