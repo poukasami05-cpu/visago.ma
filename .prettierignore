@@ -13,7 +13,7 @@ packages/database/prisma/migrations
 apps/api/tsconfig.json
 apps/web/tsconfig.json
 apps/web/next-env.d.ts
-apps/mobile/app.json
-apps/mobile/eas.json
 # Spécification de référence, conservée telle quelle
 docs/MASTER_PROMPT.md
+# Instruction de workspace conservée avec son texte exact
+.github/copilot-instructions.md

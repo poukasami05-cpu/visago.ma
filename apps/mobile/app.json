@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Visago",
+    "slug": "visago-mobile",
+    "scheme": "visago",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "ma.visago.mobile",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "ma.visago.mobile"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
